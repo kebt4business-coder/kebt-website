@@ -1,0 +1,6 @@
+{
+  "name": "شركة الكارما للأعمال الهندسية والتجارية | KEBT",
+  "description": "لاندنج بيج احترافية متكاملة لخدمات تشطيبات الوحدات السكنية والتجارية من شركة الكارما (KEBT) مع حاسبة تكاليف ومقارنة الباقات وأنظمة السداد والتقسيط 0% فوائد.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
