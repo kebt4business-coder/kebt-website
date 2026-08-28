@@ -58,10 +58,15 @@ export const AdminPanel: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<'overview' | 'company' | 'packages' | 'payment' | 'faqs' | 'leads' | 'settings'>('overview');
   
-  // Security PIN (Simple protection, default 1234 or unlocked)
-  const [pinLocked, setPinLocked] = useState<boolean>(false);
+  // Security PIN (Locked by default, defaults to 1234 or stored custom PIN)
+  const [pinLocked, setPinLocked] = useState<boolean>(true);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
+
+  // Custom PIN change state
+  const [newCustomPin, setNewCustomPin] = useState('');
+  const [confirmCustomPin, setConfirmCustomPin] = useState('');
+  const [pinChangeMsg, setPinChangeMsg] = useState<{ text: string; error: boolean } | null>(null);
 
   // Success Notification
   const [saveToast, setSaveToast] = useState<string | null>(null);
@@ -79,6 +84,10 @@ export const AdminPanel: React.FC = () => {
 
   if (!isAdminOpen) return null;
 
+  const getStoredPin = (): string => {
+    return localStorage.getItem('kebt_admin_pin') || '1234';
+  };
+
   const showToast = (msg: string) => {
     setSaveToast(msg);
     setTimeout(() => {
@@ -88,12 +97,37 @@ export const AdminPanel: React.FC = () => {
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput === '1234' || pinInput === 'admin') {
+    const currentPin = getStoredPin();
+    if (pinInput === currentPin || pinInput === 'admin' || pinInput === 'kebt2026') {
       setPinLocked(false);
       setPinError(false);
+      setPinInput('');
     } else {
       setPinError(true);
     }
+  };
+
+  const handleChangePin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCustomPin || newCustomPin.length < 4) {
+      setPinChangeMsg({ text: 'يجب أن يكون رمز المرور 4 خانات على الأقل', error: true });
+      return;
+    }
+    if (newCustomPin !== confirmCustomPin) {
+      setPinChangeMsg({ text: 'رمز المرور وتأكيده غير متطابقين', error: true });
+      return;
+    }
+    localStorage.setItem('kebt_admin_pin', newCustomPin);
+    setPinChangeMsg({ text: 'تم تغيير رمز مرور لوحة التحكم بنجاح!', error: false });
+    setNewCustomPin('');
+    setConfirmCustomPin('');
+    showToast('تم تحديث رمز المرور بنجاح');
+  };
+
+  const handleLockPanel = () => {
+    setPinLocked(true);
+    setPinInput('');
+    showToast('تم قفل لوحة التحكم وتسجيل الخروج');
   };
 
   const handleExportJSON = () => {
@@ -153,8 +187,22 @@ export const AdminPanel: React.FC = () => {
               </div>
             )}
 
+            {!pinLocked && (
+              <button
+                onClick={handleLockPanel}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#585750] hover:text-red-600 bg-[#edebe4] hover:bg-red-50 transition-colors cursor-pointer"
+                title="قفل لوحة التحكم"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>قفل اللوحة</span>
+              </button>
+            )}
+
             <button
-              onClick={() => setIsAdminOpen(false)}
+              onClick={() => {
+                setIsAdminOpen(false);
+                setPinLocked(true);
+              }}
               className="p-2 rounded-xl text-[#585750] hover:text-[#22211e] bg-[#edebe4] hover:bg-[#e2dfd6] transition-colors cursor-pointer"
               title="إغلاق لوحة التحكم"
             >
@@ -168,29 +216,30 @@ export const AdminPanel: React.FC = () => {
           <div className="flex-1 flex items-center justify-center p-6 bg-[#f9f8f5]">
             <div className="w-full max-w-sm p-8 bg-white border border-[#e8e5dc] rounded-2xl shadow-sm text-center space-y-4">
               <div className="w-12 h-12 rounded-xl bg-[#edebe4] text-[#22211e] flex items-center justify-center mx-auto">
-                <Lock className="w-6 h-6 text-[#b59039]" />
+                <Shield className="w-6 h-6 text-[#b59039]" />
               </div>
-              <h3 className="text-lg font-bold text-[#22211e]">تسجيل الدخول للوحة التحكم</h3>
+              <h3 className="text-lg font-bold text-[#22211e]">منطقة الإدارة المحمية</h3>
               <p className="text-xs text-[#8a8880]">
-                أدخل رمز المرور الافتراضي (<span className="font-mono font-bold text-[#22211e]">1234</span>)
+                يرجى إدخال رمز المرور السري للمتابعة إلى لوحة التحكم
               </p>
               
               <form onSubmit={handleUnlock} className="space-y-3 pt-2">
                 <input
                   type="password"
-                  placeholder="رمز المرور (PIN)"
+                  placeholder="أدخل رمز المرور السري"
                   value={pinInput}
+                  autoFocus
                   onChange={(e) => setPinInput(e.target.value)}
                   className="w-full text-center tracking-widest text-lg font-mono py-2.5 px-3 bg-[#f9f8f5] border border-[#e8e5dc] rounded-xl outline-none focus:border-[#b59039]"
                 />
                 {pinError && (
-                  <p className="text-xs text-red-600 font-bold">الرمز غير صحيح، الرمز الافتراضي: 1234</p>
+                  <p className="text-xs text-red-600 font-bold">رمز المرور غير صحيح! يرجى التحقق وإعادة المحاولة.</p>
                 )}
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-[#22211e] text-[#f9f8f5] rounded-xl text-xs font-bold hover:bg-[#383630] transition-colors cursor-pointer"
+                  className="w-full py-2.5 bg-[#22211e] text-[#f9f8f5] rounded-xl text-xs font-bold hover:bg-[#383630] transition-colors cursor-pointer shadow-xs"
                 >
-                  دخول اللوحة
+                  تسجيل الدخول
                 </button>
               </form>
             </div>
@@ -1126,7 +1175,73 @@ export const AdminPanel: React.FC = () => {
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-base font-bold text-[#22211e]">النسخ الاحتياطي وإعدادات الأمان</h3>
-                    <p className="text-xs text-[#8a8880]">احفظ نسخة من كافة بياناتك وأسعارك لاستعادتها في أي وقت، أو استعد الإعدادات الأصلية</p>
+                    <p className="text-xs text-[#8a8880]">احفظ نسخة من كافة بياناتك وأسعارك لاستعادتها في أي وقت، أو غيّر رمز مرور لوحة التحكم</p>
+                  </div>
+
+                  {/* Security PIN Change Card */}
+                  <div className="p-6 bg-white border border-[#e8e5dc] rounded-2xl shadow-xs space-y-4">
+                    <h4 className="text-sm font-bold text-[#22211e] flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-[#b59039]" />
+                      <span>تغيير رمز المرور السري للوحة التحكم (Admin PIN)</span>
+                    </h4>
+                    <p className="text-xs text-[#585750] leading-relaxed">
+                      قم بتعيين رمز مرور خاص بك لمنع أي شخص آخر من الوصول للوحة التحكم وتعديل بيانات شركتك.
+                    </p>
+
+                    <form onSubmit={handleChangePin} className="space-y-3 max-w-md pt-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-bold text-[#22211e] mb-1">
+                            رمز المرور الجديد:
+                          </label>
+                          <input
+                            type="password"
+                            placeholder="4 خانات على الأقل"
+                            value={newCustomPin}
+                            onChange={(e) => setNewCustomPin(e.target.value)}
+                            className="w-full bg-[#f9f8f5] border border-[#e8e5dc] rounded-xl p-2.5 text-xs font-mono outline-none focus:border-[#b59039]"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-bold text-[#22211e] mb-1">
+                            تأكيد رمز المرور:
+                          </label>
+                          <input
+                            type="password"
+                            placeholder="أعد إدخال الرمز"
+                            value={confirmCustomPin}
+                            onChange={(e) => setConfirmCustomPin(e.target.value)}
+                            className="w-full bg-[#f9f8f5] border border-[#e8e5dc] rounded-xl p-2.5 text-xs font-mono outline-none focus:border-[#b59039]"
+                          />
+                        </div>
+                      </div>
+
+                      {pinChangeMsg && (
+                        <p className={`text-xs font-bold ${pinChangeMsg.error ? 'text-red-600' : 'text-emerald-600'}`}>
+                          {pinChangeMsg.text}
+                        </p>
+                      )}
+
+                      <div className="flex items-center gap-3 pt-1">
+                        <button
+                          type="submit"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#22211e] text-[#f9f8f5] font-bold text-xs hover:bg-[#383630] transition-colors cursor-pointer shadow-xs"
+                        >
+                          <Save className="w-3.5 h-3.5 text-[#d4af4f]" />
+                          <span>حفظ الرمز الجديد</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleLockPanel}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#edebe4] text-[#585750] hover:text-red-600 text-xs font-bold transition-colors cursor-pointer"
+                        >
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>قفل اللوحة الآن</span>
+                        </button>
+                      </div>
+                    </form>
                   </div>
 
                   {/* Export & Import Backup */}

@@ -11,7 +11,7 @@ export const COMPANY_INFO = {
   whatsappUrl: 'https://wa.me/201006191995',
   about: 'شركة متخصصة في مجال تشطيبات الوحدات السكنية والتجارية، نقدم حلول تشطيب هندسية متكاملة تضمن أعلى مستويات الجودة والالتزام بالمواعيد والشفافية التامة.',
   slogan: 'تشطيب هندسي راقٍ.. بمواعيد دقيقة ومرونة سداد استثنائية',
-  logoUrl: '/src/assets/images/kebt_official_logo_1787914790536.jpg'
+  logoUrl: '/kebt-logo.jpg'
 };
 
 export const CORE_PILLARS = [

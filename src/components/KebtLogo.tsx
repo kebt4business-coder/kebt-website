@@ -17,8 +17,9 @@ export const KebtLogo: React.FC<KebtLogoProps> = ({
 }) => {
   const { companyInfo } = useSiteData();
   
-  // Use custom passed src or uploaded company logo or the official bundled image asset
-  const imageSource = src || companyInfo?.logoUrl || kebtLogoImg;
+  // If companyInfo.logoUrl is invalid or relative path to dev src, prefer kebtLogoImg bundled asset
+  const isCustomUploaded = companyInfo?.logoUrl && companyInfo.logoUrl.startsWith('data:');
+  const imageSource = src || (isCustomUploaded ? companyInfo.logoUrl : kebtLogoImg);
 
   const heightClasses = {
     sm: 'h-10 sm:h-12',
@@ -33,6 +34,10 @@ export const KebtLogo: React.FC<KebtLogoProps> = ({
         src={imageSource}
         alt={companyInfo?.nameAr || 'شركة الكارما للأعمال الهندسية والتجارية KEBT'}
         className={`${heightClasses} w-auto max-w-full object-contain block`}
+        onError={(e) => {
+          // Fallback to bundled asset if path fails
+          (e.target as HTMLImageElement).src = kebtLogoImg;
+        }}
         referrerPolicy="no-referrer"
         loading="eager"
       />

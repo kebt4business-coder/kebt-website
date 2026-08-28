@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { SiteDataProvider } from './context/SiteDataContext';
+import React, { useState, useEffect } from 'react';
+import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PillarsSection } from './components/PillarsSection';
@@ -17,8 +17,35 @@ import { AdminPanel } from './components/AdminPanel';
 import { PackageTier } from './types';
 
 function AppContent() {
+  const { setIsAdminOpen } = useSiteData();
   const [selectedPackageId, setSelectedPackageId] = useState<PackageTier>('gold');
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+
+  useEffect(() => {
+    // Check if URL contains #admin or ?admin=true
+    const checkAdminTrigger = () => {
+      if (window.location.hash === '#admin' || window.location.search.includes('admin=')) {
+        setIsAdminOpen(true);
+      }
+    };
+    checkAdminTrigger();
+    window.addEventListener('hashchange', checkAdminTrigger);
+
+    // Keyboard shortcut for owner: Alt + A or Ctrl + Shift + K
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.altKey && (e.key === 'a' || e.key === 'A' || e.key === 'ش')) || 
+          (e.ctrlKey && e.shiftKey && (e.key === 'k' || e.key === 'K'))) {
+        e.preventDefault();
+        setIsAdminOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('hashchange', checkAdminTrigger);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [setIsAdminOpen]);
 
   const handleOpenCalculator = () => {
     const calcElement = document.getElementById('calculator');

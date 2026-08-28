@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { KebtLogo } from './KebtLogo';
-import { Phone, MessageCircle, Facebook, Mail, ArrowUp, Settings, Shield } from 'lucide-react';
+import { Phone, MessageCircle, Facebook, Mail, ArrowUp } from 'lucide-react';
 
 interface FooterProps {
   onOpenConsultation: () => void;
@@ -97,16 +97,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
               <li>
                 <a href="#faqs" className="hover:text-white transition-colors">الأسئلة الشائعة حول التشطيب</a>
               </li>
-              <li className="pt-2 border-t border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setIsAdminOpen(true)}
-                  className="flex items-center gap-1.5 text-red-400 hover:text-red-300 transition-colors cursor-pointer font-bold"
-                >
-                  <Settings className="w-3.5 h-3.5" />
-                  <span>لوحة التحكم وتعديل البيانات</span>
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -167,15 +157,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-4 flex-wrap">
             <p>
-              جميع الحقوق محفوظة © {new Date().getFullYear()} شركة الكارما للأعمال الهندسية والتجارية ({companyInfo.acronym}).
+              جميع الحقوق محفوظة © {new Date().getFullYear()} شركة الكارما للأعمال الهندسية والتجارية (
+              <span
+                onClick={() => setIsAdminOpen(true)}
+                className="cursor-default hover:text-slate-400 select-none transition-colors"
+                title="KEBT"
+              >
+                {companyInfo.acronym}
+              </span>
+              ).
             </p>
-            <button
-              onClick={() => setIsAdminOpen(true)}
-              className="text-slate-500 hover:text-red-400 text-[11px] underline underline-offset-2 flex items-center gap-1 cursor-pointer"
-            >
-              <Shield className="w-3 h-3 text-red-400" />
-              <span>إدارة الموقع (PIN: 1234)</span>
-            </button>
           </div>
 
           <button

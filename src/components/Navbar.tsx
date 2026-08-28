@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { KebtLogo } from './KebtLogo';
-import { Phone, MessageCircle, Menu, X, Calculator, Sparkles, Mail, Settings } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Calculator, Sparkles, Mail } from 'lucide-react';
 
 interface NavbarProps {
   onOpenCalculator: () => void;
@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenCalculator, onOpenConsultation }) => {
-  const { companyInfo, setIsAdminOpen } = useSiteData();
+  const { companyInfo } = useSiteData();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -70,15 +70,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCalculator, onOpenConsulta
           {/* Quick CTA Actions */}
           <div className="hidden sm:flex items-center gap-2">
             <button
-              onClick={() => setIsAdminOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-all shadow-2xs cursor-pointer"
-              title="لوحة التحكم وتعديل الأسعار والبيانات"
-            >
-              <Settings className="w-3.5 h-3.5 text-red-600" />
-              <span>لوحة التحكم</span>
-            </button>
-
-            <button
               onClick={onOpenCalculator}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-xl transition-all cursor-pointer"
             >
@@ -105,14 +96,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCalculator, onOpenConsulta
 
           {/* Mobile Menu Toggle */}
           <div className="flex items-center gap-2 lg:hidden">
-            <button
-              onClick={() => setIsAdminOpen(true)}
-              className="p-2 text-slate-800 bg-slate-100 border border-slate-200 rounded-xl"
-              aria-label="لوحة التحكم"
-              title="لوحة التحكم"
-            >
-              <Settings className="w-4 h-4 text-red-600" />
-            </button>
             <button
               onClick={onOpenCalculator}
               className="p-2 text-slate-800 bg-slate-100 border border-slate-200 rounded-xl"
@@ -149,17 +132,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCalculator, onOpenConsulta
           </div>
 
           <div className="space-y-2 pt-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsAdminOpen(true);
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-50 text-slate-800 border border-red-200 font-bold text-sm shadow-xs"
-            >
-              <Settings className="w-4 h-4 text-red-600" />
-              <span>فتح لوحة التحكم وتعديل الأسعار والمحتوى</span>
-            </button>
-
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
