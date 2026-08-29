@@ -43,7 +43,7 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
     if (categoryKey === 'guarantee') {
       return (
         <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-          <Check className="w-3.5 h-3.5 text-emerald-600" /> ضمان شامل 10 سنوات
+          <Check className="w-3.5 h-3.5 text-emerald-600" /> ضمان شامل 3 سنوات
         </span>
       );
     }
