@@ -34,7 +34,7 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
 
     if (categoryKey === 'price') {
       return (
-        <div className="font-black font-mono text-slate-900 text-base">
+        <div className="font-black font-mono text-zinc-900 text-base">
           {pkg.pricePerMeter.toLocaleString('ar-EG')} ج.م / م²
         </div>
       );
@@ -53,26 +53,26 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
   };
 
   return (
-    <section id="comparison-table" className="py-20 sm:py-24 relative bg-white border-b border-slate-200">
+    <section id="comparison-table" className="py-20 sm:py-24 relative bg-white border-b border-zinc-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-900 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-900 text-xs font-bold uppercase tracking-wider">
             <FileSpreadsheet className="w-3.5 h-3.5 text-red-600" />
             <span>مقارنة المواصفات الفنية الشاملة</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-zinc-900 tracking-tight">
             جدول المقارنة التفصيلي <span className="text-red-600">بين باقات التشطيب</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
             اطلع على الفروق والمواصفات الفنية الدقيقة لكل بند من بنود التشطيب لمساعدتك في اتخاذ القرار الأمثل.
           </p>
         </div>
 
         {/* Mobile View Selector */}
         <div className="lg:hidden mb-6">
-          <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <div className="flex rounded-xl bg-zinc-100 p-1 border border-zinc-200">
             {packagesData.map((pkg) => (
               <button
                 key={pkg.id}
@@ -80,7 +80,7 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
                 className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   selectedMobilePkg === pkg.id
                     ? 'bg-red-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-zinc-600 hover:text-zinc-900'
                 }`}
               >
                 {pkg.name}
@@ -90,13 +90,13 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
         </div>
 
         {/* Mobile View Card */}
-        <div className="lg:hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4 shadow-2xs">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div className="lg:hidden bg-zinc-50 rounded-2xl p-6 border border-zinc-200 space-y-4 shadow-2xs">
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
             <div>
-              <h3 className="font-black text-lg text-slate-900">
+              <h3 className="font-black text-lg text-zinc-900">
                 {packagesData.find((p) => p.id === selectedMobilePkg)?.name}
               </h3>
-              <p className="text-xs text-slate-500 font-mono">
+              <p className="text-xs text-zinc-500 font-mono">
                 {packagesData.find((p) => p.id === selectedMobilePkg)?.englishName}
               </p>
             </div>
@@ -108,8 +108,8 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
           <div className="space-y-3">
             {categories.slice(1).map((cat) => (
               <div key={cat.key} className="space-y-1 text-xs">
-                <span className="font-bold text-slate-900 block">{cat.label}:</span>
-                <div className="text-slate-600 pr-2 leading-relaxed font-medium">
+                <span className="font-bold text-zinc-900 block">{cat.label}:</span>
+                <div className="text-zinc-600 pr-2 leading-relaxed font-medium">
                   {getCellContent(selectedMobilePkg, cat.key)}
                 </div>
               </div>
@@ -126,11 +126,11 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
         </div>
 
         {/* Desktop Comparison Table */}
-        <div className="hidden lg:block overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+        <div className="hidden lg:block overflow-x-auto rounded-2xl border border-zinc-200 bg-white shadow-2xs">
           <table className="w-full text-right border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-100">
-                <th className="p-4 text-xs font-black uppercase tracking-wider text-slate-900 w-1/5">
+              <tr className="border-b border-zinc-200 bg-zinc-100">
+                <th className="p-4 text-xs font-black uppercase tracking-wider text-zinc-900 w-1/5">
                   البند والمواصفة الفنية
                 </th>
                 {packagesData.map((pkg) => (
@@ -146,29 +146,29 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
                           {pkg.badge}
                         </span>
                       )}
-                      <h4 className="font-black text-base text-slate-900">{pkg.name}</h4>
-                      <p className="text-[11px] text-slate-500 font-mono">{pkg.englishName}</p>
+                      <h4 className="font-black text-base text-zinc-900">{pkg.name}</h4>
+                      <p className="text-[11px] text-zinc-500 font-mono">{pkg.englishName}</p>
                     </div>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-zinc-200">
               {categories.map((cat, idx) => (
                 <tr
                   key={cat.key}
-                  className={`hover:bg-slate-50/80 transition-colors ${
-                    idx % 2 === 0 ? 'bg-slate-50/40' : 'bg-white'
+                  className={`hover:bg-zinc-50/80 transition-colors ${
+                    idx % 2 === 0 ? 'bg-zinc-50/40' : 'bg-white'
                   }`}
                 >
-                  <td className="p-3.5 font-bold text-xs text-slate-900 bg-slate-100/50 border-l border-slate-200">
+                  <td className="p-3.5 font-bold text-xs text-zinc-900 bg-zinc-100/50 border-l border-zinc-200">
                     {cat.label}
                   </td>
                   {packagesData.map((pkg) => (
                     <td
                       key={pkg.id}
-                      className={`p-3.5 text-xs text-slate-600 leading-relaxed text-center font-medium ${
-                        pkg.highlighted ? 'bg-red-50/30 border-x border-red-100 text-slate-900' : ''
+                      className={`p-3.5 text-xs text-zinc-600 leading-relaxed text-center font-medium ${
+                        pkg.highlighted ? 'bg-red-50/30 border-x border-red-100 text-zinc-900' : ''
                       }`}
                     >
                       {getCellContent(pkg.id, cat.key)}
@@ -178,8 +178,8 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t border-slate-200 bg-slate-100">
-                <td className="p-4 font-black text-xs text-slate-900">
+              <tr className="border-t border-zinc-200 bg-zinc-100">
+                <td className="p-4 font-black text-xs text-zinc-900">
                   الحاسبة التقديرية
                 </td>
                 {packagesData.map((pkg) => (
@@ -194,7 +194,7 @@ export const PackagesComparisonTable: React.FC<PackagesComparisonTableProps> = (
                       className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs ${
                         pkg.highlighted
                           ? 'bg-red-600 hover:bg-red-700 text-white'
-                          : 'bg-slate-900 hover:bg-slate-800 text-white'
+                          : 'bg-zinc-900 hover:bg-zinc-800 text-white'
                       }`}
                     >
                       <Calculator className="w-3.5 h-3.5" />

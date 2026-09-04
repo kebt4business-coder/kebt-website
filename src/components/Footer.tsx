@@ -1,34 +1,44 @@
 import React from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { KebtLogo } from './KebtLogo';
-import { Phone, MessageCircle, Facebook, Mail, ArrowUp } from 'lucide-react';
+import { PageTab } from '../types';
+import { Phone, MessageCircle, Facebook, Mail, ArrowUp, ShieldCheck } from 'lucide-react';
 
 interface FooterProps {
+  onNavigate: (page: PageTab) => void;
   onOpenConsultation: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }) => {
   const { companyInfo, setIsAdminOpen } = useSiteData();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleNav = (page: PageTab) => {
+    onNavigate(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 pt-16 pb-12 relative overflow-hidden">
+    <footer className="bg-black text-zinc-400 border-t border-zinc-800 pt-16 pb-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-zinc-800">
           
           {/* Brand & About */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-2.5 rounded-xl bg-white inline-block">
+            <button
+              onClick={() => handleNav('home')}
+              className="p-2.5 rounded-xl bg-white inline-block text-right cursor-pointer"
+            >
               <KebtLogo size="md" />
-            </div>
+            </button>
 
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md font-normal">
-              شركة رائدة متخصصة في خدمات تشطيبات الوحدات السكنية والتجارية المتكاملة. نلتزم بأعلى معايير الجودة الهندسية، الشفافية التامة بدون مصاريف مخفية، وتوفير حلول سداد وتقسيط مرنة تناسب عملائنا.
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md font-normal">
+              شركة رائدة متخصصة في خدمات تشطيبات الوحدات السكنية والتجارية المتكاملة. نلتزم بأعلى معايير الجودة الهندسية، الشفافية التامة بدون مصاريف مخفية، وتوفير ضمان 3 سنوات معتمد على الأعمال المنفذة.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -36,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
                 href={companyInfo.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-600 hover:text-white border border-slate-800 flex items-center justify-center text-slate-400 transition-colors"
+                className="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-colors"
                 aria-label="صفحة الفيسبوك"
               >
                 <Facebook className="w-4 h-4" />
@@ -46,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
                 href={companyInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-emerald-600 hover:text-white border border-slate-800 flex items-center justify-center text-slate-400 transition-colors"
+                className="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-emerald-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-colors"
                 aria-label="محادثة واتساب"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -54,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
 
               <a
                 href={`mailto:${companyInfo.email}`}
-                className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-white hover:text-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 transition-colors"
+                className="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-white hover:text-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 transition-colors"
                 aria-label="البريد الإلكتروني"
               >
                 <Mail className="w-4 h-4" />
@@ -62,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
 
               <a
                 href={`tel:${companyInfo.phone}`}
-                className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-600 hover:text-white border border-slate-800 flex items-center justify-center text-slate-400 transition-colors"
+                className="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-colors"
                 aria-label="اتصال هاتفي"
               >
                 <Phone className="w-4 h-4" />
@@ -70,32 +80,46 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Page Links */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-black text-white uppercase tracking-wider border-r-2 border-red-600 pr-2">
-              روابط سريعة
+              صفحات الموقع
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#pillars" className="hover:text-white transition-colors">ركائز عملنا الأساسية</a>
+                <button onClick={() => handleNav('home')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  الرئيسية
+                </button>
               </li>
               <li>
-                <a href="#systems" className="hover:text-white transition-colors">أنظمة التشطيب (الباقات vs الإشراف)</a>
+                <button onClick={() => handleNav('about')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  من نحن والرؤية الهندسية
+                </button>
               </li>
               <li>
-                <a href="#packages" className="hover:text-white transition-colors">باقات التشطيبات المعتمدة</a>
+                <button onClick={() => handleNav('packages')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  باقات التشطيب وجدول المقارنة
+                </button>
               </li>
               <li>
-                <a href="#calculator" className="hover:text-white transition-colors">حاسبة التكلفة والتقسيط الفورية</a>
+                <button onClick={() => handleNav('calculator')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  حاسبة التكلفة والتقسيط (0% فوائد)
+                </button>
               </li>
               <li>
-                <a href="#payment-plans" className="hover:text-white transition-colors">أنظمة السداد والتقسيط المريح</a>
+                <button onClick={() => handleNav('process')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  مراحل التنفيذ والاستلام
+                </button>
               </li>
               <li>
-                <a href="#steps" className="hover:text-white transition-colors">خطوات التعاقد والتنفيذ والاستلام</a>
+                <button onClick={() => handleNav('blog')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  أدلة ونصائح استلام وتشطيب الشقق
+                </button>
               </li>
               <li>
-                <a href="#faqs" className="hover:text-white transition-colors">الأسئلة الشائعة حول التشطيب</a>
+                <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer text-right">
+                  اتصل بنا وحجز موعد المعاينة
+                </button>
               </li>
             </ul>
           </div>
@@ -109,22 +133,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
             <div className="space-y-3 text-xs">
               <a
                 href={`tel:${companyInfo.phone}`}
-                className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors"
               >
                 <Phone className="w-4 h-4 text-red-500 shrink-0" />
                 <div>
-                  <span className="text-[10px] text-slate-500 block">الهاتف المباشر / الاتصال:</span>
+                  <span className="text-[10px] text-zinc-500 block">الهاتف المباشر / الاتصال:</span>
                   <span className="text-xs font-bold text-white font-mono">{companyInfo.phoneDisplay}</span>
                 </div>
               </a>
 
               <a
                 href={`mailto:${companyInfo.email}`}
-                className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors"
               >
                 <Mail className="w-4 h-4 text-red-500 shrink-0" />
                 <div>
-                  <span className="text-[10px] text-slate-500 block">البريد الإلكتروني الرسمي:</span>
+                  <span className="text-[10px] text-zinc-500 block">البريد الإلكتروني الرسمي:</span>
                   <span className="text-xs font-bold text-white font-mono dir-ltr text-right">{companyInfo.email}</span>
                 </div>
               </a>
@@ -133,11 +157,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
                 href={companyInfo.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors"
               >
-                <Facebook className="w-4 h-4 text-slate-400 shrink-0" />
+                <Facebook className="w-4 h-4 text-zinc-400 shrink-0" />
                 <div>
-                  <span className="text-[10px] text-slate-500 block">الصفحة الرسمية على فيسبوك:</span>
+                  <span className="text-[10px] text-zinc-500 block">الصفحة الرسمية على فيسبوك:</span>
                   <span className="text-xs font-bold text-white dir-ltr text-right">fb.com/elkarma.kebt</span>
                 </div>
               </a>
@@ -154,13 +178,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
         </div>
 
         {/* Bottom copyright & credits */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div className="flex items-center gap-4 flex-wrap">
             <p>
               جميع الحقوق محفوظة © {new Date().getFullYear()} شركة الكارما للأعمال الهندسية والتجارية (
               <span
                 onClick={() => setIsAdminOpen(true)}
-                className="cursor-default hover:text-slate-400 select-none transition-colors"
+                className="cursor-default hover:text-zinc-400 select-none transition-colors"
                 title="KEBT"
               >
                 {companyInfo.acronym}
@@ -171,7 +195,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1 text-slate-500 hover:text-white transition-colors cursor-pointer"
+            className="flex items-center gap-1 text-zinc-500 hover:text-white transition-colors cursor-pointer"
           >
             <span>العودة للأعلى</span>
             <ArrowUp className="w-3.5 h-3.5" />

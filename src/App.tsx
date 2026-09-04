@@ -1,37 +1,44 @@
 import React, { useState, useEffect } from 'react';
 import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { PillarsSection } from './components/PillarsSection';
-import { FinishingSystemsSection } from './components/FinishingSystemsSection';
-import { PackagesSection } from './components/PackagesSection';
-import { CostCalculator } from './components/CostCalculator';
-import { PackagesComparisonTable } from './components/PackagesComparisonTable';
-import { PaymentSystemsSection } from './components/PaymentSystemsSection';
-import { ExecutionStepsSection } from './components/ExecutionStepsSection';
-import { FAQSection } from './components/FAQSection';
+import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
 import { FloatingContactButtons } from './components/FloatingContactButtons';
-import { Footer } from './components/Footer';
 import { AdminPanel } from './components/AdminPanel';
-import { PackageTier } from './types';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { PackagesPage } from './pages/PackagesPage';
+import { CalculatorPage } from './pages/CalculatorPage';
+import { ProcessPage } from './pages/ProcessPage';
+import { BlogTipsPage } from './pages/BlogTipsPage';
+import { ContactPage } from './pages/ContactPage';
+import { PackageTier, PageTab } from './types';
 
 function AppContent() {
   const { setIsAdminOpen } = useSiteData();
+  const [currentPage, setCurrentPage] = useState<PageTab>('home');
   const [selectedPackageId, setSelectedPackageId] = useState<PackageTier>('gold');
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
 
   useEffect(() => {
-    // Check if URL contains #admin or ?admin=true
-    const checkAdminTrigger = () => {
-      if (window.location.hash === '#admin' || window.location.search.includes('admin=')) {
+    // Read page from hash or search query on initial mount
+    const syncPageFromUrl = () => {
+      const hash = window.location.hash.replace('#', '');
+      const validPages: PageTab[] = ['home', 'about', 'packages', 'calculator', 'process', 'blog', 'contact'];
+      
+      if (validPages.includes(hash as PageTab)) {
+        setCurrentPage(hash as PageTab);
+      }
+
+      if (hash === 'admin' || window.location.search.includes('admin=')) {
         setIsAdminOpen(true);
       }
     };
-    checkAdminTrigger();
-    window.addEventListener('hashchange', checkAdminTrigger);
 
-    // Keyboard shortcut for owner: Alt + A or Ctrl + Shift + K
+    syncPageFromUrl();
+    window.addEventListener('hashchange', syncPageFromUrl);
+
+    // Keyboard shortcut for admin: Alt + A or Ctrl + Shift + K
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.altKey && (e.key === 'a' || e.key === 'A' || e.key === 'ش')) || 
           (e.ctrlKey && e.shiftKey && (e.key === 'k' || e.key === 'K'))) {
@@ -42,21 +49,20 @@ function AppContent() {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.removeEventListener('hashchange', checkAdminTrigger);
+      window.removeEventListener('hashchange', syncPageFromUrl);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [setIsAdminOpen]);
 
-  const handleOpenCalculator = () => {
-    const calcElement = document.getElementById('calculator');
-    if (calcElement) {
-      calcElement.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleNavigate = (page: PageTab) => {
+    setCurrentPage(page);
+    window.location.hash = page === 'home' ? '' : page;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectPackageForCalc = (pkgId: PackageTier) => {
     setSelectedPackageId(pkgId);
-    handleOpenCalculator();
+    handleNavigate('calculator');
   };
 
   const handleOpenConsultationWithPackage = (pkgId: PackageTier) => {
@@ -64,79 +70,84 @@ function AppContent() {
     setIsConsultationModalOpen(true);
   };
 
-  const handleSelectPackagesSection = () => {
-    const pkgElement = document.getElementById('packages');
-    if (pkgElement) {
-      pkgElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#faf9f6] text-[#1a1a1a] font-['Cairo',sans-serif] selection:bg-[#1a1a1a] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#faf9f6] text-[#1a1a1a] font-['Cairo',sans-serif] selection:bg-[#1a1a1a] selection:text-white relative overflow-x-hidden flex flex-col justify-between">
       
-      {/* Navigation Header */}
+      {/* Global Navigation Header */}
       <Navbar
-        onOpenCalculator={handleOpenCalculator}
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
       />
 
-      {/* Hero Section */}
-      <main>
-        <HeroSection
-          onOpenCalculator={handleOpenCalculator}
-          onOpenConsultation={() => setIsConsultationModalOpen(true)}
-        />
+      {/* Main Multi-Page Container */}
+      <main className="grow">
+        {currentPage === 'home' && (
+          <HomePage
+            onNavigate={handleNavigate}
+            onSelectPackageForCalc={handleSelectPackageForCalc}
+            onOpenConsultation={() => setIsConsultationModalOpen(true)}
+            onOpenConsultationWithPackage={handleOpenConsultationWithPackage}
+            selectedPackageId={selectedPackageId}
+            setSelectedPackageId={setSelectedPackageId}
+          />
+        )}
 
-        {/* 1. Core Pillars */}
-        <PillarsSection />
+        {currentPage === 'about' && (
+          <AboutPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={() => setIsConsultationModalOpen(true)}
+          />
+        )}
 
-        {/* 2. Finishing Systems (Packages vs 15% Supervision) */}
-        <FinishingSystemsSection
-          onSelectPackages={handleSelectPackagesSection}
-          onOpenConsultation={() => setIsConsultationModalOpen(true)}
-        />
+        {currentPage === 'packages' && (
+          <PackagesPage
+            onNavigate={handleNavigate}
+            onSelectPackageForCalc={handleSelectPackageForCalc}
+            onOpenConsultation={() => setIsConsultationModalOpen(true)}
+            onOpenConsultationWithPackage={handleOpenConsultationWithPackage}
+          />
+        )}
 
-        {/* 3. Finishing Packages (Basic, Silver, Gold, Diamond) */}
-        <PackagesSection
-          onSelectPackageForCalc={handleSelectPackageForCalc}
-          onOpenConsultationWithPackage={handleOpenConsultationWithPackage}
-        />
+        {currentPage === 'calculator' && (
+          <CalculatorPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={() => setIsConsultationModalOpen(true)}
+            selectedPackageId={selectedPackageId}
+            setSelectedPackageId={setSelectedPackageId}
+          />
+        )}
 
-        {/* 4. Interactive Cost & Installment Calculator */}
-        <CostCalculator
-          selectedPackageId={selectedPackageId}
-          onSelectPackageId={(id) => setSelectedPackageId(id)}
-          onOpenConsultation={() => setIsConsultationModalOpen(true)}
-        />
+        {currentPage === 'process' && (
+          <ProcessPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={() => setIsConsultationModalOpen(true)}
+          />
+        )}
 
-        {/* 5. Comprehensive Packages Comparison Matrix */}
-        <PackagesComparisonTable
-          onSelectPackageForCalc={handleSelectPackageForCalc}
-        />
+        {currentPage === 'blog' && (
+          <BlogTipsPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={() => setIsConsultationModalOpen(true)}
+          />
+        )}
 
-        {/* 6. Payment Systems & Timelines (Cash vs 12M 0% vs 24M) */}
-        <PaymentSystemsSection
-          onOpenCalculator={handleOpenCalculator}
-          onOpenConsultation={() => setIsConsultationModalOpen(true)}
-        />
-
-        {/* 7. Execution Steps & Progress Video Tracking */}
-        <ExecutionStepsSection
-          onOpenConsultation={() => setIsConsultationModalOpen(true)}
-        />
-
-        {/* 8. FAQs */}
-        <FAQSection />
+        {currentPage === 'contact' && (
+          <ContactPage
+            onNavigate={handleNavigate}
+          />
+        )}
       </main>
 
-      {/* Footer */}
+      {/* Global Footer */}
       <Footer
+        onNavigate={handleNavigate}
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
       />
 
       {/* Floating Action Buttons */}
       <FloatingContactButtons
-        onOpenCalculator={handleOpenCalculator}
+        onOpenCalculator={() => handleNavigate('calculator')}
       />
 
       {/* Consultation & Booking Modal */}

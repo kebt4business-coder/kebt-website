@@ -11,19 +11,19 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faqs" className="py-20 sm:py-24 relative bg-white border-b border-slate-200">
+    <section id="faqs" className="py-20 sm:py-24 relative bg-white border-b border-zinc-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-900 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-900 text-xs font-bold uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5 text-red-600" />
             <span>إجابات واضحة وشفافة</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-zinc-900 tracking-tight">
             الأسئلة الشائعة <span className="text-red-600">حول تشطيب الوحدات</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
             كل ما يدور في ذهنك حول بنود المقايسة، أنظمة التقسيط بدون فوائد، وضمانات التنفيذ.
           </p>
         </div>
@@ -37,8 +37,8 @@ export const FAQSection: React.FC = () => {
                 key={faq.id || idx}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-white shadow-2xs ${
                   isOpen
-                    ? 'border-slate-900'
-                    : 'border-slate-200 hover:border-slate-300'
+                    ? 'border-zinc-900'
+                    : 'border-zinc-200 hover:border-zinc-300'
                 }`}
               >
                 <button
@@ -46,12 +46,12 @@ export const FAQSection: React.FC = () => {
                   onClick={() => toggleFAQ(idx)}
                   className="w-full p-5 text-right flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <span className="text-base font-bold text-slate-900 leading-snug">
+                  <span className="text-base font-bold text-zinc-900 leading-snug">
                     {faq.question}
                   </span>
                   <div
                     className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                      isOpen ? 'rotate-180 bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -59,7 +59,7 @@ export const FAQSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 font-medium">
+                  <div className="px-5 pb-5 pt-1 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 font-medium">
                     {faq.answer}
                   </div>
                 )}
@@ -69,12 +69,12 @@ export const FAQSection: React.FC = () => {
         </div>
 
         {/* Quick Help Card */}
-        <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right shadow-2xs">
+        <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right shadow-2xs">
           <div>
-            <h4 className="text-base font-black text-slate-900 mb-1">
+            <h4 className="text-base font-black text-zinc-900 mb-1">
               هل لديك استفسار أو طلب خاص لم تجد إجابته هنا؟
             </h4>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-500">
               فريقنا الهندسي متاح للإجابة على جميع تساؤلاتك ومساعدتك في اختيار الباقة الأنسب لوحدتك.
             </p>
           </div>
@@ -91,9 +91,9 @@ export const FAQSection: React.FC = () => {
             </a>
             <a
               href={`tel:${companyInfo.phone}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs border border-slate-200 hover:bg-slate-100 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-zinc-900 font-bold text-xs border border-zinc-200 hover:bg-zinc-100 transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-slate-900" />
+              <Phone className="w-3.5 h-3.5 text-zinc-900" />
               <span>{companyInfo.phoneDisplay}</span>
             </a>
           </div>

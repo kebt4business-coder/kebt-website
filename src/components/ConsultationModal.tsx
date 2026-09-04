@@ -72,13 +72,13 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl my-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xl text-right">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-xs overflow-y-auto">
+      <div className="relative w-full max-w-2xl my-8 bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-2xl text-right">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 left-5 p-2 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors cursor-pointer"
+          className="absolute top-5 left-5 p-2 text-zinc-500 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200 rounded-full transition-colors cursor-pointer"
           aria-label="إغلاق"
         >
           <X className="w-4 h-4" />
@@ -89,16 +89,16 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
             <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8 text-emerald-600" />
             </div>
-            <h3 className="text-2xl font-black text-slate-900">
+            <h3 className="text-2xl font-black text-zinc-900">
               تم إرسال طلبك <span className="text-red-600">بنجاح!</span>
             </h3>
-            <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-zinc-600 max-w-md mx-auto leading-relaxed">
               شكراً لتواصلك مع شركة الكارما لأعمال التشطيبات الهندسية والتجارية (KEBT). سيقوم مهندسنا المختص بالتواصل معك هاتفياً عبر الرقم المسجل لتحديد الموعد الأنسب للمعاينة الميدانية.
             </p>
             <div className="pt-4 flex justify-center gap-3">
               <button
                 onClick={onClose}
-                className="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 إغلاق النافذة
               </button>
@@ -112,10 +112,10 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                 <Sparkles className="w-3.5 h-3.5 text-red-600" />
                 <span>استشارة هندسية ومعاينة مجانية</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+              <h3 className="text-xl sm:text-2xl font-black text-zinc-900">
                 احجز موعد معاينة ميدانية <span className="text-red-600">لوحدتك</span>
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-zinc-500">
                 يقوم مهندس متخصص بزيارة موقعك لرفع المقاسات وتقديم مقايسة دقيقة بدون أي التزام مالي.
               </p>
             </div>
@@ -125,7 +125,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                  <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                     الاسم بالكامل *
                   </label>
                   <input
@@ -134,12 +134,12 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     placeholder="مثال: م. أحمد عبد العزيز"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-red-600 focus:bg-white outline-none font-medium"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 placeholder-zinc-400 focus:border-red-600 focus:bg-white outline-none font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                  <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                     رقم الهاتف / الواتساب *
                   </label>
                   <input
@@ -148,14 +148,14 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     placeholder="01006191995"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-red-600 focus:bg-white outline-none text-left font-mono font-bold"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 placeholder-zinc-400 focus:border-red-600 focus:bg-white outline-none text-left font-mono font-bold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                  <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                     موقع الوحدة / المدينة
                   </label>
                   <input
@@ -163,18 +163,18 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     placeholder="مثال: التجمع الخامس، زايد..."
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-red-600 focus:bg-white outline-none font-medium"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 placeholder-zinc-400 focus:border-red-600 focus:bg-white outline-none font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                  <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                     نوع الوحدة
                   </label>
                   <select
                     value={unitType}
                     onChange={(e) => setUnitType(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:border-red-600 focus:bg-white outline-none font-medium"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 focus:border-red-600 focus:bg-white outline-none font-medium"
                   >
                     <option value="شقة سكنية">شقة سكنية</option>
                     <option value="دوبلكس / بنتهاوس">دوبلكس / بنتهاوس</option>
@@ -185,7 +185,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                  <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                     المساحة التقديرية (م²)
                   </label>
                   <input
@@ -193,14 +193,14 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     placeholder="120"
                     value={area}
                     onChange={(e) => setArea(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-red-600 focus:bg-white outline-none text-left font-mono font-bold"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 placeholder-zinc-400 focus:border-red-600 focus:bg-white outline-none text-left font-mono font-bold"
                   />
                 </div>
               </div>
 
               {/* Package Selection */}
               <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                   الباقة أو النظام المفضل
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -212,7 +212,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                       className={`p-2.5 rounded-xl text-center border text-xs font-bold transition-all cursor-pointer ${
                         selectedPkg === pkg.id
                           ? 'bg-red-600 text-white border-red-600 shadow-2xs'
-                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                          : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                       }`}
                     >
                       <span className="block">{pkg.name}</span>
@@ -224,8 +224,8 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     onClick={() => setSelectedPkg('supervision')}
                     className={`p-2.5 rounded-xl text-center border text-xs font-bold transition-all cursor-pointer ${
                       selectedPkg === 'supervision'
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                        ? 'bg-zinc-900 text-white border-zinc-900 shadow-2xs'
+                        : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
                     <span className="block">إشراف {companyInfo.supervisionRate}%</span>
@@ -236,7 +236,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
 
               {/* Payment preference */}
               <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                   نظام السداد المفضل
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -246,7 +246,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     className={`p-2.5 rounded-xl border text-right text-xs font-bold transition-all cursor-pointer ${
                       paymentType === 'installment_12_zero'
                         ? 'bg-red-50 text-red-700 border-red-600 shadow-2xs'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                        : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
                     عرض 12 شهر (0% فوائد)
@@ -257,8 +257,8 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     onClick={() => setPaymentType('installment_24')}
                     className={`p-2.5 rounded-xl border text-right text-xs font-bold transition-all cursor-pointer ${
                       paymentType === 'installment_24'
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                        ? 'bg-zinc-900 text-white border-zinc-900 shadow-2xs'
+                        : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
                     تقسيط حتى 24 شهر (مقدم 35%)
@@ -269,8 +269,8 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                     onClick={() => setPaymentType('cash')}
                     className={`p-2.5 rounded-xl border text-right text-xs font-bold transition-all cursor-pointer ${
                       paymentType === 'cash'
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                        ? 'bg-zinc-900 text-white border-zinc-900 shadow-2xs'
+                        : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
                     دفع كاش (تسليم 3-4 شهور)
@@ -280,7 +280,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
 
               {/* Notes */}
               <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                   ملاحظات أو تعديلات معمارية خاصة (اختياري)
                 </label>
                 <textarea
@@ -288,7 +288,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                   placeholder="أي تفاصيل ترغب في إضافتها مثل: هدم جدران، سمارت هوم، مواعيد مناسبة للاتصال..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:border-red-600 focus:bg-white outline-none font-medium"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl p-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-red-600 focus:bg-white outline-none font-medium"
                 />
               </div>
 

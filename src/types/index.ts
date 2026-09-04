@@ -1,3 +1,5 @@
+export type PageTab = 'home' | 'about' | 'packages' | 'calculator' | 'process' | 'blog' | 'tips' | 'contact';
+
 export type PackageTier = 'basic' | 'silver' | 'gold' | 'diamond';
 
 export interface PackageFeature {
@@ -50,3 +52,47 @@ export interface ConsultationForm {
   location: string;
   notes: string;
 }
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: 'residential' | 'villa' | 'commercial' | 'duplex';
+  categoryLabel: string;
+  location: string;
+  area: number;
+  package: string;
+  duration: string;
+  year: string;
+  coverImage: string;
+  beforeImage?: string;
+  afterImage?: string;
+  images: string[];
+  description: string;
+  keyFeatures: string[];
+  badge?: string;
+}
+
+export interface BlogArticle {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  readTime: string;
+  date: string;
+  image: string;
+  summary: string;
+  content: string[];
+  checklist?: string[];
+}
+
+export interface TestimonialItem {
+  id: string;
+  clientName: string;
+  unitType: string;
+  location: string;
+  rating: number;
+  review: string;
+  package: string;
+  date: string;
+}
+

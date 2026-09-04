@@ -116,20 +116,20 @@ ${
   const whatsappUrl = `https://wa.me/${cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone}?text=${encodeURIComponent(quoteText)}`;
 
   return (
-    <section id="calculator" className="py-20 sm:py-24 relative bg-slate-50 border-b border-slate-200">
+    <section id="calculator" className="py-20 sm:py-24 relative bg-zinc-50 border-b border-zinc-200">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-900 text-xs font-bold uppercase tracking-wider shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-zinc-200 text-zinc-900 text-xs font-bold uppercase tracking-wider shadow-2xs">
             <Calculator className="w-3.5 h-3.5 text-red-600" />
             <span>حاسبة التكلفة والتقسيط التفاعلية الفورية</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-zinc-900 tracking-tight">
             احسب تكلفة تشطيب وحدتك <span className="text-red-600">وقسطك الشهري بدقة</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
             حدد مساحة وحدتك بالمتر المربع واختر باقتك المفضلة ونظام السداد لمشاهدة التكلفة الإجمالية والدفعات والأقساط الشهرية بدقة وشفافية.
           </p>
         </div>
@@ -138,25 +138,25 @@ ${
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Controls Column */}
-          <div className="lg:col-span-7 space-y-8 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs">
+          <div className="lg:col-span-7 space-y-8 bg-white p-6 sm:p-8 rounded-2xl border border-zinc-200 shadow-2xs">
             
             {/* 1. Area Slider & Input */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+                <label className="text-xs sm:text-sm font-bold text-zinc-900 flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-black flex items-center justify-center">1</span>
                   مساحة الوحدة (بالمتر المربع):
                 </label>
-                <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+                <div className="flex items-center gap-2 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-xl">
                   <input
                     type="number"
                     min="30"
                     max="600"
                     value={area}
                     onChange={(e) => setArea(Math.max(1, Number(e.target.value) || 0))}
-                    className="w-20 bg-transparent text-slate-900 font-black font-mono text-base text-center outline-none"
+                    className="w-20 bg-transparent text-zinc-900 font-black font-mono text-base text-center outline-none"
                   />
-                  <span className="text-xs text-slate-500 font-medium">م²</span>
+                  <span className="text-xs text-zinc-500 font-medium">م²</span>
                 </div>
               </div>
 
@@ -168,7 +168,7 @@ ${
                 step="5"
                 value={area}
                 onChange={(e) => setArea(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
+                className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-red-600"
               />
 
               {/* Quick Area Chips */}
@@ -181,7 +181,7 @@ ${
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       area === preset
                         ? 'bg-red-600 text-white shadow-2xs'
-                        : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 border border-slate-200'
+                        : 'bg-zinc-100 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200 border border-zinc-200'
                     }`}
                   >
                     {preset} م²
@@ -192,7 +192,7 @@ ${
 
             {/* 2. Package Selector */}
             <div className="space-y-4">
-              <label className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+              <label className="text-xs sm:text-sm font-bold text-zinc-900 flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-black flex items-center justify-center">2</span>
                 اختر باقة التشطيب:
               </label>
@@ -208,21 +208,21 @@ ${
                       className={`p-3.5 rounded-xl border text-right transition-all cursor-pointer flex flex-col justify-between ${
                         isSelected
                           ? 'bg-red-50/50 border-2 border-red-600 shadow-2xs'
-                          : 'bg-white border-slate-200 hover:border-slate-300 text-slate-600'
+                          : 'bg-white border-zinc-200 hover:border-zinc-300 text-zinc-600'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold text-slate-900">{pkg.name}</span>
+                          <span className="text-xs font-bold text-zinc-900">{pkg.name}</span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-red-600 shrink-0" />}
                         </div>
-                        <span className="text-[10px] text-slate-400 font-mono block">{pkg.englishName}</span>
+                        <span className="text-[10px] text-zinc-400 font-mono block">{pkg.englishName}</span>
                       </div>
-                      <div className="mt-3 pt-2 border-t border-slate-100">
-                        <span className="text-xs font-black font-mono text-slate-900 block">
+                      <div className="mt-3 pt-2 border-t border-zinc-100">
+                        <span className="text-xs font-black font-mono text-zinc-900 block">
                           {pkg.pricePerMeter.toLocaleString('ar-EG')}
                         </span>
-                        <span className="text-[9px] text-slate-400">ج.م / م²</span>
+                        <span className="text-[9px] text-zinc-400">ج.م / م²</span>
                       </div>
                     </button>
                   );
@@ -232,7 +232,7 @@ ${
 
             {/* 3. Payment Plan Selector */}
             <div className="space-y-4">
-              <label className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+              <label className="text-xs sm:text-sm font-bold text-zinc-900 flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-black flex items-center justify-center">3</span>
                 اختر نظام السداد والتقسيط:
               </label>
@@ -243,8 +243,8 @@ ${
                 <div
                   className={`rounded-xl border transition-all overflow-hidden ${
                     selectedPlan === 'installment_interest'
-                      ? 'bg-slate-50/50 border-2 border-red-600 shadow-2xs'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
+                      ? 'bg-zinc-50/50 border-2 border-red-600 shadow-2xs'
+                      : 'bg-white border-zinc-200 hover:border-zinc-300'
                   }`}
                 >
                   <button
@@ -254,17 +254,17 @@ ${
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-slate-900">نظام التقسيط المرن</span>
-                        <span className="px-2 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wider">
+                        <span className="text-sm font-bold text-zinc-900">نظام التقسيط المرن</span>
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-900 text-white text-[10px] font-bold tracking-wider">
                           فترات حتى 24 شهر
                         </span>
                       </div>
-                      <p className="text-xs text-slate-500 font-medium">
+                      <p className="text-xs text-zinc-500 font-medium">
                         مقدم يبدأ من 35% وفترات سداد مريحة وميسرة (12، 18، 24 شهراً) لتناسب تدفقاتك المالية.
                       </p>
                     </div>
                     <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mr-3 ${
-                      selectedPlan === 'installment_interest' ? 'border-red-600' : 'border-slate-300'
+                      selectedPlan === 'installment_interest' ? 'border-red-600' : 'border-zinc-300'
                     }`}>
                       {selectedPlan === 'installment_interest' && <div className="w-2 h-2 rounded-full bg-red-600" />}
                     </div>
@@ -272,11 +272,11 @@ ${
 
                   {/* Sub-options when installment_interest is active */}
                   {selectedPlan === 'installment_interest' && (
-                    <div className="px-4 pb-4 pt-2 border-t border-slate-200 space-y-4 bg-white">
+                    <div className="px-4 pb-4 pt-2 border-t border-zinc-200 space-y-4 bg-white">
                       
                       {/* Duration Selector */}
                       <div>
-                        <span className="text-xs font-bold text-slate-900 block mb-2">
+                        <span className="text-xs font-bold text-zinc-900 block mb-2">
                           مدة التقسيط:
                         </span>
                         <div className="grid grid-cols-3 gap-2">
@@ -291,8 +291,8 @@ ${
                               onClick={() => setInstallmentDuration(d.months)}
                               className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                                 installmentDuration === d.months
-                                  ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                                  ? 'bg-zinc-900 text-white border-zinc-900 shadow-2xs'
+                                  : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                               }`}
                             >
                               <span className="text-xs font-bold block">{d.label}</span>
@@ -303,7 +303,7 @@ ${
 
                       {/* Down payment Selector */}
                       <div>
-                        <span className="text-xs font-bold text-slate-900 block mb-2">
+                        <span className="text-xs font-bold text-zinc-900 block mb-2">
                           نسبة مقدم التعاقد:
                         </span>
                         <div className="grid grid-cols-3 gap-2">
@@ -319,11 +319,11 @@ ${
                               className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                                 downPaymentRate === dp.pct
                                   ? 'bg-red-50 text-red-700 border-red-200 font-bold shadow-2xs'
-                                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                                  : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300'
                               }`}
                             >
                               <span className="text-xs block">{dp.label}</span>
-                              <span className="text-[10px] text-slate-400 block">{dp.note}</span>
+                              <span className="text-[10px] text-zinc-400 block">{dp.note}</span>
                             </button>
                           ))}
                         </div>
@@ -340,22 +340,22 @@ ${
                   className={`w-full p-4 rounded-xl border text-right transition-all cursor-pointer flex items-center justify-between ${
                     selectedPlan === 'zero_12'
                       ? 'bg-red-50/50 border-2 border-red-600 shadow-2xs'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
+                      : 'bg-white border-zinc-200 hover:border-zinc-300'
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">عرض التقسيط بدون فوائد (0% فوائد)</span>
+                      <span className="text-sm font-bold text-zinc-900">عرض التقسيط بدون فوائد (0% فوائد)</span>
                       <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold border border-red-200">
                         عرض حصري
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 font-medium">
+                    <p className="text-xs text-zinc-500 font-medium">
                       مقدم 50% وقسّط الباقي على 12 شهراً بدون أي فوائد إطلاقاً (مدة التنفيذ: 6-7 شهور).
                     </p>
                   </div>
                   <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mr-3 ${
-                    selectedPlan === 'zero_12' ? 'border-red-600' : 'border-slate-300'
+                    selectedPlan === 'zero_12' ? 'border-red-600' : 'border-zinc-300'
                   }`}>
                     {selectedPlan === 'zero_12' && <div className="w-2 h-2 rounded-full bg-red-600" />}
                   </div>
@@ -367,25 +367,25 @@ ${
                   onClick={() => setSelectedPlan('cash')}
                   className={`w-full p-4 rounded-xl border text-right transition-all cursor-pointer flex items-center justify-between ${
                     selectedPlan === 'cash'
-                      ? 'bg-slate-50/50 border-2 border-slate-900 shadow-2xs'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
+                      ? 'bg-zinc-50/50 border-2 border-zinc-900 shadow-2xs'
+                      : 'bg-white border-zinc-200 hover:border-zinc-300'
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">نظام الدفع الكاش (مراحل سداد)</span>
+                      <span className="text-sm font-bold text-zinc-900">نظام الدفع الكاش (مراحل سداد)</span>
                       <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
                         أسرع تسليم (3-4 شهور)
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 font-medium">
+                    <p className="text-xs text-zinc-500 font-medium">
                       سداد مرحلي (85% قبل تنفيذ كل مرحلة و 15% عند التسليم النهائي والمطابقة).
                     </p>
                   </div>
                   <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mr-3 ${
-                    selectedPlan === 'cash' ? 'border-slate-900' : 'border-slate-300'
+                    selectedPlan === 'cash' ? 'border-zinc-900' : 'border-zinc-300'
                   }`}>
-                    {selectedPlan === 'cash' && <div className="w-2 h-2 rounded-full bg-slate-900" />}
+                    {selectedPlan === 'cash' && <div className="w-2 h-2 rounded-full bg-zinc-900" />}
                   </div>
                 </button>
 
@@ -396,30 +396,30 @@ ${
 
           {/* Result Output Card */}
           <div className="lg:col-span-5 sticky top-28 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-2xs relative overflow-hidden">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-zinc-200 shadow-2xs relative overflow-hidden">
               
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-100">
+                <span className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-red-600" />
                   تفاصيل وحسبة المقايسة التقديرية
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-slate-100 text-[11px] text-slate-800 font-bold border border-slate-200">
+                <span className="px-2.5 py-1 rounded-full bg-zinc-100 text-[11px] text-zinc-800 font-bold border border-zinc-200">
                   {area} م² • {currentPkg.name}
                 </span>
               </div>
 
               {/* Total Base Cost Display */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center mb-6">
-                <span className="text-xs font-semibold text-slate-500 block mb-1">
+              <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-center mb-6">
+                <span className="text-xs font-semibold text-zinc-500 block mb-1">
                   تكلفة التشطيب الأساسية (سعر المتر × المساحة)
                 </span>
                 <div className="flex items-baseline justify-center gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-black font-mono text-slate-900 tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-black font-mono text-zinc-900 tracking-tight">
                     {totalPrice.toLocaleString('ar-EG')}
                   </span>
-                  <span className="text-xs font-bold text-slate-500">جنيه مصري</span>
+                  <span className="text-xs font-bold text-zinc-500">جنيه مصري</span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-zinc-400 mt-1">
                   ({currentPkg.pricePerMeter.toLocaleString('ar-EG')} ج.م × {area} م²)
                 </p>
               </div>
@@ -428,22 +428,22 @@ ${
               <div className="space-y-3 mb-6">
                 {selectedPlan === 'cash' ? (
                   <>
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
-                      <span className="text-slate-600 font-medium">سداد مراحل التنفيذ (85%):</span>
-                      <span className="font-bold font-mono text-slate-900">{downPayment.toLocaleString('ar-EG')} ج.م</span>
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm">
+                      <span className="text-zinc-600 font-medium">سداد مراحل التنفيذ (85%):</span>
+                      <span className="font-bold font-mono text-zinc-900">{downPayment.toLocaleString('ar-EG')} ج.م</span>
                     </div>
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
-                      <span className="text-slate-600 font-medium">عند التسليم النهائي والمطابقة (15%):</span>
-                      <span className="font-bold font-mono text-slate-900">{remainingPrincipal.toLocaleString('ar-EG')} ج.م</span>
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm">
+                      <span className="text-zinc-600 font-medium">عند التسليم النهائي والمطابقة (15%):</span>
+                      <span className="font-bold font-mono text-zinc-900">{remainingPrincipal.toLocaleString('ar-EG')} ج.م</span>
                     </div>
                   </>
                 ) : selectedPlan === 'zero_12' ? (
                   <>
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
-                      <span className="text-slate-600 font-medium">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm">
+                      <span className="text-zinc-600 font-medium">
                         المقدم المطلوب (50%):
                       </span>
-                      <span className="font-bold font-mono text-slate-900">{downPayment.toLocaleString('ar-EG')} ج.م</span>
+                      <span className="font-bold font-mono text-zinc-900">{downPayment.toLocaleString('ar-EG')} ج.م</span>
                     </div>
 
                     <div className="flex items-center justify-between p-3.5 rounded-xl bg-red-600 text-white text-xs sm:text-sm shadow-2xs">
@@ -457,18 +457,18 @@ ${
                 ) : (
                   /* Installment with 24% Annual Interest */
                   <>
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
-                      <span className="text-slate-600 font-medium">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm">
+                      <span className="text-zinc-600 font-medium">
                         المقدم المطلوب ({downPaymentRate}%):
                       </span>
-                      <span className="font-bold font-mono text-slate-900">{downPayment.toLocaleString('ar-EG')} ج.م</span>
+                      <span className="font-bold font-mono text-zinc-900">{downPayment.toLocaleString('ar-EG')} ج.م</span>
                     </div>
 
                     {/* Monthly Installment Big Highlight */}
-                    <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm shadow-2xs">
+                    <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 text-white text-xs sm:text-sm shadow-2xs">
                       <div>
                         <span className="text-white font-bold block">القسط الشهري:</span>
-                        <span className="text-[10px] text-slate-400">لمدة {monthsCount} شهر متساوي</span>
+                        <span className="text-[10px] text-zinc-400">لمدة {monthsCount} شهر متساوي</span>
                       </div>
                       <div className="text-left">
                         <span className="text-xl font-black font-mono text-white block">
@@ -480,12 +480,12 @@ ${
                 )}
 
                 {/* Delivery Time Row */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                  <span className="text-slate-500 flex items-center gap-1.5">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs">
+                  <span className="text-zinc-500 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-red-600" />
                     مدة التنفيذ والاستلام:
                   </span>
-                  <span className="font-bold text-slate-900">{deliveryTimeline}</span>
+                  <span className="font-bold text-zinc-900">{deliveryTimeline}</span>
                 </div>
 
                 {/* 3D Preview Tag */}
@@ -515,7 +515,7 @@ ${
                   <button
                     type="button"
                     onClick={handleCopyQuote}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold border border-slate-200 transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 text-xs font-bold border border-zinc-200 transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -524,7 +524,7 @@ ${
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-slate-400" />
+                        <Copy className="w-3.5 h-3.5 text-zinc-400" />
                         <span>نسخ المقايسة</span>
                       </>
                     )}
@@ -533,7 +533,7 @@ ${
                   <button
                     type="button"
                     onClick={onOpenConsultation}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                     <span>حجز معاينة</span>
