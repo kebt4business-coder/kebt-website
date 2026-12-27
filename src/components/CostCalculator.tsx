@@ -42,7 +42,6 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
 
   // Base Calculations
   const totalPrice = area * currentPkg.pricePerMeter;
-  const ANNUAL_INTEREST_RATE = 24; // 24% annual interest rate
 
   let downPayment = 0;
   let remainingPrincipal = 0;
@@ -58,12 +57,11 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
     planTitle = `نظام التقسيط (${monthsCount} شهر - مقدم ${downPaymentRate}%)`;
     downPayment = Math.round(totalPrice * (downPaymentRate / 100));
     remainingPrincipal = totalPrice - downPayment;
-    
-    // Internal calculation: 24% annual rate
-    const durationInYears = monthsCount / 12;
-    totalInterest = Math.round(remainingPrincipal * (ANNUAL_INTEREST_RATE / 100) * durationInYears);
-    totalFinancedWithInterest = remainingPrincipal + totalInterest;
-    monthlyInstallment = Math.round(totalFinancedWithInterest / monthsCount);
+
+    // Zero interest: the remaining balance is split equally over the months
+    totalInterest = 0;
+    totalFinancedWithInterest = remainingPrincipal;
+    monthlyInstallment = Math.round(remainingPrincipal / monthsCount);
     deliveryTimeline = 'من 6 إلى 7 شهور';
   } else if (selectedPlan === 'zero_12') {
     monthsCount = 12;
@@ -101,6 +99,8 @@ ${
 - نسبة الفائدة: 0% بدون فوائد
 - القسط الشهري: ${monthlyInstallment.toLocaleString('ar-EG')} ج.م لمدة 12 شهر`
     : `- المقدم المطلوب (${downPaymentRate}%): ${downPayment.toLocaleString('ar-EG')} ج.م
+- المتبقي للتقسيط: ${remainingPrincipal.toLocaleString('ar-EG')} ج.م
+- نسبة الفائدة: 0% بدون فوائد
 - القسط الشهري: ${monthlyInstallment.toLocaleString('ar-EG')} ج.م لمدة ${monthsCount} شهر`
 }
 - مدة التنفيذ والاستلام: ${deliveryTimeline}
@@ -455,7 +455,7 @@ ${
                     </div>
                   </>
                 ) : (
-                  /* Installment with 24% Annual Interest */
+                  /* Flexible installment (0% interest) */
                   <>
                     <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm">
                       <span className="text-zinc-600 font-medium">

@@ -160,7 +160,7 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
                   </label>
                   <input
                     type="text"
-                    placeholder="مثال: التجمع الخامس، زايد..."
+                    placeholder="مثال: التجمع الخامس، زايد، حدائق أكتوبر..."
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 placeholder-zinc-400 focus:border-red-600 focus:bg-white outline-none font-medium"
