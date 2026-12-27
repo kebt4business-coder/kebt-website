@@ -306,7 +306,7 @@ export const PAYMENT_SYSTEMS: PaymentSystem[] = [
     badge: 'أطول فترة سداد',
     downPaymentPercent: 35,
     durationMonths: 24,
-    interestRate: 24,
+    interestRate: 0,
     deliveryTime: '6 إلى 7 شهور',
     description: 'ابدأ بمقدم 35% فقط واستمتع بفترة سداد مرنة تمتد حتى 24 شهراً لتناسب تدفقاتك المالية.',
     highlights: [

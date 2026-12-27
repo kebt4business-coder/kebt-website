@@ -10,7 +10,8 @@ import {
   CheckCircle2, 
   Calculator, 
   FileText,
-  BadgePercent
+  BadgePercent,
+  MapPin
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -59,6 +60,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCalculator, onOp
                   بأعلى معايير الجودة والإتقان
                 </span>
               </h1>
+
+              <div className="inline-flex items-start gap-2 px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-[11px] sm:text-xs font-bold text-zinc-700">
+                <MapPin className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" />
+                <span>نخدم: التجمع الخامس • الشيخ زايد • 6 أكتوبر • حدائق أكتوبر • العاصمة الإدارية</span>
+              </div>
             </div>
 
             <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl font-normal">

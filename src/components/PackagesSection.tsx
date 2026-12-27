@@ -21,6 +21,10 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
 }) => {
   const { packagesData, companyInfo } = useSiteData();
 
+  // wa.me needs the international format, so strip the local leading zero (01006191995 -> 201006191995)
+  const cleanPhone = companyInfo.phone.replace(/[^0-9]/g, '');
+  const whatsappNumber = cleanPhone.startsWith('0') ? `2${cleanPhone}` : cleanPhone;
+
   const getPackageColorStyles = (id: PackageTier) => {
     switch (id) {
       case 'basic':
@@ -185,7 +189,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                   </button>
 
                   <a
-                    href={`https://wa.me/${companyInfo.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`مرحباً شركة الكارما، أرغب في الاستفسار عن تفاصيل ${pkg.name} (${pkg.pricePerMeter} ج/م) ومواعيد المعاينة`)}`}
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`مرحباً شركة الكارما، أرغب في الاستفسار عن تفاصيل ${pkg.name} (${pkg.pricePerMeter} ج/م) ومواعيد المعاينة`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 font-bold text-xs transition-colors"
