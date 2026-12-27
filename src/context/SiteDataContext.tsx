@@ -143,39 +143,14 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const saved = localStorage.getItem(STORAGE_KEY_LEADS);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        // Drop the old demo leads that earlier versions seeded into storage
+        if (Array.isArray(parsed)) return parsed.filter((l) => l && l.id !== 'sample-1' && l.id !== 'sample-2');
       }
     } catch {
       // ignore
     }
-    return [
-      {
-        id: 'sample-1',
-        date: new Date(Date.now() - 1000 * 60 * 60 * 24).toLocaleDateString('ar-EG'),
-        name: 'م. أحمد عبد الرحمن',
-        phone: '01012345678',
-        location: 'التجمع الخامس - حي النرجس',
-        unitType: 'شقة سكنية',
-        area: 160,
-        package: 'باقة جولد (GOLD)',
-        paymentType: 'عرض 12 شهر (0% فوائد)',
-        notes: 'يرغب في تعديل إضاءة بيت النور والريسبشن',
-        status: 'new'
-      },
-      {
-        id: 'sample-2',
-        date: new Date(Date.now() - 1000 * 60 * 60 * 48).toLocaleDateString('ar-EG'),
-        name: 'د. سارة عادل',
-        phone: '01198765432',
-        location: 'الشيخ زايد',
-        unitType: 'دوبلكس / بنتهاوس',
-        area: 240,
-        package: 'باقة دايموند (DIAMOND)',
-        paymentType: 'تقسيط 24 شهر',
-        notes: 'مطلوب معاينة هندسية خلال الأسبوع القادم',
-        status: 'contacted'
-      }
-    ];
+    // No seeded/demo leads: the admin panel must only show real requests
+    return [];
   });
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);

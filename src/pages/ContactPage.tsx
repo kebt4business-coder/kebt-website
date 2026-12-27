@@ -22,6 +22,8 @@ interface ContactPageProps {
 export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const { companyInfo } = useSiteData();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState('');
+  const [popupBlocked, setPopupBlocked] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -38,6 +40,25 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
       alert('يرجى ملء الاسم ورقم الهاتف للتواصل');
       return;
     }
+
+    // Build the lead as a WhatsApp message so it reaches the team directly
+    const message = `طلب حجز معاينة واستشارة هندسية - شركة الكارما (${companyInfo.acronym}):
+- الاسم: ${formData.name}
+- الهاتف: ${formData.phone}
+- الموقع / المدينة: ${formData.unitLocation || 'غير محدد'}
+- حالة الوحدة: ${formData.unitStatus}
+- المساحة: ${formData.unitArea} م²
+- الباقة المفضلة: ${formData.preferredPackage}
+${formData.notes ? `- ملاحظات إضافية: ${formData.notes}` : ''}
+يرجى التواصل معي لتأكيد موعد المعاينة.`;
+
+    const cleanPhone = companyInfo.phone.replace(/[^0-9]/g, '');
+    const intlPhone = cleanPhone.startsWith('0') ? `2${cleanPhone}` : cleanPhone;
+    const url = `https://wa.me/${intlPhone}?text=${encodeURIComponent(message)}`;
+
+    const opened = window.open(url, '_blank');
+    setWhatsappLink(url);
+    setPopupBlocked(!opened);
     setIsSubmitted(true);
   };
 
@@ -204,14 +225,48 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-black text-emerald-950">
-                  تم استلام طلب المعاينة بنجاح!
+                  طلبك جاهز.. باقي خطوة واحدة على الواتساب
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed max-w-md mx-auto">
-                  شكراً لثقتك في <strong>شركة الكارما (KEBT)</strong>. سيقوم أحد مهندسينا بالاتصال بك على رقم ({formData.phone}) خلال ساعات قليلة لتأكيد الموعد المناسب لزيارة الموقع.
+                  جهزنا لك رسالة واتساب فيها كل بيانات وحدتك. لو الرسالة اتفتحت عندك، اضغط زر الإرسال في الواتساب عشان يوصلنا طلبك ويتم التواصل معك لتحديد موعد المعاينة.
                 </p>
-                <div className="pt-2">
+
+                {popupBlocked && (
+                  <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed max-w-md mx-auto">
+                    المتصفح منع فتح الواتساب تلقائياً. اضغط الزر الأخضر بالأسفل لفتح الرسالة وإرسالها.
+                  </div>
+                )}
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-2"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>فتح رسالة الواتساب</span>
+                  </a>
+                  <a
+                    href={`tel:${companyInfo.phone}`}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-zinc-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition-colors inline-flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>أو اتصل بنا: <span className="font-mono">{companyInfo.phoneDisplay}</span></span>
+                  </a>
+                </div>
+
+                <p className="text-[11px] text-emerald-800 leading-relaxed max-w-md mx-auto">
+                  لو الواتساب مش متاح عندك، اتصل بنا مباشرة على <a href={`tel:${companyInfo.phone}`} className="font-mono font-bold underline">{companyInfo.phoneDisplay}</a> وهنسجل طلبك على الفور.
+                </p>
+
+                <div className="pt-1">
                   <button
-                    onClick={() => setIsSubmitted(false)}
+                    onClick={() => {
+                      setIsSubmitted(false);
+                      setPopupBlocked(false);
+                      setWhatsappLink('');
+                    }}
                     className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     تسجيل طلب آخر
