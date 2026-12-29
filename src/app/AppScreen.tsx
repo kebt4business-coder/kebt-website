@@ -159,25 +159,26 @@ export function AppScreen() {
   const interest = Math.round(rest * 0.24 * (months / 12));
   const restAfter = rest + interest;
   const monthly = months > 0 ? Math.round(restAfter / months) : 0;
-  const payMsg = (label: 'نقدي' | 'تقسيط') =>
-    [
-      `${pkg.name} - كارما KEBT`,
-      'نوع التعاقد: باقة جاهزة',
-      `نوع الدفع: ${label}`,
-      `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
-      `سعر المتر: ${money(pkg.price)} ج.م`,
-      `الإجمالي: ${money(ptotal)} ج.م`,
-      ...(label === 'تقسيط'
-        ? [
-            `المقدم: ${down}% = ${money(downEGP)} ج.م`,
-            `المتبقي: ${money(rest)} ج.م على ${months} شهر`,
-            `القسط الشهري: ${money(monthly)} ج.م`,
-          ]
-        : []),
-    ].join('\n');
-  const cashMsg = payMsg('نقدي');
-  const instMsg = payMsg('تقسيط');
+  const cashMsg = [
+    `${pkg.name} - كارما KEBT`,
+    'نوع التعاقد: باقة جاهزة',
+    'نوع الدفع: نقدي',
+    `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
+    `سعر المتر: ${money(pkg.price)} ج.م`,
+    `الإجمالي: ${money(ptotal)} ج.م`,
+  ].join('\n');
+  const instMsg = [
+    `${pkg.name} - كارما KEBT`,
+    'نوع التعاقد: باقة جاهزة',
+    'نوع الدفع: تقسيط',
+    `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
+    `نسبة المقدم: ${down}%`,
+    `مبلغ المقدم: ${money(downEGP)} ج.م`,
+    `القسط الشهري: ${money(monthly)} ج.م`,
+    `عدد الشهور: ${months}`,
+  ].join('\n');
   const areaNote = areaNum > 0 ? 'الإجمالي محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب الإجمالي بحسبها.';
+  const areaNoteInst = areaNum > 0 ? 'القسط محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب القسط بحسبها.';
   const PkgChips = () => (
     <div className="kapp-pkgsel" role="tablist" aria-label="اختيار الباقة">
       {PACKAGES.map((x) => (
@@ -432,10 +433,7 @@ export function AppScreen() {
                       </div>
                     </div>
                     <div className="kapp-card" style={{ marginTop: 12 }}>
-                      <div className="kapp-calcrow"><span>سعر المتر</span><b><bdi dir="ltr">{money(pkg.price)}</bdi> ج.م</b></div>
-                      <div className="kapp-calcrow"><span>المساحة</span><b><bdi dir="ltr">{basis}</bdi> م²</b></div>
-                      <div className="kapp-calcrow big"><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
-                      <div className="kapp-inst">
+                      <div className="kapp-inst" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
                         <div className="kapp-inst-head">احسب القسط</div>
                         <div className="kapp-inst-row">
                           <div className="kapp-inst-field">
@@ -450,13 +448,12 @@ export function AppScreen() {
                         </div>
                         <p className="kapp-note" style={{ textAlign: 'right', margin: '8px 0 0' }}>الحد الأدنى للمقدم <bdi dir="ltr">35%</bdi>.</p>
                         <div className="kapp-inst-out">
-                          <div><span>المقدم</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
-                          <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
+                          <div><span>المقدم (<bdi dir="ltr">{down}%</bdi>)</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
                           <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
                         </div>
                       </div>
                     </div>
-                    <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
+                    <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNoteInst}</p>
                   </div>
                 </>
               )}
