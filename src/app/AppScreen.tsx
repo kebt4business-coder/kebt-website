@@ -126,7 +126,7 @@ export function AppScreen() {
   const [area, setArea] = useState('');
   const [down, setDown] = useState(35);
   const [months, setMonths] = useState(24);
-  const [form, setForm] = useState({ name: '', phone: '', area: '', region: REGIONS[0] });
+  const [form, setForm] = useState({ name: '', phone: '', area: '', region: '' });
   const [booting, setBooting] = useState(true);
 
   useEffect(() => {
@@ -140,7 +140,8 @@ export function AppScreen() {
   const go = (s: Screen) => () => setScreen(s);
   const activeTab: Screen = screen === 'packages' || screen === 'book' ? screen : 'home';
 
-  const ready = form.name.trim().length > 1 && form.phone.replace(/\D/g, '').length >= 10;
+  const phoneOk = /^01\d{9}$/.test(form.phone.replace(/\D/g, ''));
+  const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
   const bookMsg = `حجز معاينة - كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالتليفون: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
 
   return (
@@ -294,6 +295,7 @@ export function AppScreen() {
                       <div className="kapp-field">
                         <label>التليفون</label>
                         <input className="kapp-input" dir="ltr" inputMode="tel" placeholder="01xxxxxxxxx" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                        {form.phone.trim() !== '' && !phoneOk && <span className="kapp-err">التليفون لازم ١١ رقم ويبدأ بـ 01</span>}
                       </div>
                       <div className="kapp-field">
                         <label>مساحة الوحدة (م²)</label>
@@ -301,8 +303,9 @@ export function AppScreen() {
                       </div>
                       <div className="kapp-field">
                         <label>المنطقة</label>
-                        <select className="kapp-input" value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })}>
-                          {REGIONS.map((r) => <option key={r}>{r}</option>)}
+                        <select className={'kapp-input' + (form.region ? '' : ' is-empty')} value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })}>
+                          <option value="" disabled>اختر المنطقة</option>
+                          {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
                         </select>
                       </div>
                     </div>
@@ -311,7 +314,7 @@ export function AppScreen() {
                     ) : (
                       <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} ابعت الحجز على واتساب</button>
                     )}
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'هيفتح واتساب بالبيانات جاهزة، تبعت الرسالة من عندك.' : 'اكتب الاسم والتليفون الأول عشان الحجز يتبعت.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'هيفتح واتساب بالبيانات جاهزة، تبعت الرسالة من عندك.' : 'الاسم والتليفون والمنطقة مطلوبين عشان الحجز يتبعت.'}</p>
                   </div>
                 </>
               )}

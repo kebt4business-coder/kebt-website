@@ -84,6 +84,8 @@
 .kapp-total .row + .row{margin-top:8px;}
 .kapp-total .row span{font-size:11.5px;color:var(--muted);}
 .kapp-input::placeholder{color:#B5B0A6;font-weight:400;}
+.kapp-input.is-empty{color:#B5B0A6;font-weight:400;}
+.kapp-err{display:block;margin-top:5px;font-size:10.5px;line-height:16px;font-weight:600;color:var(--ink);opacity:.75;}
 .kapp-total .row b{font-family:var(--kufi);font-weight:700;font-size:19px;line-height:26px;white-space:nowrap;}
 .kapp-total .row b.sm{font-size:15px;line-height:22px;}
 
