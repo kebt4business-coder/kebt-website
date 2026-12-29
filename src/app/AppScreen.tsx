@@ -156,7 +156,9 @@ export function AppScreen() {
   const ptotal = basis * pkg.price;
   const downEGP = Math.round((ptotal * down) / 100);
   const rest = ptotal - downEGP;
-  const monthly = months > 0 ? Math.round(rest / months) : 0;
+  const interest = Math.round(rest * 0.24 * (months / 12));
+  const restAfter = rest + interest;
+  const monthly = months > 0 ? Math.round(restAfter / months) : 0;
   const payMsg = (label: 'نقدي' | 'تقسيط') =>
     [
       `${pkg.name} - كارما KEBT`,
