@@ -287,13 +287,6 @@ export function AppScreen() {
               {screen === 'packages' && (
                 <>
                   <Head title="الباقات" onBack={go('home')} />
-                  <div className="kapp-paybar">
-                    <span className="kapp-pay-l">طريقة الدفع</span>
-                    <div className="kapp-pay-b">
-                      <button type="button" onClick={() => { setPay('cash'); setScreen('calc'); }}>نقدًا</button>
-                      <button type="button" onClick={() => { setPay('installment'); setScreen('calc'); }}>تقسيط</button>
-                    </div>
-                  </div>
                   <div className="kapp-pkgsel" role="tablist" aria-label="اختيار الباقة">
                     {PACKAGES.map((p) => (
                       <button
@@ -364,7 +357,7 @@ export function AppScreen() {
                   <>
                     <Head title="حساب الباقة" onBack={go('packages')} />
                     <div className="kapp-paybar">
-                      <span className="kapp-pay-l">طريقة الدفع</span>
+                      <span className="kapp-pay-l">أنظمة الدفع</span>
                       <div className="kapp-pay-b">
                         <button type="button" className={pay === 'cash' ? 'on' : ''} onClick={() => setPay('cash')}>نقدًا</button>
                         <button type="button" className={pay === 'installment' ? 'on' : ''} onClick={() => setPay('installment')}>تقسيط</button>
