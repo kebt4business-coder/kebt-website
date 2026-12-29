@@ -141,7 +141,7 @@ export function AppScreen() {
   const activeTab: Screen = screen === 'packages' || screen === 'book' ? screen : 'home';
 
   const ready = form.name.trim().length > 1 && form.phone.replace(/\D/g, '').length >= 10;
-  const bookMsg = `حجز معاينة — كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالتليفون: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
+  const bookMsg = `حجز معاينة - كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالتليفون: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
 
   return (
     <div className="kapp-shell">
@@ -164,7 +164,7 @@ export function AppScreen() {
                       <p>الكارما للأعمال الهندسية والتجارية</p>
                     </div>
                   </div>
-                  <div className="kapp-pad">
+                  <div className="kapp-pad kapp-home">
                     <Label>مهم</Label>
                     <div className="kapp-grid3">
                       <a className="kapp-t4 dark" onClick={go('packages')}><span className="ic">{I.layers(13)}</span><b>الباقات</b></a>
@@ -177,7 +177,7 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                     </div>
                     <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكتر من 250 وحدة مسلّمة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 8 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
                   </div>
                 </>
               )}
@@ -200,14 +200,14 @@ export function AppScreen() {
                       </button>
                     ))}
                   </div>
-                  <div className="kapp-pad" style={{ paddingTop: 14 }}>
+                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
                     {PACKAGES.filter((p) => p.id === selPkg).map((p) => {
                       const basis = areaNum > 0 ? areaNum : 120;
                       const ptotal = basis * p.price;
                       const downEGP = Math.round((ptotal * down) / 100);
                       const rest = ptotal - downEGP;
                       const monthly = months > 0 ? Math.round(rest / months) : 0;
-                      const msg = `باقة ${p.name} — كارما KEBT\nالمساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}\nسعر المتر: ${money(p.price)} ج.م\nالإجمالي: ${money(ptotal)} ج.م\nالمقدم: ${down}% = ${money(downEGP)} ج.م\nالمتبقي: ${money(rest)} ج.م على ${months} شهر\nالقسط الشهري: ${money(monthly)} ج.م`;
+                      const msg = `باقة ${p.name} - كارما KEBT\nالمساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}\nسعر المتر: ${money(p.price)} ج.م\nالإجمالي: ${money(ptotal)} ج.م\nالمقدم: ${down}% = ${money(downEGP)} ج.م\nالمتبقي: ${money(rest)} ج.م على ${months} شهر\nالقسط الشهري: ${money(monthly)} ج.م`;
                       return (
                         <div className="kapp-card kapp-pkgd" key={p.id}>
                           <div className="kapp-name">
@@ -285,7 +285,7 @@ export function AppScreen() {
               {screen === 'book' && (
                 <>
                   <Head title="احجز معاينة" onBack={go('home')} />
-                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
+                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 16 }}>
                     <div className="kapp-card">
                       <div className="kapp-field">
                         <label>الاسم</label>
@@ -307,9 +307,9 @@ export function AppScreen() {
                       </div>
                     </div>
                     {ready ? (
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 12 }} href={`${WA}?text=${bookMsg}`} target="_blank" rel="noreferrer">{I.wa(16)} ابعت الحجز على واتساب</a>
+                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${bookMsg}`} target="_blank" rel="noreferrer">{I.wa(16)} ابعت الحجز على واتساب</a>
                     ) : (
-                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 12 }} disabled>{I.wa(16)} ابعت الحجز على واتساب</button>
+                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} ابعت الحجز على واتساب</button>
                     )}
                     <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'هيفتح واتساب بالبيانات جاهزة، تبعت الرسالة من عندك.' : 'اكتب الاسم والتليفون الأول عشان الحجز يتبعت.'}</p>
                   </div>
@@ -338,7 +338,7 @@ export function AppScreen() {
               {screen === 'contact' && (
                 <>
                   <Head title="اتصل بنا" onBack={go('home')} />
-                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
+                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 16 }}>
                     <div className="kapp-rows">
                       <div className="kapp-row">
                         <span className="ic">{I.clock(15)}</span><span style={{ whiteSpace: 'nowrap', flex: 'none' }}>مواعيد العمل</span>
@@ -352,7 +352,7 @@ export function AppScreen() {
                       <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>إيميل</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
                       <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
                     </div>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 12 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
                   </div>
                 </>
               )}

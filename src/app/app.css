@@ -1,7 +1,7 @@
 :root{
   --sand:#F7F5F0; --ink:#111111; --muted:#6B6B6B; --faint:#9A9A9A; --chip:#F1F1F1;
-  --line:rgba(0,0,0,.06); --hair:rgba(0,0,0,.07);
-  --shadow-card:0 1px 2px rgba(0,0,0,.05), 0 10px 30px -22px rgba(0,0,0,.45);
+  --line:rgba(0,0,0,.08); --hair:rgba(0,0,0,.07);
+  --shadow-card:none;
   --head-grad:linear-gradient(135deg,#000,#5C5C5C);
   --btn-grad:linear-gradient(180deg,#000,#3F3F3F);
   --kufi:'Noto Kufi Arabic',system-ui,sans-serif;
@@ -11,6 +11,7 @@
 .kapp *{box-sizing:border-box;}
 .kapp-body{display:flex;flex-direction:column;}
 .kapp-pad{padding:0 20px 24px;}
+.kapp-home,.kapp-fill{flex:1;display:flex;flex-direction:column;}
 
 /* header banner */
 .kapp-banner{position:relative;}
