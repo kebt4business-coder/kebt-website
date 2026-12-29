@@ -99,10 +99,11 @@ const I = {
   home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
   build: (s?: number) => <S s={s} d={<><path d="M3 21h18" /><path d="M6 21V9l6-5 6 5v12" /><path d="M10 21v-5h4v5" /></>} />,
   bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
+  wallet: (s?: number) => <S s={s} d={<><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /><path d="M16.5 14.5h1.5" /></>} />,
   clock: (s?: number) => <S s={s} d={<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>} />,
 };
 
-type Screen = 'home' | 'packages' | 'calc' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform';
+type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform';
 
 const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }[] = [
   { id: 'home', label: 'الرئيسية', icon: I.home },
@@ -125,8 +126,8 @@ const Label = ({ children }: { children: React.ReactNode }) => (
 export function AppScreen() {
   const [screen, setScreen] = useState<Screen>('home');
   const [selPkg, setSelPkg] = useState('basic');
-  const [pay, setPay] = useState<'cash' | 'installment'>('installment');
   const [sup, setSup] = useState({ name: '', phone: '', area: '', region: '', need: '' });
+  const [payFrom, setPayFrom] = useState<Screen>('packages');
   const [area, setArea] = useState('');
   const [down, setDown] = useState(35);
   const [months, setMonths] = useState(24);
@@ -142,7 +143,55 @@ export function AppScreen() {
   const greet = new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
 
   const go = (s: Screen) => () => setScreen(s);
-  const activeTab: Screen = screen === 'calc' ? 'packages' : screen === 'packages' || screen === 'book' ? screen : 'home';
+  const activeTab: Screen = screen === 'book' ? 'book' : ['packages', 'pay', 'cash', 'inst'].includes(screen) ? 'packages' : 'home';
+  const openPay = (from: Screen, pkgId?: string) => () => {
+    setPayFrom(from);
+    if (pkgId !== undefined) setSelPkg(pkgId);
+    setScreen('pay');
+  };
+
+  const pkg = PACKAGES.find((x) => x.id === selPkg) || PACKAGES[0];
+  const basis = areaNum > 0 ? areaNum : 120;
+  const ptotal = basis * pkg.price;
+  const downEGP = Math.round((ptotal * down) / 100);
+  const rest = ptotal - downEGP;
+  const monthly = months > 0 ? Math.round(rest / months) : 0;
+  const payMsg = (label: 'نقدي' | 'تقسيط') =>
+    [
+      `${pkg.name} - كارما KEBT`,
+      'نوع التعاقد: باقة جاهزة',
+      `نوع الدفع: ${label}`,
+      `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
+      `سعر المتر: ${money(pkg.price)} ج.م`,
+      `الإجمالي: ${money(ptotal)} ج.م`,
+      ...(label === 'تقسيط'
+        ? [
+            `المقدم: ${down}% = ${money(downEGP)} ج.م`,
+            `المتبقي: ${money(rest)} ج.م على ${months} شهر`,
+            `القسط الشهري: ${money(monthly)} ج.م`,
+          ]
+        : []),
+    ].join('\n');
+  const cashMsg = payMsg('نقدي');
+  const instMsg = payMsg('تقسيط');
+  const areaNote = areaNum > 0 ? 'الإجمالي محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب الإجمالي بحسبها.';
+  const PkgChips = () => (
+    <div className="kapp-pkgsel" role="tablist" aria-label="اختيار الباقة">
+      {PACKAGES.map((x) => (
+        <button
+          key={x.id}
+          type="button"
+          role="tab"
+          aria-selected={pkg.id === x.id}
+          className={'kapp-pk' + (pkg.id === x.id ? ' on' : '')}
+          onClick={() => setSelPkg(x.id)}
+        >
+          <b>{x.short}</b>
+          <span><bdi dir="ltr">{money(x.price)}</bdi> / م²</span>
+        </button>
+      ))}
+    </div>
+  );
 
   const phoneOk = /^01\d{9}$/.test(form.phone.replace(/\D/g, ''));
   const supPhoneOk = /^01\d{9}$/.test(sup.phone.replace(/\D/g, ''));
@@ -201,6 +250,7 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('book')}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
                       <a className="kapp-t2" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
+                      <a className="kapp-t2 kapp-t2--wide" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
                     </div>
                     <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
@@ -329,97 +379,84 @@ export function AppScreen() {
                 </>
               )}
 
-              {screen === 'calc' && (() => {
-                const p = PACKAGES.find((x) => x.id === selPkg) || PACKAGES[0];
-                const basis = areaNum > 0 ? areaNum : 120;
-                const ptotal = basis * p.price;
-                const downEGP = Math.round((ptotal * down) / 100);
-                const rest = ptotal - downEGP;
-                const monthly = months > 0 ? Math.round(rest / months) : 0;
-                const payLabel = pay === 'cash' ? 'نقدي' : 'تقسيط';
-                const msg = [
-                  `${p.name} - كارما KEBT`,
-                  'نوع التعاقد: باقة جاهزة',
-                  `نوع الدفع: ${payLabel}`,
-                  `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
-                  `سعر المتر: ${money(p.price)} ج.م`,
-                  `الإجمالي: ${money(ptotal)} ج.م`,
-                  ...(pay === 'installment'
-                    ? [
-                        `المقدم: ${down}% = ${money(downEGP)} ج.م`,
-                        `المتبقي: ${money(rest)} ج.م على ${months} شهر`,
-                        `القسط الشهري: ${money(monthly)} ج.م`,
-                      ]
-                    : []),
-                ].join('\n');
-                return (
-                  <>
-                    <Head title="حساب الباقة" onBack={go('packages')} />
-                    <div className="kapp-paybar">
-                      <span className="kapp-pay-l">أنظمة الدفع</span>
-                      <div className="kapp-pay-b">
-                        <button type="button" className={pay === 'cash' ? 'on' : ''} onClick={() => setPay('cash')}>نقدًا</button>
-                        <button type="button" className={pay === 'installment' ? 'on' : ''} onClick={() => setPay('installment')}>تقسيط</button>
+              {screen === 'pay' && (
+                <>
+                  <Head title="أنظمة الدفع" onBack={go(payFrom)} />
+                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
+                    <p className="kapp-lead">اختر نظام الدفع لعرض التكلفة، ثم أرسل الطلب على واتساب.</p>
+                    <a className="kapp-paybig" onClick={go('cash')}>
+                      <span className="ic">{I.wallet(17)}</span>
+                      <b>نظام الكاش</b>
+                    </a>
+                    <a className="kapp-paybig dark" style={{ marginTop: 8 }} onClick={go('inst')}>
+                      <span className="ic">{I.calendar(17)}</span>
+                      <b>نظام التقسيط</b>
+                    </a>
+                  </div>
+                </>
+              )}
+
+              {screen === 'cash' && (
+                <>
+                  <Head title="نظام الكاش" onBack={go('pay')} />
+                  <PkgChips />
+                  <div className="kapp-pad" style={{ paddingTop: 12 }}>
+                    <div className="kapp-card">
+                      <div className="kapp-field" style={{ marginBottom: 0 }}>
+                        <label htmlFor="cash-area">مساحة الوحدة (م²)</label>
+                        <input id="cash-area" className="kapp-input" dir="ltr" inputMode="decimal" placeholder="120" value={area} onChange={(e) => setArea(e.target.value)} />
                       </div>
                     </div>
-                    <div className="kapp-pad" style={{ paddingTop: 12 }}>
-                      <div className="kapp-card">
-                        <div className="kapp-field">
-                          <label htmlFor="calc-area">مساحة الوحدة (م²)</label>
-                          <input id="calc-area" className="kapp-input" dir="ltr" inputMode="decimal" placeholder="120" value={area} onChange={(e) => setArea(e.target.value)} />
-                        </div>
-                        <div className="kapp-field" style={{ marginBottom: 0 }}>
-                          <label>الباقة</label>
-                          <div className="kapp-pkgsel kapp-pkgsel--in" role="tablist" aria-label="اختيار الباقة">
-                            {PACKAGES.map((x) => (
-                              <button
-                                key={x.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={selPkg === x.id}
-                                className={'kapp-pk' + (selPkg === x.id ? ' on' : '')}
-                                onClick={() => setSelPkg(x.id)}
-                              >
-                                <b>{x.short}</b>
-                                <span><bdi dir="ltr">{money(x.price)}</bdi> / م²</span>
-                              </button>
+                    <div className="kapp-card" style={{ marginTop: 12 }}>
+                      <div className="kapp-calcrow"><span>سعر المتر</span><b><bdi dir="ltr">{money(pkg.price)}</bdi> ج.م</b></div>
+                      <div className="kapp-calcrow"><span>المساحة</span><b><bdi dir="ltr">{basis}</bdi> م²</b></div>
+                      <div className="kapp-calcrow big"><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
+                    </div>
+                    <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
+                  </div>
+                </>
+              )}
+
+              {screen === 'inst' && (
+                <>
+                  <Head title="نظام التقسيط" onBack={go('pay')} />
+                  <PkgChips />
+                  <div className="kapp-pad" style={{ paddingTop: 12 }}>
+                    <div className="kapp-card">
+                      <div className="kapp-field" style={{ marginBottom: 0 }}>
+                        <label htmlFor="inst-area">مساحة الوحدة (م²)</label>
+                        <input id="inst-area" className="kapp-input" dir="ltr" inputMode="decimal" placeholder="120" value={area} onChange={(e) => setArea(e.target.value)} />
+                      </div>
+                    </div>
+                    <div className="kapp-card" style={{ marginTop: 12 }}>
+                      <div className="kapp-calcrow"><span>سعر المتر</span><b><bdi dir="ltr">{money(pkg.price)}</bdi> ج.م</b></div>
+                      <div className="kapp-calcrow"><span>المساحة</span><b><bdi dir="ltr">{basis}</bdi> م²</b></div>
+                      <div className="kapp-calcrow big"><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
+                      <div className="kapp-inst">
+                        <div className="kapp-inst-head">احسب القسط</div>
+                        <div className="kapp-inst-row">
+                          <div className="kapp-inst-field">
+                            <label htmlFor="inst-down">المقدم %</label>
+                            <input id="inst-down" dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(Math.min(100, Number(e.target.value.replace(/\D/g, '')) || 0))} />
+                          </div>
+                          <div className="kapp-inst-months">
+                            {[12, 18, 24].map((m) => (
+                              <button key={m} type="button" className={m === months ? 'on' : ''} onClick={() => setMonths(m)}>{m} شهر</button>
                             ))}
                           </div>
                         </div>
+                        <div className="kapp-inst-out">
+                          <div><span>المقدم</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
+                          <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
+                          <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
+                        </div>
+                        <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>بدون فوائد · {months} شهر · {areaNum > 0 ? 'بحسب مساحتك' : 'مثال على ١٢٠ م²'}</p>
                       </div>
-                      <div className="kapp-card" style={{ marginTop: 12 }}>
-                        <div className="kapp-calcrow"><span>سعر المتر</span><b><bdi dir="ltr">{money(p.price)}</bdi> ج.م</b></div>
-                        <div className="kapp-calcrow"><span>المساحة</span><b><bdi dir="ltr">{basis}</bdi> م²</b></div>
-                        <div className="kapp-calcrow big"><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
-                        {pay === 'installment' && (
-                          <div className="kapp-inst">
-                            <div className="kapp-inst-head">احسب القسط</div>
-                            <div className="kapp-inst-row">
-                              <div className="kapp-inst-field">
-                                <label htmlFor="calc-down">المقدم %</label>
-                                <input id="calc-down" dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(Math.min(100, Number(e.target.value.replace(/\D/g, '')) || 0))} />
-                              </div>
-                              <div className="kapp-inst-months">
-                                {[12, 18, 24].map((m) => (
-                                  <button key={m} type="button" className={m === months ? 'on' : ''} onClick={() => setMonths(m)}>{m} شهر</button>
-                                ))}
-                              </div>
-                            </div>
-                            <div className="kapp-inst-out">
-                              <div><span>المقدم</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
-                              <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
-                              <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
-                            </div>
-                            <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>بدون فوائد · {months} شهر · {areaNum > 0 ? 'بحسب مساحتك' : 'مثال على ١٢٠ م²'}</p>
-                          </div>
-                        )}
-                      </div>
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">{I.wa(16)} {pay === 'cash' ? 'اطلب نقدًا' : 'اطلب بالتقسيط'}</a>
-                      <p className="kapp-note" style={{ marginTop: 10 }}>{areaNum > 0 ? 'الإجمالي محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب الإجمالي بحسبها.'}</p>
                     </div>
-                  </>
-                );
-              })()}
+                    <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
+                  </div>
+                </>
+              )}
 
               {screen === 'works' && (
                 <>
@@ -516,7 +553,13 @@ export function AppScreen() {
             </div>
             <div className="kapp-foot">
               {screen === 'packages' && (
-                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={go('calc')}>احسب التكلفة واطلب</a>
+                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={openPay('packages')}>احسب التكلفة واطلب</a>
+              )}
+              {screen === 'cash' && (
+                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" href={`${WA}?text=${encodeURIComponent(cashMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب نقدًا</a>
+              )}
+              {screen === 'inst' && (
+                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" href={`${WA}?text=${encodeURIComponent(instMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب بالتقسيط</a>
               )}
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
