@@ -155,7 +155,7 @@ export function AppScreen() {
     `المساحة: ${sup.area || '-'} م²`,
     `المنطقة: ${sup.region || '-'}`,
     `المطلوب: ${sup.need.trim() || '-'}`,
-    'نسبة الإشراف: ١٥٪ على إجمالي الفواتير (مشتريات ومصنعيات)',
+    'نسبة الإشراف: 15% على إجمالي الفواتير (مشتريات ومصنعيات)',
   ].join('\n');
   const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
   const bookMsg = `حجز معاينة - كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالتليفون: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
@@ -187,7 +187,7 @@ export function AppScreen() {
                       <a className="kapp-big" onClick={go('supervise')}>
                         <span className="ic">{I.build(18)}</span>
                         <b>تعاقد بنظام الإشراف</b>
-                        <span>إشراف هندسي على التنفيذ، ١٥٪ على إجمالي الفواتير</span>
+                        <span>إشراف هندسي على التنفيذ، <bdi dir="ltr">15%</bdi> على إجمالي الفواتير</span>
                       </a>
                       <a className="kapp-big dark" onClick={go('packages')}>
                         <span className="ic">{I.layers(18)}</span>
@@ -229,7 +229,7 @@ export function AppScreen() {
                       </div>
                     </div>
                     <div className="kapp-fee">
-                      <b>نسبة الإشراف ١٥٪</b>
+                      <b>نسبة الإشراف <bdi dir="ltr">15%</bdi></b>
                       <span>على إجمالي الفواتير: مشتريات ومصنعيات</span>
                     </div>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 14 }} onClick={go('supform')}>تعاقد</a>
@@ -269,7 +269,7 @@ export function AppScreen() {
                       </div>
                     </div>
                     <div className="kapp-fee">
-                      <b>نسبة الإشراف ١٥٪</b>
+                      <b>نسبة الإشراف <bdi dir="ltr">15%</bdi></b>
                       <span>على إجمالي الفواتير: مشتريات ومصنعيات</span>
                     </div>
                     {supReady ? (
