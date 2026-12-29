@@ -172,6 +172,7 @@ export function AppScreen() {
     'نوع التعاقد: باقة جاهزة',
     'نوع الدفع: تقسيط',
     `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
+    `الإجمالي: ${money(ptotal)} ج.م`,
     `نسبة المقدم: ${down}%`,
     `مبلغ المقدم: ${money(downEGP)} ج.م`,
     `القسط الشهري: ${money(monthly)} ج.م`,
@@ -433,27 +434,27 @@ export function AppScreen() {
                       </div>
                     </div>
                     <div className="kapp-card" style={{ marginTop: 12 }}>
-                      <div className="kapp-inst" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
-                        <div className="kapp-inst-head">احسب القسط</div>
-                        <div className="kapp-inst-row">
-                          <div className="kapp-inst-field">
-                            <label htmlFor="inst-down">المقدم %</label>
-                            <input id="inst-down" dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(clampDown(e.target.value))} onBlur={() => setDown((d) => Math.min(100, Math.max(35, d)))} />
-                          </div>
-                          <div className="kapp-inst-months">
-                            {[12, 18, 24].map((m) => (
-                              <button key={m} type="button" className={m === months ? 'on' : ''} onClick={() => setMonths(m)}>{m} شهر</button>
-                            ))}
-                          </div>
+                      <div className="kapp-calcrow big" style={{ borderTop: 0, marginTop: 0, paddingTop: 0 }}><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
+                      <div className="kapp-inst">
+                        <div className="kapp-inst-field" style={{ width: '100%' }}>
+                          <label htmlFor="inst-down">نسبة المقدم %</label>
+                          <input id="inst-down" dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(clampDown(e.target.value))} onBlur={() => setDown((d) => Math.min(100, Math.max(35, d)))} />
                         </div>
-                        <p className="kapp-note" style={{ textAlign: 'right', margin: '8px 0 0' }}>الحد الأدنى للمقدم <bdi dir="ltr">35%</bdi>.</p>
+                        <p className="kapp-note" style={{ textAlign: 'right', margin: '6px 0 0' }}>الحد الأدنى للمقدم <bdi dir="ltr">35%</bdi>.</p>
                         <div className="kapp-inst-out">
                           <div><span>المقدم (<bdi dir="ltr">{down}%</bdi>)</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
+                        </div>
+                        <div className="kapp-inst-months" style={{ marginTop: 8 }}>
+                          {[12, 18, 24].map((m) => (
+                            <button key={m} type="button" className={m === months ? 'on' : ''} onClick={() => setMonths(m)}>{m} شهر</button>
+                          ))}
+                        </div>
+                        <div className="kapp-inst-out">
                           <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
                         </div>
                       </div>
                     </div>
-                    <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNoteInst}</p>
+                    <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
                   </div>
                 </>
               )}
