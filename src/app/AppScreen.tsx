@@ -187,7 +187,7 @@ export function AppScreen() {
                       <a className="kapp-big" onClick={go('supervise')}>
                         <span className="ic">{I.build(18)}</span>
                         <b>تعاقد بنظام الإشراف</b>
-                        <span>مقايسة لكل الشقة وإشراف هندسي لحد التسليم</span>
+                        <span>إشراف هندسي على التنفيذ</span>
                       </a>
                       <a className="kapp-big dark" onClick={go('packages')}>
                         <span className="ic">{I.layers(18)}</span>
@@ -210,36 +210,25 @@ export function AppScreen() {
 
               {screen === 'supervise' && (
                 <>
-                  <Head title="إشراف هندسي على التنفيذ" onBack={go('home')} />
-                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
-                    <p className="kapp-lead">إحنا بنمسك الشقة من المقايسة للتسليم، مش بنبيعلك متر.</p>
+                  <Head title="نظام الإشراف" onBack={go('home')} />
+                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 16 }}>
                     <div className="kapp-card">
                       <div className="kapp-step">
                         <i>١</i>
                         <div>
-                          <h4>مقايسة واحدة لكل الشقة</h4>
-                          <p>بنحصر كل اللي الشقة محتاجاه: مشتريات (مواد، سيراميك، أبواب، سباكة، كهرباء) ومصنعيات (محارة، نجارة، نقاشة، تركيب). بتطلعلك بالكميات والأسعار قبل ما نبدأ شغل.</p>
+                          <h4>مقايسة لكل الشقة</h4>
+                          <p>بنحصر المشتريات والتنفيذ في مقايسة واحدة للشقة كلها. المقايسة بنعملها إحنا، مش العميل.</p>
                         </div>
                       </div>
                       <div className="kapp-step">
                         <i>٢</i>
                         <div>
-                          <h4>مهندس بيمسك الموقع</h4>
-                          <p>بيستلم كل مرحلة قبل ما تتغطى، بيراجع المواد قبل تركيبها، بيوقف الشغل لو فيه مخالفة، وبيكتب تقرير بعد كل زيارة.</p>
-                        </div>
-                      </div>
-                      <div className="kapp-step">
-                        <i>٣</i>
-                        <div>
-                          <h4>انت بتدفع الفواتير الحقيقية</h4>
-                          <p>مشتريات ومصنعيات بسعرها، وفوقها نسبة إشراف بتتحدد في التعاقد بعد المقايسة.</p>
+                          <h4>إشراف هندسي على التنفيذ</h4>
+                          <p>بنشرف على التنفيذ والمشتريات خطوة بخطوة، ومطابقة الجودة لحد التسليم.</p>
                         </div>
                       </div>
                     </div>
-                    <div className="kapp-why">
-                      <b>ليه ده بيفرق</b>
-                      <p>أخطر غلطة في التشطيب بتتدفن. حديد أقل من المطلوب، عزل ناقص، مواسير ممدودة غلط، كلها بتختفي تحت المحارة والسيراميك، وبتكتشفها بعد سنين. المشرف بيمسكها قبل ما تتغطى، وده أرخص وقت تتصحح فيه.</p>
-                    </div>
+                    <p className="kapp-fee-line">نسبة الإشراف بتتحدد في التعاقد بعد المقايسة</p>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 14 }} onClick={go('supform')}>تعاقد</a>
                     <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة اللي بعدها: مواصفات الشقة، وطلب المقايسة على واتساب.</p>
                   </div>
