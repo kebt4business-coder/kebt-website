@@ -450,7 +450,6 @@ export function AppScreen() {
                           <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
                           <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
                         </div>
-                        <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>بدون فوائد · {months} شهر · {areaNum > 0 ? 'بحسب مساحتك' : 'مثال على ١٢٠ م²'}</p>
                       </div>
                     </div>
                     <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
