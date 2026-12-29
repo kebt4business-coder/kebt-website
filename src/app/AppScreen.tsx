@@ -151,14 +151,14 @@ export function AppScreen() {
     'طلب مقايسة إشراف - كارما KEBT',
     'نوع التعاقد: إشراف على التنفيذ',
     `الاسم: ${sup.name || '-'}`,
-    `التليفون: ${sup.phone || '-'}`,
+    `الهاتف: ${sup.phone || '-'}`,
     `المساحة: ${sup.area || '-'} م²`,
     `المنطقة: ${sup.region || '-'}`,
     `المطلوب: ${sup.need.trim() || '-'}`,
-    'نسبة الإشراف: بتتحدد في التعاقد بعد المقايسة',
+    'نسبة الإشراف: تُحدد في التعاقد بعد المقايسة',
   ].join('\n');
   const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
-  const bookMsg = `حجز معاينة - كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالتليفون: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
+  const bookMsg = `حجز معاينة - كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالهاتف: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
 
   return (
     <div className="kapp-shell">
@@ -192,7 +192,7 @@ export function AppScreen() {
                       <a className="kapp-big dark" onClick={go('packages')}>
                         <span className="ic">{I.layers(18)}</span>
                         <b>تعاقد بنظام الباقات</b>
-                        <span>بسعر المتر، كاش أو تقسيط</span>
+                        <span>بسعر المتر، نقدًا أو بالتقسيط</span>
                       </a>
                     </div>
                     <Label>خدمات</Label>
@@ -202,8 +202,8 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                     </div>
-                    <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكتر من 250 وحدة مسلّمة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                    <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                   </div>
                 </>
               )}
@@ -212,53 +212,53 @@ export function AppScreen() {
                 <>
                   <Head title="التعاقد بالنسبة على الإشراف والتنفيذ" long onBack={go('home')} />
                   <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
-                    <p className="kapp-lead">إحنا اللي بنحصر، وبنشتغل، وبنشرف على الشغل. مسؤولية واحدة من أول المقايسة لآخر التسليم.</p>
+                    <p className="kapp-lead">نتولى الحصر والتنفيذ والإشراف على الأعمال. مسؤولية واحدة من المقايسة حتى التسليم.</p>
                     <div className="kapp-card">
                       <div className="kapp-step">
                         <i>١</i>
                         <div>
-                          <h4>بنحصر كل الشقة</h4>
-                          <p>مقايسة واحدة فيها المشتريات (مواد، سيراميك، أبواب، سباكة، كهرباء) والمصنعيات (محارة، نجارة، نقاشة، تركيب) بالكميات والأسعار قبل ما نبدأ. مفيش بند بيطلع في النص.</p>
+                          <h4>حصر شامل للوحدة</h4>
+                          <p>مقايسة واحدة تشمل المشتريات (مواد، سيراميك، أبواب، سباكة، كهرباء) والمصنعيات (محارة، نجارة، نقاشة، تركيب)، بالكميات والأسعار قبل بدء العمل، دون بنود مستجدة أثناء التنفيذ.</p>
                         </div>
                       </div>
                       <div className="kapp-step">
                         <i>٢</i>
                         <div>
-                          <h4>بننفذ وبنشرف</h4>
-                          <p>اللي بيشتغل فريقنا، وفوق كل مرحلة مهندس بيستلمها قبل ما تتغطى: بيراجع المواد قبل تركيبها، بيقيس، بيوقف لو فيه مخالفة، وبيكتب تقرير بعد كل زيارة.</p>
+                          <h4>تنفيذ وإشراف من جهة واحدة</h4>
+                          <p>يتولى التنفيذ فريقنا المتخصص، ويستلم مهندس مختص كل مرحلة قبل تغطيتها: مراجعة المواد قبل تركيبها، والقياس، وإيقاف العمل عند وجود مخالفة، وتقرير بعد كل زيارة.</p>
                         </div>
                       </div>
                       <div className="kapp-step">
                         <i>٣</i>
                         <div>
-                          <h4>انت بتدفع الفواتير الحقيقية + نسبة</h4>
-                          <p>بتشوف فواتير المشتريات والمصنعيات بسعرها، وفوقها نسبة إشراف بتتحدد في التعاقد بعد المقايسة. مفيش سعر مخفي.</p>
+                          <h4>الفواتير الفعلية مضافًا إليها النسبة</h4>
+                          <p>تستلم فواتير المشتريات والمصنعيات بقيمتها الفعلية، مضافًا إليها نسبة الإشراف المتفق عليها في التعاقد بعد المقايسة، دون أي تكاليف مخفية.</p>
                         </div>
                       </div>
                     </div>
                     <div className="kapp-why">
-                      <b>ليه ده بيفرق</b>
-                      <p>أخطر غلطة في التشطيب بتتدفن. حديد أقل، عزل ناقص، مواسير غلط، بتختفي تحت المحارة والسيراميك وبتتكتشف بعد سنين. ولما اللي بينفذ هو اللي بيشرف، مفيش حد بيغطي على حد.</p>
+                      <b>لماذا يختلف الأمر</b>
+                      <p>أخطر أخطاء التشطيب تظل مدفونة. حديد أقل من المطلوب، عزل ناقص، تمديدات خاطئة؛ تختفي جميعها تحت المحارة والسيراميك ولا تُكتشف إلا بعد سنوات. وعندما يكون المنفذ هو المشرف، فلا مجال لتغطية خطأ على حساب العميل.</p>
                     </div>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 14 }} onClick={go('supform')}>تعاقد</a>
-                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة اللي بعدها: مواصفات الشقة، وطلب المقايسة على واتساب.</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة على واتساب.</p>
                   </div>
                 </>
               )}
 
               {screen === 'supform' && (
                 <>
-                  <Head title="مواصفات الشقة" onBack={go('supervise')} />
+                  <Head title="مواصفات الوحدة" onBack={go('supervise')} />
                   <div className="kapp-pad kapp-fill" style={{ paddingTop: 16 }}>
                     <div className="kapp-card">
                       <div className="kapp-field">
                         <label>الاسم</label>
-                        <input className="kapp-input" placeholder="اسمك" value={sup.name} onChange={(e) => setSup({ ...sup, name: e.target.value })} />
+                        <input className="kapp-input" placeholder="الاسم" value={sup.name} onChange={(e) => setSup({ ...sup, name: e.target.value })} />
                       </div>
                       <div className="kapp-field">
-                        <label>التليفون</label>
+                        <label>الهاتف</label>
                         <input className="kapp-input" dir="ltr" inputMode="tel" placeholder="01xxxxxxxxx" value={sup.phone} onChange={(e) => setSup({ ...sup, phone: e.target.value })} />
-                        {sup.phone.trim() !== '' && !supPhoneOk && <span className="kapp-err">التليفون لازم ١١ رقم ويبدأ بـ 01</span>}
+                        {sup.phone.trim() !== '' && !supPhoneOk && <span className="kapp-err">رقم الهاتف يجب أن يكون ١١ رقمًا ويبدأ بـ 01</span>}
                       </div>
                       <div className="kapp-field">
                         <label>مساحة الوحدة (م²)</label>
@@ -272,17 +272,17 @@ export function AppScreen() {
                         </select>
                       </div>
                       <div className="kapp-field">
-                        <label>محتاج إيه؟</label>
-                        <textarea className="kapp-input kapp-textarea" placeholder="مثال: تشطيب شقة ٣ غرف، سباكة وكهرباء ودهانات" value={sup.need} onChange={(e) => setSup({ ...sup, need: e.target.value })} />
+                        <label>المطلوب</label>
+                        <textarea className="kapp-input kapp-textarea" placeholder="مثال: تشطيب وحدة ٣ غرف، سباكة وكهرباء ودهانات" value={sup.need} onChange={(e) => setSup({ ...sup, need: e.target.value })} />
                       </div>
                     </div>
-                    <p className="kapp-fee-line">نسبة الإشراف بتتحدد في التعاقد بعد المقايسة</p>
+                    <p className="kapp-fee-line">نسبة الإشراف تُحدد في التعاقد بعد المقايسة</p>
                     {supReady ? (
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(supMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} ابعت طلب المقايسة</a>
+                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(supMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} إرسال طلب المقايسة</a>
                     ) : (
-                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} ابعت طلب المقايسة</button>
+                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} إرسال طلب المقايسة</button>
                     )}
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{supReady ? 'هيفتح واتساب بالطلب جاهز، تبعت الرسالة من عندك.' : 'الاسم والتليفون والمنطقة مطلوبين عشان الطلب يتبعت.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{supReady ? 'سيُفتح واتساب والطلب جاهز، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة لإرسال الطلب.'}</p>
                   </div>
                 </>
               )}
@@ -293,7 +293,7 @@ export function AppScreen() {
                   <div className="kapp-paybar">
                     <span className="kapp-pay-l">طريقة الدفع</span>
                     <div className="kapp-pay-b">
-                      <button type="button" onClick={() => { setPay('cash'); setScreen('calc'); }}>كاش</button>
+                      <button type="button" onClick={() => { setPay('cash'); setScreen('calc'); }}>نقدًا</button>
                       <button type="button" onClick={() => { setPay('installment'); setScreen('calc'); }}>تقسيط</button>
                     </div>
                   </div>
@@ -347,7 +347,7 @@ export function AppScreen() {
                 const downEGP = Math.round((ptotal * down) / 100);
                 const rest = ptotal - downEGP;
                 const monthly = months > 0 ? Math.round(rest / months) : 0;
-                const payLabel = pay === 'cash' ? 'كاش' : 'تقسيط';
+                const payLabel = pay === 'cash' ? 'نقدي' : 'تقسيط';
                 const msg = [
                   `${p.name} - كارما KEBT`,
                   'نوع التعاقد: باقة جاهزة',
@@ -369,7 +369,7 @@ export function AppScreen() {
                     <div className="kapp-paybar">
                       <span className="kapp-pay-l">طريقة الدفع</span>
                       <div className="kapp-pay-b">
-                        <button type="button" className={pay === 'cash' ? 'on' : ''} onClick={() => setPay('cash')}>كاش</button>
+                        <button type="button" className={pay === 'cash' ? 'on' : ''} onClick={() => setPay('cash')}>نقدًا</button>
                         <button type="button" className={pay === 'installment' ? 'on' : ''} onClick={() => setPay('installment')}>تقسيط</button>
                       </div>
                     </div>
@@ -404,7 +404,7 @@ export function AppScreen() {
                         <div className="kapp-calcrow big"><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
                         {pay === 'installment' && (
                           <div className="kapp-inst">
-                            <div className="kapp-inst-head">احسب قسطك</div>
+                            <div className="kapp-inst-head">احسب القسط</div>
                             <div className="kapp-inst-row">
                               <div className="kapp-inst-field">
                                 <label htmlFor="calc-down">المقدم %</label>
@@ -421,12 +421,12 @@ export function AppScreen() {
                               <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
                               <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
                             </div>
-                            <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>بدون فوائد · {months} شهر · {areaNum > 0 ? 'على مساحتك' : 'مثال على ١٢٠ م²'}</p>
+                            <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>بدون فوائد · {months} شهر · {areaNum > 0 ? 'بحسب مساحتك' : 'مثال على ١٢٠ م²'}</p>
                           </div>
                         )}
                       </div>
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">{I.wa(16)} {pay === 'cash' ? 'اطلب كاش' : 'اطلب بالتقسيط'}</a>
-                      <p className="kapp-note" style={{ marginTop: 10 }}>{areaNum > 0 ? 'الإجمالي محسوب على مساحتك.' : 'ده مثال محسوب على ١٢٠ م². اكتب مساحتك يتحسب على مساحتك.'}</p>
+                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">{I.wa(16)} {pay === 'cash' ? 'اطلب نقدًا' : 'اطلب بالتقسيط'}</a>
+                      <p className="kapp-note" style={{ marginTop: 10 }}>{areaNum > 0 ? 'الإجمالي محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب الإجمالي بحسبها.'}</p>
                     </div>
                   </>
                 );
@@ -438,10 +438,10 @@ export function AppScreen() {
                   <div className="kapp-pad" style={{ paddingTop: 16 }}>
                     <div className="kapp-empty">
                       <span className="ic">{I.image(20)}</span>
-                      <b>صور المشاريع لسه ما وصلتش</b>
-                      <p>مفيش صور من شغلنا اترفعت لحد دلوقتي، ومش بنحط صور من شغل حد تاني. أول ما توصل صور وحداتنا هتتعرض هنا.</p>
-                      <a className="kapp-btn" href={FB} target="_blank" rel="noreferrer">{I.fb(15)} شوف شغلنا على فيسبوك</a>
-                      <a className="kapp-btn kapp-btn--ink" href={`${WA}?text=${encodeURIComponent('عايز أشوف صور من شغلكم')}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب صور على واتساب</a>
+                      <b>صور المشاريع لم تُضف بعد</b>
+                      <p>لم تُرفع صور من أعمالنا حتى الآن، ولا نعرض صورًا من أعمال جهات أخرى. تُعرض صور وحداتنا هنا فور توفرها.</p>
+                      <a className="kapp-btn" href={FB} target="_blank" rel="noreferrer">{I.fb(15)} شاهد أعمالنا على فيسبوك</a>
+                      <a className="kapp-btn kapp-btn--ink" href={`${WA}?text=${encodeURIComponent('أرغب في رؤية صور من أعمالكم')}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب الصور على واتساب</a>
                     </div>
                   </div>
                 </>
@@ -454,12 +454,12 @@ export function AppScreen() {
                     <div className="kapp-card">
                       <div className="kapp-field">
                         <label>الاسم</label>
-                        <input className="kapp-input" placeholder="اسمك" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                        <input className="kapp-input" placeholder="الاسم" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                       </div>
                       <div className="kapp-field">
-                        <label>التليفون</label>
+                        <label>الهاتف</label>
                         <input className="kapp-input" dir="ltr" inputMode="tel" placeholder="01xxxxxxxxx" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                        {form.phone.trim() !== '' && !phoneOk && <span className="kapp-err">التليفون لازم ١١ رقم ويبدأ بـ 01</span>}
+                        {form.phone.trim() !== '' && !phoneOk && <span className="kapp-err">رقم الهاتف يجب أن يكون ١١ رقمًا ويبدأ بـ 01</span>}
                       </div>
                       <div className="kapp-field">
                         <label>مساحة الوحدة (م²)</label>
@@ -474,11 +474,11 @@ export function AppScreen() {
                       </div>
                     </div>
                     {ready ? (
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${bookMsg}`} target="_blank" rel="noreferrer">{I.wa(16)} ابعت الحجز على واتساب</a>
+                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${bookMsg}`} target="_blank" rel="noreferrer">{I.wa(16)} إرسال الحجز على واتساب</a>
                     ) : (
-                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} ابعت الحجز على واتساب</button>
+                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} إرسال الحجز على واتساب</button>
                     )}
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'هيفتح واتساب بالبيانات جاهزة، تبعت الرسالة من عندك.' : 'الاسم والتليفون والمنطقة مطلوبين عشان الحجز يتبعت.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'سيُفتح واتساب والبيانات جاهزة، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة لإرسال الحجز.'}</p>
                   </div>
                 </>
               )}
@@ -514,12 +514,12 @@ export function AppScreen() {
                           <span style={{ fontSize: 10.5, color: 'var(--faint)', display: 'block', lineHeight: '16px' }}>الجمعة إجازة</span>
                         </div>
                       </div>
-                      <a className="kapp-row" href={`tel:${PHONE}`}><span className="ic">{I.phone(15)}</span><span>تليفون</span><b><bdi dir="ltr">{PHONE}</bdi></b></a>
-                      <a className="kapp-row" href={WA} target="_blank" rel="noreferrer"><span className="ic">{I.wa(15)}</span><span>واتساب</span><b>ابعت رسالة</b></a>
-                      <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>إيميل</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
+                      <a className="kapp-row" href={`tel:${PHONE}`}><span className="ic">{I.phone(15)}</span><span>الهاتف</span><b><bdi dir="ltr">{PHONE}</bdi></b></a>
+                      <a className="kapp-row" href={WA} target="_blank" rel="noreferrer"><span className="ic">{I.wa(15)}</span><span>واتساب</span><b>إرسال رسالة</b></a>
+                      <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>البريد الإلكتروني</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
                       <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
                     </div>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                     <p className="kapp-note" style={{ marginTop: 8 }}>نسخة <bdi dir="ltr">{BUILD}</bdi></p>
                   </div>
                 </>
