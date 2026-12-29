@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { KebtLogo } from './KebtLogo';
+import { InstallAppButton } from './InstallAppButton';
 import { PageTab } from '../types';
 import { 
   Phone, 
@@ -109,6 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Quick CTA Actions */}
           <div className="hidden sm:flex items-center gap-2">
+            <InstallAppButton />
             <a
               href={`tel:${companyInfo.phone}`}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-zinc-700 hover:text-black bg-white border border-zinc-200 rounded-xl transition-all shadow-2xs"
@@ -128,6 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile Menu Toggle & Calculator Action */}
           <div className="flex items-center gap-2 lg:hidden">
+            <InstallAppButton className="k-pill--compact" />
             <button
               onClick={() => handlePageClick('calculator')}
               className={`p-2 rounded-xl border transition-colors cursor-pointer ${
@@ -175,6 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="space-y-2 pt-1">
+            <InstallAppButton full />
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
