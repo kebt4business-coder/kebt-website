@@ -9,11 +9,15 @@ interface FloatingContactButtonsProps {
 export const FloatingContactButtons: React.FC<FloatingContactButtonsProps> = ({ onOpenCalculator }) => {
   const { companyInfo } = useSiteData();
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showFab, setShowFab] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
+      // On phones the stack would sit on top of the hero CTAs, so it only appears once they scroll past them.
+      setShowFab(window.scrollY > 360);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -23,13 +27,13 @@ export const FloatingContactButtons: React.FC<FloatingContactButtonsProps> = ({ 
   };
 
   return (
-    <div className="fixed bottom-6 left-6 z-40 flex flex-col items-center gap-3">
+    <div className={'fixed bottom-6 left-6 z-40 flex-col items-center gap-3 ' + (showFab ? 'flex' : 'hidden lg:flex')}>
       
       {/* Scroll to Top */}
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="w-10 h-10 rounded-full bg-white text-[#22211e] border border-[#e8e5dc] shadow-sm flex items-center justify-center transition-all hover:bg-[#edebe4] cursor-pointer"
+          className="fixed bottom-6 right-4 lg:static lg:bottom-auto lg:right-auto w-10 h-10 rounded-full bg-white text-[#22211e] border border-[#e8e5dc] shadow-sm flex items-center justify-center transition-all hover:bg-[#edebe4] cursor-pointer"
           aria-label="الرجوع للأعلى"
         >
           <ArrowUp className="w-4 h-4" />
@@ -39,7 +43,7 @@ export const FloatingContactButtons: React.FC<FloatingContactButtonsProps> = ({ 
       {/* Floating Calculator Shortcut */}
       <button
         onClick={onOpenCalculator}
-        className="w-11 h-11 rounded-full bg-white text-[#22211e] border border-[#e8e5dc] shadow-sm flex items-center justify-center transition-all hover:bg-[#edebe4] cursor-pointer group relative"
+        className="hidden lg:flex w-11 h-11 rounded-full bg-white text-[#22211e] border border-[#e8e5dc] shadow-sm items-center justify-center transition-all hover:bg-[#edebe4] cursor-pointer group relative"
         aria-label="حاسبة التكلفة"
       >
         <Calculator className="w-5 h-5 text-[#b59039]" />

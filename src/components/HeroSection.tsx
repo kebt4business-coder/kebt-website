@@ -170,12 +170,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCalculator, onOp
                     key={pkg.id} 
                     className={`p-3 rounded-xl border flex items-center justify-between transition-colors ${
                       pkg.highlighted 
-                        ? 'bg-red-50/50 border-red-200 relative overflow-hidden' 
+                        ? 'bg-red-50/50 border-red-200 relative overflow-hidden pt-6' 
                         : 'bg-zinc-50/80 border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
                     {pkg.highlighted && (
-                      <div className="absolute top-0 right-0 bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-bl-md">
+                      <div className="absolute top-1.5 right-1.5 bg-red-600 text-white text-[9px] font-black leading-4 px-2 py-0.5 rounded-md">
                         {pkg.badge || 'الأكثر طلباً'}
                       </div>
                     )}
