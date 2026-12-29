@@ -214,6 +214,12 @@
 .kapp-calcrow.big b{font-size:19px;}
 .kapp-pkgsel--in{position:static;padding:0;background:transparent;gap:5px;}
 
+.kapp-lead{margin:0 0 12px;font-size:12px;line-height:20px;color:var(--ink);text-align:right;}
+.kapp-why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);border-right:3px solid var(--ink);}
+.kapp-why b{display:block;font-family:var(--kufi);font-size:12.5px;font-weight:700;line-height:20px;}
+.kapp-why p{margin:4px 0 0;font-size:11px;line-height:19px;color:var(--muted);}
+.kapp-fee-line{margin:12px 2px 0;font-size:11.5px;line-height:19px;color:var(--muted);text-align:right;}
+
 /* live shell: the app fills the phone screen instead of sitting in a preview frame */
 .kapp-shell{height:100vh;height:100dvh;background:var(--sand);display:flex;justify-content:center;overflow:hidden;}
 .kapp-shell .kapp{max-width:430px;border:0;border-radius:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
