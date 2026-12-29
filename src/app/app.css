@@ -124,21 +124,29 @@
 /* three-up tiles */
 .kapp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
 
-/* package accordion */
-.kapp-pkg{padding:0;overflow:hidden;}
-.kapp-pkg.on{border-color:rgba(0,0,0,.13);}
-.kapp-pkg-head{display:flex;align-items:flex-start;gap:8px;width:100%;padding:13px 14px;background:none;border:0;text-align:right;cursor:pointer;font-family:var(--sans);color:inherit;}
-.kapp-pkg-t{flex:1;min-width:0;}
-.kapp-pkg-t h3{margin:0;font-family:var(--kufi);font-weight:700;font-size:14px;line-height:22px;}
-.kapp-pkg-t h3 em{font-style:normal;font-size:9px;letter-spacing:.04em;color:var(--faint);font-weight:700;}
-.kapp-pkg-tag{display:block;font-size:11px;line-height:17px;color:var(--muted);margin-top:2px;}
-.kapp-pkg-meta{display:block;font-size:10px;line-height:16px;color:var(--faint);margin-top:5px;}
-.kapp-pkg-head .kapp-price{flex-direction:column;align-items:flex-end;gap:0;padding-top:2px;}
-.kapp-pkg-head .kapp-price b{font-size:15px;line-height:20px;}
-.kapp-chev{flex:none;align-self:center;display:grid;place-items:center;color:var(--faint);transition:transform .18s;}
-.kapp-chev.on{transform:rotate(180deg);}
-.kapp-pkg-body{padding:2px 14px 14px;border-top:1px solid var(--hair);}
-.kapp-items{list-style:none;margin:0;padding:0;}
+/* package picker */
+.kapp-pkgsel{position:sticky;top:0;z-index:16;display:flex;gap:6px;padding:10px 12px;
+  background:var(--sand);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;}
+.kapp-pkgsel::-webkit-scrollbar{display:none;}
+.kapp-pk{flex:1 0 auto;min-width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:7px 6px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);
+  font-family:var(--kufi);cursor:pointer;}
+.kapp-pk b{font-size:12px;font-weight:700;line-height:19px;white-space:nowrap;}
+.kapp-pk span{font-size:9.5px;line-height:15px;color:var(--muted);white-space:nowrap;}
+.kapp-pk.on{background-image:var(--btn-grad);border-color:transparent;color:#fff;}
+.kapp-pk.on span{color:rgba(255,255,255,.78);}
+
+/* selected package details */
+.kapp-pkgd{padding:16px 14px 14px;}
+.kapp-pkgd .kapp-price{flex-direction:column;align-items:flex-end;gap:0;padding-top:2px;}
+.kapp-pkgd .kapp-price b{font-size:18px;line-height:24px;}
+.kapp-pkgd .kapp-price small{white-space:nowrap;}
+.kapp-pkg-tag{display:block;font-size:11px;line-height:17px;color:var(--muted);margin-top:2px;text-align:right;}
+.kapp-pkg-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.kapp-pkg-meta-row>span:first-child{font-size:10px;line-height:16px;color:var(--faint);}
+.kapp-pkg-meta-row .kapp-chip{font-size:9.5px;padding:3px 8px;}
+.kapp-pkg-ideal{margin:8px 0 0;font-size:11px;line-height:18px;color:var(--muted);text-align:right;}
+.kapp-items{list-style:none;margin:10px 0 0;padding:0;}
 .kapp-items li{padding:9px 0;border-bottom:1px solid var(--hair);}
 .kapp-items li:last-child{border-bottom:0;}
 .kapp-items li b{display:block;font-family:var(--kufi);font-size:11.5px;font-weight:700;line-height:18px;}
@@ -166,6 +174,10 @@
 .kapp-inst-out .big b{font-size:18px;}
 
 /* live shell: the app fills the phone screen instead of sitting in a preview frame */
-.kapp-shell{min-height:100vh;min-height:100dvh;background:var(--sand);display:flex;justify-content:center;}
-.kapp-shell .kapp{max-width:430px;border:0;border-radius:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;}
-.kapp-shell .kapp-body{flex:1;}
+.kapp-shell{height:100vh;height:100dvh;background:var(--sand);display:flex;justify-content:center;overflow:hidden;}
+.kapp-shell .kapp{max-width:430px;border:0;border-radius:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;}
+.kapp-shell .kapp-body{flex:1 0 auto;}
+/* keep the screen header and the package row in place while the details scroll */
+.kapp-shell .kapp-head{position:sticky;top:0;z-index:18;}
+.kapp-shell .kapp-pkgsel{top:65px;}
