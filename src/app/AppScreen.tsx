@@ -150,6 +150,7 @@ export function AppScreen() {
     setScreen('pay');
   };
 
+  const clampDown = (v: string) => Math.min(100, Math.max(35, Number(v.replace(/\D/g, '')) || 35));
   const pkg = PACKAGES.find((x) => x.id === selPkg) || PACKAGES[0];
   const basis = areaNum > 0 ? areaNum : 120;
   const ptotal = basis * pkg.price;
@@ -437,7 +438,7 @@ export function AppScreen() {
                         <div className="kapp-inst-row">
                           <div className="kapp-inst-field">
                             <label htmlFor="inst-down">المقدم %</label>
-                            <input id="inst-down" dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(Math.min(100, Number(e.target.value.replace(/\D/g, '')) || 0))} />
+                            <input id="inst-down" dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(clampDown(e.target.value))} onBlur={() => setDown((d) => Math.min(100, Math.max(35, d)))} />
                           </div>
                           <div className="kapp-inst-months">
                             {[12, 18, 24].map((m) => (
@@ -445,6 +446,7 @@ export function AppScreen() {
                             ))}
                           </div>
                         </div>
+                        <p className="kapp-note" style={{ textAlign: 'right', margin: '8px 0 0' }}>الحد الأدنى للمقدم <bdi dir="ltr">35%</bdi>.</p>
                         <div className="kapp-inst-out">
                           <div><span>المقدم</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
                           <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
