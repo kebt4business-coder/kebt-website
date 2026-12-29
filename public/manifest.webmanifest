@@ -2,10 +2,10 @@
   "id": "/",
   "name": "شركة الكارما للأعمال الهندسية والتجارية | KEBT",
   "short_name": "كارما KEBT",
-  "description": "تشطيبات وديكورات متكاملة، باقات مرنة، وحاسبة تكلفة.",
+  "description": "تطبيق كارما KEBT: الباقات، أعمالنا، احجز معاينة، مراحل التنفيذ، اتصل بنا.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/#home",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
@@ -33,20 +33,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "الباقات",
-      "url": "/#packages"
-    },
-    {
-      "name": "حاسبة التكلفة",
-      "url": "/#calculator"
-    },
-    {
-      "name": "اتصل بنا",
-      "url": "/#contact"
     }
   ]
 }

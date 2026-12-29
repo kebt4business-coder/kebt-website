@@ -1,12 +1,19 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import { AppScreen } from './app/AppScreen.tsx';
 import './index.css';
-import './pwa-theme.css';
+import './app/app.css';
+
+// The app build ships the phone app at the root and keeps the long marketing page under /old.
+const isOld = window.location.pathname.startsWith('/old');
+if (isOld) {
+  import('./pwa-theme.css');
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {isOld ? <App /> : <AppScreen />}
   </StrictMode>,
 );
 

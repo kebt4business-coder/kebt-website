@@ -1,0 +1,360 @@
+import React, { useEffect, useState } from 'react';
+import logoMark from './photos/logo-mark.png';
+import logoFull from './photos/logo-full.png';
+
+const WA = 'https://wa.me/201006191995';
+const PHONE = '01006191995';
+const EMAIL = 'kebt4business@gmail.com';
+const FB = 'https://www.facebook.com/elkarma.kebt';
+
+const money = (n: number) => n.toLocaleString('en-US');
+
+const PACKAGES = [
+  {
+    id: 'basic', name: 'باقة بيسك', en: 'BASIC PACKAGE', price: 2600, tagline: 'التشطيب الاقتصادي المعتمد بأعلى جودة تأسيس', ideal: 'الشقق الاستثمارية، الإيجار، أو السكن الاقتصادي العملي', has3d: false, badge: '',
+    items: [
+      { c: 'سباكة', d: 'تركيب مواسير التغذية والصرف من ماركات معتمدة، مع عزل الحمام كيميائياً لضمان عدم التسريب.' },
+      { c: 'كهرباء', d: 'تمديد الكابلات الكهربائية (كابلات الإضاءة والقوة)، تركيب اللوحة الرئيسية وتأسيس نقاط الإضاءة.' },
+      { c: 'أرضيات', d: 'سيراميك للأرضيات بتصاميم عصرية وبحد أقصى 150 جنيه للمتر.' },
+      { c: 'دهانات', d: 'تأسيس وجهات ومعجون وتشطيب دهانات ماركات معتمدة (فئة اقتصادية).' },
+      { c: 'أبواب', d: 'أبواب داخلية اقتصادية متينة للغرف والمداخل.' },
+      { c: 'تشطيب كهرباء', d: 'تركيب المفاتيح والبرايز واللقم الكهربائية من ماركات معتمدة فئة اقتصادية.' },
+      { c: 'صحي', d: 'طقم صحي قاعدة وحوض فئة اقتصادية + طقم خلاطات معتمدة + حوض استانلس للمطبخ.' }
+    ],
+  },
+  {
+    id: 'silver', name: 'باقة سيلفر', en: 'SILVER PACKAGE', price: 3700, tagline: 'التوازن المثالي بين الأناقة العصرية والميزانية المتوسطة', ideal: 'الشقق السكنية العائلية والوحدات المتوسطة', has3d: false, badge: 'قيمة ممتازة',
+    items: [
+      { c: 'سباكة', d: 'مواسير التغذية والصرف ماركة PR المعتمدة، مع عزل كيميائي متكامل للحمام.' },
+      { c: 'كهرباء', d: 'تمديد كابلات الإضاءة والقوة، تركيب اللوحة الرئيسية + لوحة تيار خفيف، وتأسيس نقاط التكييف (كابلات السويدي الأصلية).' },
+      { c: 'أرضيات', d: 'سيراميك فرز أول أو بورسلين للأرضيات بحد أقصى 300 جنيه للمتر.' },
+      { c: 'أسقف', d: 'جبسون بورد فلات في الريسبشن + كرانيش ديكورية لكافة الغرف.' },
+      { c: 'شبابيك', d: 'ألوميتال قطاع سنجل بزجاج عاكس أبيض عازل للصوت والأتربة.' },
+      { c: 'دهانات', d: 'تأسيس ومعجون وتشطيب عالي الجودة ماركات (NIPPON - GLC).' },
+      { c: 'أبواب', d: 'باب شقة مصفح تركي نصف تسليخ + أبواب غرف خشب محلي متين.' },
+      { c: 'تشطيب كهرباء', d: 'تركيب المفاتيح والبرايز الكهربائية وإضاءات الجبسون بورد (ماركات معتمدة).' },
+      { c: 'صحي', d: 'طقم صحي قاعدة وحوض نصف ركبة + طقم خلاطات أنيق + حوض استانلس للمطبخ.' },
+      { c: 'ديكورات', d: 'حائط ديكوري مخصص لشاشة التلفزيون (TV Feature Wall).' }
+    ],
+  },
+  {
+    id: 'gold', name: 'باقة جولد', en: 'GOLD PACKAGE', price: 5300, tagline: 'لمسات فندقية راقية ومواصفات خامات عالمية', ideal: 'الباحثين عن الفخامة والراحة العصرية والتصميم ثلاثي الأبعاد', has3d: true, badge: 'الأكثر شعبية ⭐',
+    items: [
+      { c: 'معاينة 3D', d: 'تصميم ومعاينة ثلاثية الأبعاد (3D / 360°) مجاناً مع التعاقد لمعاينة الوحدة قبل التنفيذ.' },
+      { c: 'سباكة', d: 'مواسير التغذية والصرف ماركة PR الألمانية/المعتمدة مع عزل كيميائي معتمد للحمام.' },
+      { c: 'كهرباء', d: 'تمديد كابلات الإضاءة والقوة، لوحة رئيسية + لوحة تيار خفيف، وتأسيس نقاط التكييف (السويدي الأصلي).' },
+      { c: 'أرضيات', d: 'سيراميك فرز أول أو بورسلين للأرضيات بحد أقصى 450 جنيه للمتر.' },
+      { c: 'أسقف', d: 'جبسون بورد فلات للريسبشن والمطبخ والحمام + بيت نور مخفي ولمسات إضاءة للغرف.' },
+      { c: 'شبابيك', d: 'شبابيك UPVC محلي سنجل بزجاج عاكس مانع للصوت وعازل للحرارة والأتربة.' },
+      { c: 'دهانات', d: 'تأسيس وتشطيب دهانات راقية بأحدث الصيحات (JOTUN - GLC - NIPPON).' },
+      { c: 'أبواب', d: 'باب شقة مصفح تركي تسليخ كامل عالي الأمان + أبواب غرف مستوردة فاخرة.' },
+      { c: 'تشطيب كهرباء', d: 'مفاتيح وبرايز ماركات معتمدة فاخرة مع سبوتات وليدات الجبسون بورد.' },
+      { c: 'صحي', d: 'طقم صحي قاعدة وحوض بوحدة بورديوم أنيقة + طقم خلاطات معتمدة + حوض استانلس للمطبخ.' },
+      { c: 'ديكورات', d: 'حائط ديكوري لشاشة الـ TV + خلفية جدارية ديكورية لغرفة النوم الرئيسية (Master Bedroom).' }
+    ],
+  },
+  {
+    id: 'diamond', name: 'باقة دايموند', en: 'DIAMOND PACKAGE', price: 6800, tagline: 'أقصى درجات الرفاهية والتقنيات الذكية والتصميمات الاستثنائية', ideal: 'الفيلات، الدوبلكس، والشقق الفاخرة التي تبحث عن الكمال', has3d: true, badge: 'الفخامة الملكية 👑',
+    items: [
+      { c: 'معاينة 3D', d: 'تصميم ثلاثي الأبعاد وجولة افتراضية (3D / 360°) شاملة مجاناً مع التعاقد.' },
+      { c: 'سباكة', d: 'شبكة تغذية وصرف بنظام PEX المتطور بأعلى معايير الأمان العالمية وعزل كيميائي كامل.' },
+      { c: 'كهرباء', d: 'تمديد كابلات القوة والإضاءة، لوحة رئيسية معتمدة + لوحة تيار خفيف، وتأسيس تكييفات (السويدي).' },
+      { c: 'أرضيات', d: 'بورسلين ورخام وسيراميك فاخر للأرضيات بحد أقصى 550 جنيه للمتر.' },
+      { c: 'أسقف', d: 'جبسون بورد فلات كامل للوحدة بالكامل + شفاط بلاور لسقف المطبخ + فان سقف للحمام.' },
+      { c: 'شبابيك', d: 'قطاعات UPVC تركي سنجل بزجاج عاكس معزول للصوت والحرارة والأتربة.' },
+      { c: 'دهانات', d: 'تأسيس وتشطيب هجين فاخر مع مؤثرات ديكورية (JOTUN - NIPPON - GLC).' },
+      { c: 'أبواب', d: 'باب مصفح تركي تسليخ كامل أمان عالي + أبواب غرف مستوردة بتشطيبات ممتازة.' },
+      { c: 'تشطيب كهرباء', d: 'مفاتيح ولوحات وإضاءات ليد كاملة وسبوتات ماجنتيك/عصرية من أرقى الماركات.' },
+      { c: 'صحي', d: 'طقم صحي قاعدة معلقة + حوض بوحدة بورديوم حديثة + خلاطات معتمدة + حوض سمارت للمطبخ.' },
+      { c: 'ديكورات', d: 'حائط ديكوري TV مع وحدة تخزين سفلية + تجليدات وخلفيات ديكورية لكافة غرف النوم.' }
+    ],
+  },
+];
+
+const STEPS = [
+  { n: '01', t: 'المعاينة الميدانية والاستشارة', s: 'زيارة هندسية تفصيلية للوحدة' },
+  { n: '02', t: 'التصميم والمقايسة التفصيلية', s: 'رؤية واضحة للأرقام والتصميم' },
+  { n: '03', t: 'توقيع العقد واختيار نظام السداد', s: 'ضمان حقوق الطرفين ببنود رسمية' },
+  { n: '04', t: 'بدء التنفيذ والتسليم على المفتاح', s: 'تقارير دورية حتى يوم التسليم' },
+];
+
+const REGIONS = ['التجمع الخامس', 'الشيخ زايد', '6 أكتوبر', 'حدائق أكتوبر', 'العاصمة الإدارية'];
+
+const S = (p: { d: React.ReactNode; s?: number }) => (
+  <svg width={p.s || 15} height={p.s || 15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">{p.d}</svg>
+);
+const I = {
+  layers: (s?: number) => <S s={s} d={<><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z" /><path d="M3 12.5 12 17l9-4.5" /><path d="M3 17 12 21.5 21 17" /></>} />,
+  calc: (s?: number) => <S s={s} d={<><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 7h8" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" /></>} />,
+  image: (s?: number) => <S s={s} d={<><rect x="3" y="4" width="18" height="16" rx="3" /><path d="m4 16 5-5 4 4 3-3 4 4" /><circle cx="8.5" cy="8.5" r="1.2" /></>} />,
+  calendar: (s?: number) => <S s={s} d={<><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /><path d="m9 15 2 2 4-4" /></>} />,
+  steps: (s?: number) => <S s={s} d={<><path d="M4 6h5M4 12h5M4 18h5" /><path d="M13 6h7M13 12h7M13 18h7" /></>} />,
+  phone: (s?: number) => <S s={s} d={<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />} />,
+  wa: (s?: number) => <S s={s} d={<><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z" /><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.4l.7 1.6c.1.2 0 .4-.1.5l-.5.6c-.1.2-.2.3 0 .6.3.5.9 1.2 1.6 1.6.3.2.5.1.6 0l.6-.6c.2-.2.3-.2.5-.1l1.6.7c.2.1.3.2.3.4 0 .5-.2 1.3-.7 1.6-.5.4-1.2.5-1.9.3-1-.3-2.2-.9-3.2-1.9s-1.6-2.1-1.9-3.1c-.2-.7 0-1.5.3-2.1Z" /></>} />,
+  mail: (s?: number) => <S s={s} d={<><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></>} />,
+  fb: (s?: number) => <S s={s} d={<path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z" />} />,
+  back: () => <S s={20} d={<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>} />,
+  chev: () => <S s={16} d={<path d="m6 9 6 6 6-6" />} />,
+  home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
+  bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
+  clock: (s?: number) => <S s={s} d={<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>} />,
+};
+
+type Screen = 'home' | 'packages' | 'works' | 'book' | 'steps' | 'contact';
+
+const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }[] = [
+  { id: 'home', label: 'الرئيسية', icon: I.home },
+  { id: 'packages', label: 'الباقات', icon: I.layers },
+  { id: 'book', label: 'احجز', icon: I.calendar },
+];
+
+const Head = ({ title, onBack }: { title: string; onBack: () => void }) => (
+  <header className="kapp-head">
+    <div className="slot"><button type="button" className="kapp-back" aria-label="رجوع" onClick={onBack}><I.back /></button></div>
+    <h1>{title}</h1>
+    <div className="slot" />
+  </header>
+);
+
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <div className="kapp-label"><span>{children}</span><i /></div>
+);
+
+export function AppScreen() {
+  const [screen, setScreen] = useState<Screen>('home');
+  const [openPkg, setOpenPkg] = useState<string | null>(null);
+  const [area, setArea] = useState('');
+  const [down, setDown] = useState(35);
+  const [months, setMonths] = useState(24);
+  const [form, setForm] = useState({ name: '', phone: '', area: '', region: REGIONS[0] });
+  const [booting, setBooting] = useState(true);
+
+  useEffect(() => {
+    const t = setTimeout(() => setBooting(false), 1450);
+    return () => clearTimeout(t);
+  }, []);
+
+  const areaNum = Math.max(0, Number(area) || 0);
+  const greet = new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
+
+  const go = (s: Screen) => () => setScreen(s);
+  const activeTab: Screen = screen === 'packages' || screen === 'book' ? screen : 'home';
+
+  const ready = form.name.trim().length > 1 && form.phone.replace(/\D/g, '').length >= 10;
+  const bookMsg = `حجز معاينة — كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالتليفون: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
+
+  return (
+    <div className="kapp-shell">
+      <div className="kapp">
+            {booting && (
+              <div className="kapp-splash"><img src={logoFull} alt="كارما KEBT" /></div>
+            )}
+            <div className="kapp-body">
+              {screen === 'home' && (
+                <>
+                  <div className="kapp-banner">
+                    <div className="kapp-cover">
+                      <div className="kapp-greet"><b>{greet}</b></div>
+                    </div>
+                    <div className="kapp-avatar"><img src={logoMark} alt="كارما KEBT" /></div>
+                  </div>
+                  <div className="kapp-id">
+                    <div>
+                      <h1>كارما KEBT</h1>
+                      <p>الكارما للأعمال الهندسية والتجارية</p>
+                    </div>
+                  </div>
+                  <div className="kapp-pad">
+                    <Label>مهم</Label>
+                    <div className="kapp-grid3">
+                      <a className="kapp-t4 dark" onClick={go('packages')}><span className="ic">{I.layers(13)}</span><b>الباقات</b></a>
+                      <a className="kapp-t4" onClick={go('works')}><span className="ic">{I.image(13)}</span><b>أعمالنا</b></a>
+                      <a className="kapp-t4" onClick={go('book')}><span className="ic">{I.calendar(13)}</span><b>احجز معاينة</b></a>
+                    </div>
+                    <Label>خدمات</Label>
+                    <div className="kapp-grid2">
+                      <a className="kapp-t2" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
+                      <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
+                    </div>
+                    <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكتر من 250 وحدة مسلّمة</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 8 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                  </div>
+                </>
+              )}
+
+              {screen === 'packages' && (
+                <>
+                  <Head title="الباقات" onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 14 }}>
+                    <p className="kapp-note" style={{ textAlign: 'right', margin: '0 0 10px' }}>دوس على الباقة تشوف بنودها كاملة، وتحت كل باقة تحسب قسطك.</p>
+                    <div className="kapp-stack">
+                      {PACKAGES.map((p) => {
+                        const open = openPkg === p.id;
+                        const basis = areaNum > 0 ? areaNum : 120;
+                        const ptotal = basis * p.price;
+                        const downEGP = Math.round((ptotal * down) / 100);
+                        const rest = ptotal - downEGP;
+                        const monthly = months > 0 ? Math.round(rest / months) : 0;
+                        const msg = `باقة ${p.name} — كارما KEBT\nالمساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}\nسعر المتر: ${money(p.price)} ج.م\nالإجمالي: ${money(ptotal)} ج.م\nالمقدم: ${down}% = ${money(downEGP)} ج.م\nالمتبقي: ${money(rest)} ج.م على ${months} شهر\nالقسط الشهري: ${money(monthly)} ج.م`;
+                        return (
+                          <div className={'kapp-card kapp-pkg' + (open ? ' on' : '')} key={p.id}>
+                            <button type="button" className="kapp-pkg-head" onClick={() => setOpenPkg(open ? null : p.id)}>
+                              <div className="kapp-pkg-t">
+                                <h3>{p.name} <em>{p.en}</em></h3>
+                                <span className="kapp-pkg-tag">{p.tagline}</span>
+                                <span className="kapp-pkg-meta">{p.items.length} بنود{p.has3d ? ' · معاينة 3D' : ''}</span>
+                              </div>
+                              <div className="kapp-price"><b><bdi dir="ltr">{money(p.price)}</bdi></b><small>ج.م / م²</small></div>
+                              <span className={'kapp-chev' + (open ? ' on' : '')} aria-hidden>{I.chev()}</span>
+                            </button>
+                            {open && (
+                              <div className="kapp-pkg-body">
+                                <ul className="kapp-items">
+                                  {p.items.map((it) => (
+                                    <li key={it.c}><b>{it.c}</b><span>{it.d}</span></li>
+                                  ))}
+                                </ul>
+                                <div className="kapp-sum">
+                                  <div className="kapp-sum-in">
+                                    <label htmlFor={'area-' + p.id}>مساحة الوحدة (م²)</label>
+                                    <input id={'area-' + p.id} dir="ltr" inputMode="decimal" placeholder="120" value={area} onChange={(e) => setArea(e.target.value)} />
+                                  </div>
+                                  <div className="kapp-sum-total">
+                                    <span>الإجمالي</span>
+                                    <b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b>
+                                  </div>
+                                  {areaNum <= 0 && <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>ده مثال محسوب على ١٢٠ م². اكتب مساحتك يتحسب على مساحتك.</p>}
+                                </div>
+                                <div className="kapp-inst">
+                                  <div className="kapp-inst-head">احسب قسطك</div>
+                                  <div className="kapp-inst-row">
+                                    <div className="kapp-inst-field">
+                                      <label htmlFor={'down-' + p.id}>المقدم %</label>
+                                      <input id={'down-' + p.id} dir="ltr" inputMode="numeric" value={down} onChange={(e) => setDown(Math.min(100, Number(e.target.value.replace(/\D/g, '')) || 0))} />
+                                    </div>
+                                    <div className="kapp-inst-months">
+                                      {[12, 18, 24].map((m) => (
+                                        <button key={m} type="button" className={m === months ? 'on' : ''} onClick={() => setMonths(m)}>{m} شهر</button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                  <div className="kapp-inst-out">
+                                    <div><span>المقدم</span><b><bdi dir="ltr">{money(downEGP)}</bdi> ج.م</b></div>
+                                    <div><span>المتبقي</span><b><bdi dir="ltr">{money(rest)}</bdi> ج.م</b></div>
+                                    <div className="big"><span>القسط الشهري</span><b><bdi dir="ltr">{money(monthly)}</bdi> ج.م</b></div>
+                                  </div>
+                                  <p className="kapp-note" style={{ textAlign: 'right', margin: '2px 0 0' }}>بدون فوائد · {months} شهر · {areaNum > 0 ? 'على مساحتك' : 'مثال على ١٢٠ م²'}</p>
+                                </div>
+                                <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 12 }} href={`${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">{I.wa(16)} ابعت الباقة على واتساب</a>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {screen === 'works' && (
+                <>
+                  <Head title="أعمالنا" onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
+                    <div className="kapp-empty">
+                      <span className="ic">{I.image(20)}</span>
+                      <b>صور المشاريع لسه ما وصلتش</b>
+                      <p>مفيش صور من شغلنا اترفعت لحد دلوقتي، ومش بنحط صور من شغل حد تاني. أول ما توصل صور وحداتنا هتتعرض هنا.</p>
+                      <a className="kapp-btn" href={FB} target="_blank" rel="noreferrer">{I.fb(15)} شوف شغلنا على فيسبوك</a>
+                      <a className="kapp-btn kapp-btn--ink" href={`${WA}?text=${encodeURIComponent('عايز أشوف صور من شغلكم')}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب صور على واتساب</a>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {screen === 'book' && (
+                <>
+                  <Head title="احجز معاينة" onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
+                    <div className="kapp-card">
+                      <div className="kapp-field">
+                        <label>الاسم</label>
+                        <input className="kapp-input" placeholder="اسمك" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                      </div>
+                      <div className="kapp-field">
+                        <label>التليفون</label>
+                        <input className="kapp-input" dir="ltr" inputMode="tel" placeholder="01xxxxxxxxx" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                      </div>
+                      <div className="kapp-field">
+                        <label>مساحة الوحدة (م²)</label>
+                        <input className="kapp-input" dir="ltr" inputMode="decimal" placeholder="120" value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} />
+                      </div>
+                      <div className="kapp-field">
+                        <label>المنطقة</label>
+                        <select className="kapp-input" value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })}>
+                          {REGIONS.map((r) => <option key={r}>{r}</option>)}
+                        </select>
+                      </div>
+                    </div>
+                    {ready ? (
+                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 12 }} href={`${WA}?text=${bookMsg}`} target="_blank" rel="noreferrer">{I.wa(16)} ابعت الحجز على واتساب</a>
+                    ) : (
+                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 12 }} disabled>{I.wa(16)} ابعت الحجز على واتساب</button>
+                    )}
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'هيفتح واتساب بالبيانات جاهزة، تبعت الرسالة من عندك.' : 'اكتب الاسم والتليفون الأول عشان الحجز يتبعت.'}</p>
+                  </div>
+                </>
+              )}
+
+              {screen === 'steps' && (
+                <>
+                  <Head title="مراحل التنفيذ" onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
+                    <div className="kapp-stack">
+                      {STEPS.map((s) => (
+                        <div className="kapp-card" key={s.n} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                          <span style={{ fontFamily: 'var(--kufi)', fontWeight: 700, fontSize: 18, color: 'var(--faint)', flex: 'none' }}>{s.n}</span>
+                          <div>
+                            <b style={{ display: 'block', fontFamily: 'var(--kufi)', fontSize: 13, lineHeight: '22px' }}>{s.t}</b>
+                            <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>{s.s}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {screen === 'contact' && (
+                <>
+                  <Head title="اتصل بنا" onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
+                    <div className="kapp-rows">
+                      <div className="kapp-row">
+                        <span className="ic">{I.clock(15)}</span><span style={{ whiteSpace: 'nowrap', flex: 'none' }}>مواعيد العمل</span>
+                        <div style={{ marginInlineStart: 'auto', textAlign: 'end', flex: 1, minWidth: 0 }}>
+                          <b style={{ display: 'block', margin: 0, fontSize: 11.5, fontWeight: 600, lineHeight: '18px', whiteSpace: 'nowrap' }}>السبت – الخميس · ١٠ ص – ٥ م</b>
+                          <span style={{ fontSize: 10.5, color: 'var(--faint)', display: 'block', lineHeight: '16px' }}>الجمعة إجازة</span>
+                        </div>
+                      </div>
+                      <a className="kapp-row" href={`tel:${PHONE}`}><span className="ic">{I.phone(15)}</span><span>تليفون</span><b><bdi dir="ltr">{PHONE}</bdi></b></a>
+                      <a className="kapp-row" href={WA} target="_blank" rel="noreferrer"><span className="ic">{I.wa(15)}</span><span>واتساب</span><b>ابعت رسالة</b></a>
+                      <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>إيميل</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
+                      <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
+                    </div>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 12 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                  </div>
+                </>
+              )}
+            </div>
+            <nav className="kapp-tabs" aria-label="تنقل">
+              {TABS.map((t) => (
+                <button key={t.id} type="button" className={'kapp-tab' + (activeTab === t.id ? ' on' : '')} onClick={go(t.id)}>
+                  <span className="ic">{t.icon(17)}</span>
+                  <span>{t.label}</span>
+                </button>
+              ))}
+            </nav>
+      </div>
+    </div>
+  );
+}
