@@ -116,6 +116,11 @@
 .kapp-tab.on{color:var(--ink);}
 .kapp-tab.on .ic{background-image:var(--btn-grad);color:#fff;}
 
+/* pinned footer: screen CTA + tab bar */
+.kapp-foot{position:sticky;bottom:0;z-index:20;background:var(--sand);}
+.kapp-foot-btn{margin:0 14px 8px;width:auto;}
+.kapp-foot .kapp-tabs{position:static;}
+
 /* empty state */
 .kapp-empty{border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-card);
   padding:24px 18px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;}
@@ -230,3 +235,4 @@
 /* keep the screen header and the package row in place while the details scroll */
 .kapp-shell .kapp-head{position:sticky;top:0;z-index:18;}
 .kapp-shell .kapp-pkgsel{top:65px;}
+.kapp-shell .kapp-paybar{position:sticky;top:65px;z-index:16;background:var(--sand);padding-bottom:10px;}

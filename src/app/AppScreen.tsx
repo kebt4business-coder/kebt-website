@@ -323,7 +323,6 @@ export function AppScreen() {
                             <li key={it.c}><b>{it.c}</b><span>{it.d}</span></li>
                           ))}
                         </ul>
-                        <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 12 }} onClick={go('calc')}>احسب التكلفة واطلب</a>
                       </div>
                     ))}
                   </div>
@@ -515,6 +514,10 @@ export function AppScreen() {
                 </>
               )}
             </div>
+            <div className="kapp-foot">
+              {screen === 'packages' && (
+                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={go('calc')}>احسب التكلفة واطلب</a>
+              )}
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
                 <button key={t.id} type="button" className={'kapp-tab' + (activeTab === t.id ? ' on' : '')} onClick={go(t.id)}>
@@ -523,6 +526,7 @@ export function AppScreen() {
                 </button>
               ))}
             </nav>
+            </div>
       </div>
     </div>
   );
