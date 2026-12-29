@@ -8,6 +8,7 @@ const EMAIL = 'kebt4business@gmail.com';
 const FB = 'https://www.facebook.com/elkarma.kebt';
 
 const money = (n: number) => n.toLocaleString('en-US');
+const BUILD = ((import.meta as any).env?.VITE_BUILD as string) || '2026.12';
 
 const PACKAGES = [
   {
@@ -356,6 +357,7 @@ export function AppScreen() {
                       <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
                     </div>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} كلّمنا على واتساب</a>
+                    <p className="kapp-note" style={{ marginTop: 8 }}>نسخة <bdi dir="ltr">{BUILD}</bdi></p>
                   </div>
                 </>
               )}

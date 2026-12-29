@@ -18,11 +18,29 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // PWA: register the service worker so the app opens offline and can be installed.
+// updateViaCache 'none' keeps the browser from serving an old sw.js from its HTTP cache,
+// and a changed controller reloads once so a new publish shows up without any user action.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      /* registration is a progressive enhancement */
-    });
+    navigator.serviceWorker
+      .register('/sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        reg.update().catch(() => {});
+        setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      })
+      .catch(() => {
+        /* registration is a progressive enhancement */
+      });
+  });
+
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloading) return;
+    reloading = true;
+    window.location.reload();
   });
 }
 
