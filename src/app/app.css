@@ -216,6 +216,7 @@
 .kapp-pkgsel--in{position:static;padding:0;background:transparent;gap:5px;}
 
 .kapp-lead{margin:0 0 12px;font-size:12px;line-height:20px;color:var(--ink);text-align:right;}
+.kapp-subnote{margin:-4px 0 12px;font-size:11px;line-height:17px;color:var(--faint);text-align:right;}
 .kapp-why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);border-right:3px solid var(--ink);}
 .kapp-why b{display:block;font-family:var(--kufi);font-size:12.5px;font-weight:700;line-height:20px;}
 .kapp-why p{margin:4px 0 0;font-size:11px;line-height:19px;color:var(--muted);}

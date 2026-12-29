@@ -213,6 +213,7 @@ export function AppScreen() {
                   <Head title="التعاقد بالنسبة على الإشراف والتنفيذ" long onBack={go('home')} />
                   <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
                     <p className="kapp-lead">نتولى الحصر والتنفيذ والإشراف على الأعمال. مسؤولية واحدة من المقايسة حتى التسليم.</p>
+                    <p className="kapp-subnote">يُعرف في السوق بنظام التكلفة الفعلية (<bdi dir="ltr">Cost Plus</bdi>)</p>
                     <div className="kapp-card">
                       <div className="kapp-step">
                         <i>١</i>
@@ -235,10 +236,6 @@ export function AppScreen() {
                           <p>تستلم فواتير المشتريات والمصنعيات بقيمتها الفعلية، مضافًا إليها نسبة الإشراف المتفق عليها في التعاقد بعد المقايسة، دون أي تكاليف مخفية.</p>
                         </div>
                       </div>
-                    </div>
-                    <div className="kapp-why">
-                      <b>لماذا يختلف الأمر</b>
-                      <p>أخطر أخطاء التشطيب تظل مدفونة. حديد أقل من المطلوب، عزل ناقص، تمديدات خاطئة؛ تختفي جميعها تحت المحارة والسيراميك ولا تُكتشف إلا بعد سنوات. وعندما يكون المنفذ هو المشرف، فلا مجال لتغطية خطأ على حساب العميل.</p>
                     </div>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 14 }} onClick={go('supform')}>تعاقد</a>
                     <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة على واتساب.</p>
