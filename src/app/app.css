@@ -53,6 +53,7 @@
 .kapp-head .slot{width:44px;height:44px;display:grid;place-items:center;flex:none;}
 .kapp-back{width:44px;height:44px;display:grid;place-items:center;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.20);cursor:pointer;}
 .kapp-head h1{flex:1;min-width:0;margin:0;text-align:center;font-family:var(--kufi);font-weight:700;font-size:15px;line-height:24px;color:#fff;}
+.kapp-head--long h1{font-size:12.5px;line-height:17px;letter-spacing:0;}
 
 /* cards */
 .kapp-card{border-radius:16px;background:#fff;padding:14px;box-shadow:var(--shadow-card);border:1px solid var(--line);}

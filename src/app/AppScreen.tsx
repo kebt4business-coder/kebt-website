@@ -110,8 +110,8 @@ const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }
   { id: 'book', label: 'احجز', icon: I.calendar },
 ];
 
-const Head = ({ title, onBack }: { title: string; onBack: () => void }) => (
-  <header className="kapp-head">
+const Head = ({ title, long, onBack }: { title: string; long?: boolean; onBack: () => void }) => (
+  <header className={'kapp-head' + (long ? ' kapp-head--long' : '')}>
     <div className="slot"><button type="button" className="kapp-back" aria-label="رجوع" onClick={onBack}><I.back /></button></div>
     <h1>{title}</h1>
     <div className="slot" />
@@ -186,7 +186,7 @@ export function AppScreen() {
                     <div className="kapp-choice">
                       <a className="kapp-big" onClick={go('supervise')}>
                         <span className="ic">{I.build(18)}</span>
-                        <b>تعاقد بنظام الإشراف</b>
+                        <b>التعاقد بالنسبة على الإشراف والتنفيذ</b>
                         <span>إشراف هندسي على التنفيذ</span>
                       </a>
                       <a className="kapp-big dark" onClick={go('packages')}>
@@ -210,25 +210,36 @@ export function AppScreen() {
 
               {screen === 'supervise' && (
                 <>
-                  <Head title="نظام الإشراف" onBack={go('home')} />
-                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 16 }}>
+                  <Head title="التعاقد بالنسبة على الإشراف والتنفيذ" long onBack={go('home')} />
+                  <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
+                    <p className="kapp-lead">إحنا اللي بنحصر، وبنشتغل، وبنشرف على الشغل. مسؤولية واحدة من أول المقايسة لآخر التسليم.</p>
                     <div className="kapp-card">
                       <div className="kapp-step">
                         <i>١</i>
                         <div>
-                          <h4>مقايسة لكل الشقة</h4>
-                          <p>بنحصر المشتريات والتنفيذ في مقايسة واحدة للشقة كلها. المقايسة بنعملها إحنا، مش العميل.</p>
+                          <h4>بنحصر كل الشقة</h4>
+                          <p>مقايسة واحدة فيها المشتريات (مواد، سيراميك، أبواب، سباكة، كهرباء) والمصنعيات (محارة، نجارة، نقاشة، تركيب) بالكميات والأسعار قبل ما نبدأ. مفيش بند بيطلع في النص.</p>
                         </div>
                       </div>
                       <div className="kapp-step">
                         <i>٢</i>
                         <div>
-                          <h4>إشراف هندسي على التنفيذ</h4>
-                          <p>بنشرف على التنفيذ والمشتريات خطوة بخطوة، ومطابقة الجودة لحد التسليم.</p>
+                          <h4>بننفذ وبنشرف</h4>
+                          <p>اللي بيشتغل فريقنا، وفوق كل مرحلة مهندس بيستلمها قبل ما تتغطى: بيراجع المواد قبل تركيبها، بيقيس، بيوقف لو فيه مخالفة، وبيكتب تقرير بعد كل زيارة.</p>
+                        </div>
+                      </div>
+                      <div className="kapp-step">
+                        <i>٣</i>
+                        <div>
+                          <h4>انت بتدفع الفواتير الحقيقية + نسبة</h4>
+                          <p>بتشوف فواتير المشتريات والمصنعيات بسعرها، وفوقها نسبة إشراف بتتحدد في التعاقد بعد المقايسة. مفيش سعر مخفي.</p>
                         </div>
                       </div>
                     </div>
-                    <p className="kapp-fee-line">نسبة الإشراف بتتحدد في التعاقد بعد المقايسة</p>
+                    <div className="kapp-why">
+                      <b>ليه ده بيفرق</b>
+                      <p>أخطر غلطة في التشطيب بتتدفن. حديد أقل، عزل ناقص، مواسير غلط، بتختفي تحت المحارة والسيراميك وبتتكتشف بعد سنين. ولما اللي بينفذ هو اللي بيشرف، مفيش حد بيغطي على حد.</p>
+                    </div>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 14 }} onClick={go('supform')}>تعاقد</a>
                     <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة اللي بعدها: مواصفات الشقة، وطلب المقايسة على واتساب.</p>
                   </div>
