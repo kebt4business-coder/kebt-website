@@ -6,6 +6,7 @@ const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
 const EMAIL = 'kebt4business@gmail.com';
 const FB = 'https://www.facebook.com/elkarma.kebt';
+const MSG = 'https://m.me/elkarma.kebt';
 
 const money = (n: number) => n.toLocaleString('en-US');
 const BUILD = ((import.meta as any).env?.VITE_BUILD as string) || '2026.12';
@@ -94,6 +95,7 @@ const I = {
   wa: (s?: number) => <S s={s} d={<><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z" /><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.4l.7 1.6c.1.2 0 .4-.1.5l-.5.6c-.1.2-.2.3 0 .6.3.5.9 1.2 1.6 1.6.3.2.5.1.6 0l.6-.6c.2-.2.3-.2.5-.1l1.6.7c.2.1.3.2.3.4 0 .5-.2 1.3-.7 1.6-.5.4-1.2.5-1.9.3-1-.3-2.2-.9-3.2-1.9s-1.6-2.1-1.9-3.1c-.2-.7 0-1.5.3-2.1Z" /></>} />,
   mail: (s?: number) => <S s={s} d={<><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></>} />,
   fb: (s?: number) => <S s={s} d={<path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z" />} />,
+  msg: (s?: number) => <S s={s} d={<><path d="M12 3.6c-4.5 0-8.2 3-8.2 6.7 0 2.2 1.3 4.1 3.2 5.3v3.5l3.1-1.8c.6.1 1.2.2 1.9.2 4.5 0 8.2-3 8.2-6.7S16.5 3.6 12 3.6Z" /><path d="m12.9 7.9-2.8 3.5h2.2l-.9 2.7 2.9-3.6h-2.2Z" /></>} />,
   back: () => <S s={20} d={<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>} />,
   chev: () => <S s={16} d={<path d="m6 9 6 6 6-6" />} />,
   chevL: (s?: number) => <S s={s} d={<path d="m14 6-6 6 6 6" />} />,
@@ -559,6 +561,7 @@ export function AppScreen() {
                       </div>
                       <a className="kapp-row" href={`tel:${PHONE}`}><span className="ic">{I.phone(15)}</span><span>الهاتف</span><b><bdi dir="ltr">{PHONE}</bdi></b></a>
                       <a className="kapp-row" href={WA} target="_blank" rel="noreferrer"><span className="ic">{I.wa(15)}</span><span>واتساب</span><b>إرسال رسالة</b></a>
+                      <a className="kapp-row" href={MSG} target="_blank" rel="noreferrer"><span className="ic">{I.msg(15)}</span><span>ميسنجر</span><b>المحادثة</b></a>
                       <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>البريد الإلكتروني</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
                       <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
                     </div>
