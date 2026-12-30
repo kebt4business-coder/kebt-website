@@ -241,7 +241,7 @@ ${formData.notes ? `- ملاحظات إضافية: ${formData.notes}` : ''}
                     href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#128C7E] hover:bg-[#0f6f64] text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-2"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>فتح رسالة الواتساب</span>

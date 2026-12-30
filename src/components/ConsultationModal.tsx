@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { PackageTier } from '../types';
-import { X, Send, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, Send, Sparkles, MessageSquare, Phone } from 'lucide-react';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -24,6 +24,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [paymentType, setPaymentType] = useState('installment_12_zero');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [waLink, setWaLink] = useState('');
+  const [popupBlocked, setPopupBlocked] = useState(false);
 
   if (!isOpen) return null;
 
@@ -66,7 +68,9 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
 
     const cleanPhone = companyInfo.phone.replace(/[^0-9]/g, '');
     const whatsappUrl = `https://wa.me/${cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    setWaLink(whatsappUrl);
+    const opened = window.open(whatsappUrl, '_blank');
+    setPopupBlocked(!opened);
     setSubmitted(true);
   };
 
@@ -84,20 +88,53 @@ ${notes ? `- ملاحظات إضافية: ${notes}` : ''}
         </button>
 
         {submitted ? (
-          <div className="text-center py-10 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+          <div className="text-center py-8 space-y-4">
+            <div className="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-md">
+              <MessageSquare className="w-7 h-7" />
             </div>
             <h3 className="text-2xl font-black text-zinc-900">
-              تم إرسال طلبك <span className="text-red-600">بنجاح!</span>
+              طلبك جاهز.. باقي خطوة واحدة على الواتساب
             </h3>
             <p className="text-sm text-zinc-600 max-w-md mx-auto leading-relaxed">
-              شكراً لتواصلك مع شركة الكارما لأعمال التشطيبات الهندسية والتجارية (KEBT). سيقوم مهندسنا المختص بالتواصل معك هاتفياً عبر الرقم المسجل لتحديد الموعد الأنسب للمعاينة الميدانية.
+              جهزنا لك رسالة واتساب فيها بيانات وحدتك، لكنها <b>لم تُرسل بعد</b>. لازم تضغط زر الإرسال في واتساب
+              عشان يوصلنا الطلب. لو النافذة ما فتحتش، اضغط الزر الأخضر تحت.
             </p>
-            <div className="pt-4 flex justify-center gap-3">
+
+            {popupBlocked && (
+              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed max-w-md mx-auto">
+                المتصفح منع فتح واتساب تلقائيًا. اضغط الزر الأخضر بالأسفل لفتح الرسالة وإرسالها.
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#128C7E] hover:bg-[#0f6f64] text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>فتح رسالة الواتساب</span>
+              </a>
+              <a
+                href={`tel:${companyInfo.phone}`}
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-zinc-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <Phone className="w-4 h-4" />
+                <span>أو اتصل بنا: <span className="font-mono">{companyInfo.phoneDisplay}</span></span>
+              </a>
+            </div>
+
+            <p className="text-[11px] text-zinc-500 leading-relaxed max-w-md mx-auto">
+              لو الواتساب مش متاح عندك، اتصل بنا مباشرة على{' '}
+              <a href={`tel:${companyInfo.phone}`} className="font-mono font-bold underline">{companyInfo.phoneDisplay}</a>{' '}
+              ونسجل طلبك على الفور.
+            </p>
+
+            <div className="pt-1">
               <button
                 onClick={onClose}
-                className="px-6 py-2.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 إغلاق النافذة
               </button>
