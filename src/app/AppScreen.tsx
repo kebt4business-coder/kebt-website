@@ -236,6 +236,7 @@ export function AppScreen() {
                     </div>
                   </div>
                   <div className="kapp-pad kapp-home">
+                    <p className="kapp-intro">نتولى الحصر والتنفيذ والإشراف على الأعمال. مسؤولية واحدة من المقايسة حتى التسليم.</p>
                     <Label>أنظمة التعاقد</Label>
                     <div className="kapp-choice">
                       <a className="kapp-big" onClick={go('supervise')}>
