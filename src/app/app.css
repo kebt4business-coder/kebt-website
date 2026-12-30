@@ -406,3 +406,8 @@
 }
 
 /* hero animation: wireframe -> 2D -> 3D -> real flat (pure CSS, 7.5s loop) */
+
+/* merged client portal inside the site app */
+.kapp-accountbody { flex: 1; min-height: 0; overflow-y: auto; background: #F7F5F0; padding: 0 0 8px; }
+.kapp-accountbody .kb-app { max-width: 560px; margin: 0 auto; }
+.kapp-accountbody .kb-stage { border: 0; border-radius: 0; background: transparent; }

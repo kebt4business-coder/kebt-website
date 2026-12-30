@@ -10,6 +10,7 @@ import styleNeoclassic from './photos/style-neoclassic.jpg';
 import styleFarmhouse from './photos/style-farmhouse.jpg';
 import styleIndustrial from './photos/style-industrial.jpg';
 import { BeforeAfter } from './BeforeAfter';
+import { App as PortalApp } from '../portal/App';
 
 type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -196,9 +197,9 @@ const I = {
   clock: (s?: number) => <S s={s} d={<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>} />,
 };
 
-type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why' | 'styles';
+type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why' | 'styles' | 'account';
 
-const SCREENS: Screen[] = ['home', 'packages', 'pay', 'cash', 'inst', 'works', 'book', 'steps', 'contact', 'supervise', 'supform', 'why', 'styles'];
+const SCREENS: Screen[] = ['home', 'packages', 'pay', 'cash', 'inst', 'works', 'book', 'steps', 'contact', 'supervise', 'supform', 'why', 'styles', 'account'];
 
 // Deep links: /#packages (and the other screens) open straight on that screen,
 // so a link from the client app lands on the packages page instead of home.
@@ -354,6 +355,30 @@ export function AppScreen() {
     const head = knownName.length > 1 && knownPhone ? greet(knownName, knownPhone) : GREET_ONLY;
     return `${WA}?text=${encodeURIComponent([head, '', `أرغب في طراز ${styleName}`].join('\n'))}`;
   };
+
+  if (screen === 'account') {
+    return (
+      <div className="kapp-shell">
+        <div className="kapp">
+          <div className="kapp-accountbody"><PortalApp /></div>
+          <div className="kapp-foot">
+            <nav className="kapp-tabs" aria-label="تنقل">
+              {TABS.map((t) => (
+                <button key={t.id} type="button" className="kapp-tab" onClick={go(t.id)}>
+                  <span className="ic">{t.icon(17)}</span>
+                  <span>{t.label}</span>
+                </button>
+              ))}
+              <button type="button" className="kapp-tab on" onClick={() => setScreen('account')}>
+                <span className="ic">{I.user(17)}</span>
+                <span>حسابي</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="kapp-shell">
@@ -781,7 +806,7 @@ export function AppScreen() {
                   <span>{t.label}</span>
                 </button>
               ))}
-              <button type="button" className="kapp-tab" onClick={() => { window.location.href = '/app/'; }}>
+              <button type="button" className={'kapp-tab' + (screen === 'account' ? ' on' : '')} onClick={() => setScreen('account')}>
                 <span className="ic">{I.user(17)}</span>
                 <span>حسابي</span>
               </button>

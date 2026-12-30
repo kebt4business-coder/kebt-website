@@ -1,0 +1,1105 @@
+import React, { useEffect, useRef, useState } from 'react';
+import './style.css';
+import {
+    AuthSession, emailForPhone, fresh, getBundle, listBundles, mergeBundles, putBundle,
+    getLead, markLeadTaken, postLead, readAuth, readCloudCfg, signIn, signInWithGoogle, signInWithGoogleToken, signUp, splitBundle, writeAuth,
+    GOOGLE_CLIENT_ID, ADMIN_EMAIL,
+} from './cloud';
+import { Btn, Chip, Tick } from './ui';
+import {
+    AREAS, DB, PACKAGES, Session, STAGES, STAGE_INDEX, STATUS_LABEL, UNITS,
+    dayLabel, fmt, hashPass, imageToDataUrl, loadDB, makeSalt, pkgOf, readSession, saveDB, seedDB, storageMode,
+    timeLabel, uid, writeSession, SEED_ADMIN, SEED_CLIENT,
+} from './db';
+import type { Client, Msg, Payment } from './db';
+import type { Bundle } from './cloud';
+
+/* ---------------- app shell ---------------- */
+const CLOUD = readCloudCfg();
+
+const digits = (v: string) => v.replace(/\D/g, '');
+const phoneOk = (v: string) => /^01\d{9}$/.test(digits(v));
+
+const emptyDB = (): DB => ({ v: 1, requestNo: 1042, users: [], clients: [], projects: [], payments: [], photos: [], docs: [], msgs: [], notes: [] });
+
+export function App() {
+    const [db, setDb] = useState<DB | null>(null);
+    const [session, setSession] = useState<Session | null>(readSession());
+    const [toast, setToast] = useState<string>('');
+    const [ready, setReady] = useState(false);
+
+    const [auth, setAuth] = useState<AuthSession | null>(readAuth());
+    const authRef = useRef<AuthSession | null>(auth);
+    authRef.current = auth;
+
+    const adoptLead = async (a: AuthSession, mine: Bundle | null): Promise<Bundle | null> => {
+        if (!CLOUD || !mine || !mine.client.phone) return mine;
+        try {
+            const lead = await getLead(CLOUD, a, mine.client.phone);
+            if (!lead || lead.client.id === a.uid) return mine;
+            const merged: Bundle = {
+                client: { ...mine.client, ...lead.client, id: a.uid, userId: a.uid },
+                project: lead.project || mine.project,
+                payments: lead.payments && lead.payments.length ? lead.payments : mine.payments,
+                photos: lead.photos && lead.photos.length ? lead.photos : mine.photos,
+                docs: lead.docs && lead.docs.length ? lead.docs : mine.docs,
+                msgs: lead.msgs && lead.msgs.length ? lead.msgs : mine.msgs,
+                notes: lead.notes && lead.notes.length ? lead.notes : mine.notes,
+            };
+            await putBundle(CLOUD, a, a.uid, merged);
+            await markLeadTaken(CLOUD, a, mine.client.phone);
+            return merged;
+        } catch {
+            return mine;
+        }
+    };
+
+    const loadFor = async (a: AuthSession): Promise<DB> => {
+        if (!CLOUD) return emptyDB();
+        if (a.role === 'admin') return mergeBundles(emptyDB(), await listBundles(CLOUD, a));
+        const mine = await getBundle(CLOUD, a, a.uid);
+        const adopted = await adoptLead(a, mine);
+        return mergeBundles(emptyDB(), adopted ? [adopted] : []);
+    };
+
+    useEffect(() => {
+        let alive = true;
+        (async () => {
+            let next: DB | null = null;
+            if (CLOUD) {
+                const a = readAuth();
+                if (a) {
+                    try {
+                        const fa = await fresh(CLOUD, a);
+                        next = await loadFor(fa);
+                        if (!alive) return;
+                        setAuth(fa);
+                        setSession({ userId: fa.uid, role: fa.role, clientId: fa.role === 'client' ? fa.uid : undefined });
+                    } catch {
+                        next = emptyDB();
+                    }
+                } else {
+                    next = emptyDB();
+                }
+            } else {
+                const loaded = (await loadDB()) || seedDB();
+                for (const u of loaded.users) {
+                    if (!u.pass) {
+                        const seed = u.login === SEED_ADMIN.login ? SEED_ADMIN.pass : u.login === SEED_CLIENT.login ? SEED_CLIENT.pass : '';
+                        if (seed) u.pass = await hashPass(seed, u.salt);
+                    }
+                }
+                if (!(await loadDB())) await saveDB(loaded);
+                next = loaded;
+            }
+            if (!alive || !next) return;
+            setDb(next);
+            setReady(true);
+        })();
+        return () => {
+            alive = false;
+        };
+    }, []);
+
+    const say = (m: string) => {
+        setToast(m);
+        window.setTimeout(() => setToast(''), 2600);
+    };
+
+    const writeAt = useRef(0);
+
+    /* live sync: pull the shared database every few seconds so messages,
+       receipts and stage changes show up on the other side without a reload */
+    useEffect(() => {
+        if (!CLOUD || !ready) return;
+        let alive = true;
+        let prevMsgs = '';
+        const tick = async () => {
+            const a = authRef.current;
+            if (!a || Date.now() - writeAt.current < 5000) return;
+            try {
+                const next = await loadFor(a);
+                if (!alive) return;
+                const sig = next.msgs.map((m) => m.id).join(',');
+                if (sig !== prevMsgs) {
+                    const fresh_ = next.msgs.filter((m) => m.from !== (a.role === 'admin' ? 'admin' : 'client'));
+                    if (prevMsgs && fresh_.length) {
+                        const last = fresh_[fresh_.length - 1];
+                        if (Date.now() - last.at < 60000) {
+                            setToast(a.role === 'admin' ? 'رسالة جديدة من العميل' : 'رسالة جديدة من كارما');
+                            window.setTimeout(() => setToast(''), 2600);
+                        }
+                    }
+                    prevMsgs = sig;
+                }
+                setDb(next);
+            } catch {
+                /* offline or token hiccup: try again on the next tick */
+            }
+        };
+        const id = window.setInterval(tick, 12000);
+        return () => {
+            alive = false;
+            window.clearInterval(id);
+        };
+    }, [ready]);
+
+    const update = (fn: (d: DB) => void) => {
+        writeAt.current = Date.now();
+        setDb((prev) => {
+            if (!prev) return prev;
+            const next = JSON.parse(JSON.stringify(prev)) as DB;
+            fn(next);
+            void saveDB(next);
+            const a = authRef.current;
+            if (CLOUD && a) {
+                if (a.role === 'admin') {
+                    for (const c of next.clients) {
+                        const b = splitBundle(next, c.id);
+                        if (b) void putBundle(CLOUD, a, c.id, b).catch(() => undefined);
+                    }
+                } else {
+                    const b = splitBundle(next, a.uid);
+                    if (b) void putBundle(CLOUD, a, a.uid, b).catch(() => undefined);
+                }
+            }
+            return next;
+        });
+    };
+
+    const login = (s: Session) => {
+        writeSession(s);
+        setSession(s);
+    };
+    const logout = () => {
+        writeSession(null);
+        setSession(null);
+        writeAuth(null);
+        setAuth(null);
+        if (CLOUD) setDb(emptyDB());
+    };
+    const cloudAuth = async (a: AuthSession) => {
+        writeAuth(a);
+        setAuth(a);
+        authRef.current = a;
+        const d = await loadFor(a);
+        setDb(d);
+        setSession({ userId: a.uid, role: a.role, clientId: a.role === 'client' ? a.uid : undefined });
+    };
+
+    if (!ready || !db) return <div className="kb-boot">لحظة…</div>;
+
+    const client = session?.role === 'client' ? db.clients.find((c) => c.id === session.clientId) : undefined;
+
+    return (
+        <div dir="rtl" className="kb-app">
+            {session?.role === 'client' && client ? (
+                <ClientHome db={db} client={client} update={update} onLogout={logout} say={say} />
+            ) : (
+                <Public db={db} update={update} onLogin={login} onCloudAuth={cloudAuth} say={say} />
+            )}
+            {toast ? <div className="kb-toast">{toast}</div> : null}
+        </div>
+    );
+}
+
+/* ---------------- public site ---------------- */
+
+function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin: (s: Session) => void; onCloudAuth: (a: AuthSession) => Promise<void>; say: (m: string) => void }) {
+    const [view, setView] = useState<'home' | 'login' | 'admin'>('login');
+    const [done, setDone] = useState<{ clientId: string; no: number } | null>(null);
+    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '' });
+    const [err, setErr] = useState('');
+    const [pass, setPass] = useState('');
+    const [login, setLogin] = useState({ login: '', pass: '' });
+    const [loginErr, setLoginErr] = useState('');
+    const [google, setGoogle] = useState(false);
+    const [resetSent, setResetSent] = useState(false);
+    const [gstep, setGstep] = useState<{ name: string; email: string; phone: string } | null>(null);
+    const [gErr, setGErr] = useState('');
+    const gsess = useRef<AuthSession | null>(null);
+
+    const gclient = useRef<any>(null);
+    const [gBusy, setGBusy] = useState(false);
+    const [gCode, setGCode] = useState('');
+
+    const tokenFallback = () => {
+        const cl = gclient.current;
+        if (!cl) {
+            setGBusy(false);
+            const g = (window as unknown as { google?: any }).google;
+            setGErr(g ? 'جوجل لسه بيحمّل — استنى ثانية وجرّب تاني' : 'سكربت جوجل مفتحش — اتأكد من النت وجرّب تاني');
+            return;
+        }
+        try {
+            cl.requestAccessToken();
+        } catch {
+            setGBusy(false);
+            setGErr('مش قادر أفتح جوجل — جرّب تاني');
+        }
+    };
+
+    const startGoogle = () => {
+        if (!CLOUD) return;
+        setGErr('');
+        setGBusy(true);
+        const g = (window as unknown as { google?: any }).google;
+        let settled = false;
+        if (g?.accounts?.id) {
+            try {
+                g.accounts.id.prompt((n: any) => {
+                    if (settled) return;
+                    const skip = n && (n.isNotDisplayed?.() || n.isSkippedMoment?.() || n.isDismissedMoment?.());
+                    if (skip && !gsess.current) {
+                        settled = true;
+                        tokenFallback();
+                    }
+                });
+            } catch {
+                /* fall through to token client */
+            }
+            window.setTimeout(() => {
+                if (!settled && !gsess.current && !gstep) {
+                    settled = true;
+                    tokenFallback();
+                }
+            }, 2500);
+            return;
+        }
+        settled = true;
+        tokenFallback();
+    };
+
+    const finishSignIn = async (session: AuthSession, name: string, email: string) => {
+        const mine = await getBundle(CLOUD!, session, session.uid).catch(() => null);
+        if (mine && mine.client && mine.client.phone) {
+            await props.onCloudAuth(session);
+            return;
+        }
+        gsess.current = session;
+        setGstep({ name: name || (mine?.client?.name ?? ''), email: email || session.email, phone: mine?.client?.phone || '' });
+    };
+
+    const onGoogleToken = async (accessToken: string) => {
+        if (!CLOUD) return;
+        try {
+            setGErr('');
+            const { session, profile } = await signInWithGoogleToken(CLOUD, accessToken);
+            await finishSignIn(session, profile.name, profile.email);
+        } catch (e) {
+            setGErr('الدخول بجوجل ماقدرش يكمل دلوقتي — جرّب تاني أو استخدم رقمك وكلمة السر');
+            setGCode(String((e as Error)?.message || '').slice(0, 160));
+        } finally {
+            setGBusy(false);
+        }
+    };
+
+    const onGoogleCred = async (credential: string) => {
+        if (!CLOUD) return;
+        try {
+            setGErr('');
+            const { session, profile } = await signInWithGoogle(CLOUD, credential);
+            await finishSignIn(session, profile.name, profile.email);
+        } catch (e) {
+            setGErr('الدخول بجوجل ماقدرش يكمل دلوقتي — جرّب تاني أو استخدم رقمك وكلمة السر');
+            setGCode(String((e as Error)?.message || '').slice(0, 160));
+        } finally {
+            setGBusy(false);
+        }
+    };
+
+    const finishGoogle = async () => {
+        const s = gsess.current;
+        if (!s || !CLOUD || !gstep) return;
+        const phone = digits(gstep.phone);
+        if (gstep.name.trim().length < 3) return setGErr('اكتب اسمك بالكامل');
+        if (!phoneOk(gstep.phone)) return setGErr('رقم الموبايل لازم 11 رقم بالظبط ويبدأ بـ 01 — مثال: 01012345678');
+        setGErr('');
+        const b: Bundle = {
+            client: {
+                id: s.uid, userId: s.uid, name: gstep.name.trim(), phone, area: AREAS[0], unit: UNITS[0],
+                size: 0, packageId: 'gold', notes: '', status: 'new', createdAt: Date.now(),
+            },
+            payments: [], photos: [], docs: [], msgs: [], notes: [],
+        };
+        try {
+            await putBundle(CLOUD, s, s.uid, b);
+        } catch {
+            return setGErr('مش قادر أحفظ بياناتك — جرّب تاني');
+        }
+        setGstep(null);
+        await props.onCloudAuth(s);
+    };
+
+    useEffect(() => {
+        if (!CLOUD || view !== 'login' || gstep) return;
+        let dead = false;
+        const boot = () => {
+            const g = (window as unknown as { google?: any }).google;
+            if (dead || !g?.accounts?.oauth2) return;
+            try {
+                g.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: (r: { credential?: string }) => {
+                        if (r?.credential) void onGoogleCred(r.credential);
+                    },
+                    auto_select: false,
+                    cancel_on_tap_outside: true,
+                });
+            } catch {
+                /* ignore */
+            }
+            try {
+                gclient.current = g.accounts.oauth2.initTokenClient({
+                    client_id: GOOGLE_CLIENT_ID,
+                    scope: 'openid email profile',
+                    callback: (r: { access_token?: string; error?: string }) => {
+                        if (r?.access_token) void onGoogleToken(r.access_token);
+                        else {
+                            setGBusy(false);
+                            if (r?.error && r.error !== 'access_denied') setGErr('الدخول بجوجل اتوقف — جرّب تاني');
+                        }
+                    },
+                });
+            } catch {
+                /* ignore */
+            }
+        };
+        const g0 = (window as unknown as { google?: any }).google;
+        if (g0?.accounts?.oauth2) boot();
+        else {
+            const sc = document.createElement('script');
+            sc.src = 'https://accounts.google.com/gsi/client';
+            sc.async = true;
+            sc.defer = true;
+            sc.onload = boot;
+            document.head.appendChild(sc);
+        }
+        return () => {
+            dead = true;
+        };
+    }, [view, gstep]);
+
+    const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+    const submit = () => {
+        const phone = digits(form.phone);
+        if (form.name.trim().length < 3) return setErr('اكتب اسمك بالكامل');
+        if (!phoneOk(form.phone)) return setErr('رقم الموبايل لازم 11 رقم بالظبط ويبدأ بـ 01 — مثال: 01012345678');
+        if (!form.size || Number(form.size) < 20) return setErr('اكتب مساحة الوحدة بالمتر');
+        if (props.db.clients.some((c) => c.phone === phone)) {
+            setErr('الرقم ده عنده حساب بالفعل — اضغط «عندي حساب» تحت');
+            return;
+        }
+        setErr('');
+        const clientId = uid('c-');
+        const no = props.db.requestNo + 1;
+        props.update((d) => {
+            d.requestNo = no;
+            d.clients.push({
+                id: clientId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
+                size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
+                status: 'new', createdAt: Date.now(),
+            });
+        });
+        if (CLOUD) {
+            const leadId = 'lead-' + phone;
+            void postLead(CLOUD, leadId, {
+                client: {
+                    id: leadId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
+                    size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
+                    status: 'new', createdAt: Date.now(),
+                },
+                payments: [], photos: [], docs: [], msgs: [], notes: [],
+            });
+        }
+        setDone({ clientId, no });
+    };
+
+    const saveAccount = async () => {
+        if (!done) return;
+        if (pass.trim().length < 4) return setErr('كلمة السر 4 حروف على الأقل');
+        if (CLOUD) {
+            const client = props.db.clients.find((c) => c.id === done.clientId);
+            const phone = client?.phone || '';
+            try {
+                const a = await signUp(CLOUD, phone, pass);
+                const bundle = { client: { ...(client as Client), id: a.uid, userId: a.uid }, payments: [], photos: [], docs: [], msgs: [], notes: [] };
+                await putBundle(CLOUD, a, a.uid, bundle);
+                await props.onCloudAuth(a);
+                return;
+            } catch (e) {
+                setErr(e instanceof Error && e.message.includes('EMAIL_EXISTS') ? 'الرقم ده عمل حساب قبل كده — استخدم «عندي حساب»' : 'مش قادر أعمل الحساب دلوقتي');
+                return;
+            }
+        }
+        const salt = makeSalt();
+        const hash = await hashPass(pass, salt);
+        const clientId = done.clientId;
+        const name = props.db.clients.find((c) => c.id === clientId)?.name || '';
+        const phone = props.db.clients.find((c) => c.id === clientId)?.phone || '';
+        const userId = uid('u-');
+        props.update((d) => {
+            d.users.push({ id: userId, login: phone, name, pass: hash, salt, role: 'client', clientId, createdAt: Date.now() });
+            const c = d.clients.find((x) => x.id === clientId);
+            if (c) c.userId = userId;
+        });
+        props.onLogin({ userId, role: 'client', clientId });
+    };
+
+    const doLogin = async () => {
+        setLoginErr('');
+        if (CLOUD) {
+            try {
+                const a = await signIn(CLOUD, emailForPhone(login.login.trim()), login.pass);
+                await props.onCloudAuth(a);
+            } catch {
+                setLoginErr('الرقم أو كلمة السر غلط');
+            }
+            return;
+        }
+        const key = login.login.trim().toLowerCase();
+        const u = props.db.users.find((x) => x.login.toLowerCase() === key && x.role === 'client');
+        if (!u) return setLoginErr('الرقم ده مش مسجل عندنا');
+        const hash = await hashPass(login.pass, u.salt);
+        if (hash !== u.pass) return setLoginErr('كلمة السر غلط');
+        props.onLogin({ userId: u.id, role: 'client', clientId: u.clientId });
+    };
+
+    const doAdmin = async () => {
+        setLoginErr('');
+        if (CLOUD) {
+            try {
+                const a = await signIn(CLOUD, ADMIN_EMAIL, login.pass);
+                if (a.role !== 'admin') {
+                    setLoginErr('الحساب ده مش حساب إدارة');
+                    return;
+                }
+                await props.onCloudAuth(a);
+            } catch {
+                setLoginErr('كلمة السر غلط');
+            }
+            return;
+        }
+        const key = login.login.trim().toLowerCase();
+        const u = props.db.users.find((x) => x.login.toLowerCase() === key && x.role === 'admin');
+        if (!u) return setLoginErr('الإيميل ده مش إيميل الإدارة');
+        const hash = await hashPass(login.pass, u.salt);
+        if (hash !== u.pass) return setLoginErr('كلمة السر غلط');
+        props.onLogin({ userId: u.id, role: 'admin' });
+    };
+
+    if (done) {
+        return (
+            <Shell>
+                <div className="kb-done">
+                    <div className="kb-doneicon">
+                        <Tick />
+                    </div>
+                    <h1 className="kb-donetitle">باقي خطوة واحدة</h1>
+                    <p className="kb-donesub">
+                        بياناتك جاهزة — حدد كلمة سر دلوقتي وطلبك يتسجل عند فريق كارما في نفس اللحظة، وتقدر تتابعه من حسابك في أي وقت.
+                    </p>
+                    <div className="kb-ref">رقم الطلب {fmt(done.no)}</div>
+                    <div className="kb-passcard">
+                        <label className="kb-label">كلمة السر بتاعتك (لازم تكملها عشان الطلب يتسجل)</label>
+                        <input className="kb-input" type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="4 حروف على الأقل" />
+                        <p className="kb-micro">هتستخدم رقم موبايلك مع كلمة السر دي للدخول بعد كده — ومفيش خطوة تخطي، الطلب بيتبعت بكلمة السر.</p>
+                        {err ? <div className="kb-err">{err}</div> : null}
+                        <Btn variant="primary" onClick={saveAccount}>
+                            افتح حسابي
+                        </Btn>
+                    </div>
+                </div>
+            </Shell>
+        );
+    }
+
+    if (gstep) {
+        return (
+            <Shell>
+                <div className="kb-gate">
+                    <div className="kb-gatecard">
+                        <h2 className="kb-h2">آخر خطوة</h2>
+                        <p className="kb-micro">دخلت بحساب جوجل. محتاجين رقم موبايلك عشان نربط حسابك بطلبك عند كارما.</p>
+                        <label className="kb-label">الاسم</label>
+                        <input className="kb-input" value={gstep.name} onChange={(e) => setGstep({ ...gstep, name: e.target.value })} />
+                        <label className="kb-label">الإيميل</label>
+                        <input className="kb-input" value={gstep.email} readOnly />
+                        <label className="kb-label">رقم الموبايل</label>
+                        <input className="kb-input" inputMode="numeric" maxLength={14} placeholder="01xxxxxxxxx" value={gstep.phone} onChange={(e) => setGstep({ ...gstep, phone: e.target.value })} />
+                        {gErr ? <div className="kb-err">{gErr}</div> : null}
+                        <Btn variant="primary" onClick={finishGoogle}>
+                            متابعة
+                        </Btn>
+                        <button className="kb-linkbtn kb-mt" onClick={() => { setGstep(null); gsess.current = null; }}>
+                            إلغاء
+                        </button>
+                    </div>
+                </div>
+            </Shell>
+        );
+    }
+
+    if (view === 'login' || view === 'admin') {
+        return (
+            <Shell>
+                <div className="kb-gate">
+                    <div className="kb-gatecard">
+                        <h2 className="kb-h2">دخول العملاء</h2>
+                        <p className="kb-micro">رقم موبايلك وكلمة السر اللي اخترتها مع طلبك</p>
+                        <input className="kb-input" placeholder="رقم الموبايل" value={login.login} onChange={(e) => setLogin({ ...login, login: e.target.value })} />
+                        <input className="kb-input" type="password" placeholder="كلمة السر" value={login.pass} onChange={(e) => setLogin({ ...login, pass: e.target.value })} />
+                        {loginErr ? <div className="kb-err">{loginErr}</div> : null}
+                        <Btn variant="primary" onClick={doLogin}>
+                            دخول
+                        </Btn>
+                        {view === 'login' ? (
+                            <div className="kb-orwrap">
+                                <div className="kb-orline"><span>أو</span></div>
+                                <button type="button" className="kb-googlebtn" onClick={startGoogle} disabled={gBusy}>
+                                    <svg className="kb-gicon" viewBox="0 0 48 48" aria-hidden="true">
+                                        <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.7 9.5 24 9.5z" />
+                                        <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.1 5.5c4.1-3.8 6.6-9.4 6.6-16.3z" />
+                                        <path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.1 0 19.9 0 24s1 7.9 2.6 10.8l7.8-6.1z" />
+                                        <path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.4-5.5l-7.1-5.5c-2 1.4-4.6 2.2-8.3 2.2-6.3 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z" />
+                                    </svg>
+                                    <span>{gBusy ? 'لحظة…' : 'الدخول بحساب جوجل'}</span>
+                                </button>
+                                {gCode ? <div className="kb-gcode">كود الخطأ: {gCode}</div> : null}
+                                {gErr ? <div className="kb-err">{gErr}</div> : null}
+                            </div>
+                        ) : null}
+                        {view === 'login' ? (
+                            <button className="kb-linkbtn kb-mt" onClick={() => setView('home')}>
+                                عميل جديد — اطلب معاينة
+                            </button>
+                        ) : null}
+                    </div>
+                    {google ? (
+                        <div className="kb-sheet" onClick={() => setGoogle(false)}>
+                            <div className="kb-sheetcard" onClick={(e) => e.stopPropagation()}>
+                                <h3>دخول جوجل لسه مش مفعّل</h3>
+                                <p>الدخول بجوجل بيتفعّل لما نربط حساب جوجل (Firebase) بالموقع. دلوقتي استخدم رقم موبايلك وكلمة السر — أو اعمل طلب جديد وفيه هتختار كلمة سرك.</p>
+                                <Btn variant="primary" onClick={() => setGoogle(false)}>
+                                    تمام
+                                </Btn>
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+            </Shell>
+        );
+    }
+
+    return (
+        <Shell>
+            <div className="kb-form">
+                <div className="kb-formhead2">
+                    <button className="kb-linkbtn" onClick={() => setView('login')}>
+                        عندي حساب — رجوع للدخول
+                    </button>
+                </div>
+                <div className="kb-formcard">
+                    <div className="kb-formhead">
+                        <h2>طلب معاينة</h2>
+                        <span className="kb-micro">بيوصل لفريق كارما في نفس اللحظة</span>
+                    </div>
+                    <label className="kb-label">الاسم</label>
+                    <input className="kb-input" value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="اسمك بالكامل" />
+                    <label className="kb-label">رقم الموبايل</label>
+                    <input className="kb-input" inputMode="numeric" maxLength={14} value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="01xxxxxxxxx" />
+                    <div className="kb-row2">
+                        <div>
+                            <label className="kb-label">المنطقة</label>
+                            <select className="kb-input" value={form.area} onChange={(e) => set('area', e.target.value)}>
+                                {AREAS.map((a) => (
+                                    <option key={a}>{a}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="kb-label">المساحة (م²)</label>
+                            <input className="kb-input" inputMode="numeric" value={form.size} onChange={(e) => set('size', e.target.value)} placeholder="140" />
+                        </div>
+                    </div>
+                    <label className="kb-label">نوع الوحدة</label>
+                    <div className="kb-chips">
+                        {UNITS.map((u) => (
+                            <Chip key={u} on={form.unit === u} onClick={() => set('unit', u)}>
+                                {u}
+                            </Chip>
+                        ))}
+                    </div>
+                    <label className="kb-label">الباكدج</label>
+                    <div className="kb-pkgs">
+                        {PACKAGES.map((p) => (
+                            <button key={p.id} className={'kb-pkg' + (form.packageId === p.id ? ' on' : '')} onClick={() => set('packageId', p.id)}>
+                                <b>{p.name}</b>
+                                <span>{fmt(p.price)} ج/م²</span>
+                            </button>
+                        ))}
+                    </div>
+                    <label className="kb-label">ملاحظات</label>
+                    <textarea className="kb-input" rows={3} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="أي تفاصيل تحب تقولها (اختياري)" />
+                    {err ? <div className="kb-err">{err}</div> : null}
+                    <Btn variant="primary" onClick={submit}>
+                        ابعت الطلب
+                    </Btn>
+                    <p className="kb-micro kb-center">مفيش تسجيل مطلوب — بتسجل بعد ما تبعت.</p>
+                </div>
+            </div>
+            <p className="kb-demo-note">
+                نسخة شغالة على المتصفح — البيانات محفوظة على الجهاز ده (mode: {storageMode}). ربط قاعدة بيانات سحابية هو الخطوة اللي بعدها.
+            </p>
+        </Shell>
+    );
+}
+
+function Shell(props: { children: React.ReactNode }) {
+    return (
+        <div className="kb-stage">
+            <header className="kb-top">
+                <div className="kb-brand">
+                    <span className="kb-logo">كارما</span>
+                    <span className="kb-brandsub">للتشطيبات</span>
+                </div>
+                <span className="kb-brandsub">حساب العملاء</span>
+            </header>
+            {props.children}
+        </div>
+    );
+}
+
+/* ---------------- client dashboard ---------------- */
+
+type Tab = 'overview' | 'project' | 'items' | 'payments' | 'photos' | 'docs' | 'chat' | 'me';
+
+function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => void) => void; onLogout: () => void; say: (m: string) => void }) {
+    const { db, client, update, onLogout, say } = props;
+    const [tab, setTab] = useState<Tab>('overview');
+    const [msg, setMsg] = useState('');
+    const hasRequest = client.size > 0;
+    const [showReq, setShowReq] = useState(false);
+    const [rq, setRq] = useState({ area: client.area || AREAS[0], unit: client.unit || UNITS[0], size: '', packageId: client.packageId || 'gold', notes: '' });
+    const [rqErr, setRqErr] = useState('');
+
+    const sendRequest = () => {
+        if (!rq.size || Number(rq.size) < 20) return setRqErr('اكتب مساحة الوحدة بالمتر (20 على الأقل)');
+        setRqErr('');
+        update((d) => {
+            const row = d.clients.find((c) => c.id === client.id);
+            if (row) {
+                row.area = rq.area;
+                row.unit = rq.unit;
+                row.size = Number(rq.size);
+                row.packageId = rq.packageId;
+                row.notes = rq.notes.trim();
+                row.status = 'new';
+            }
+        });
+        setShowReq(false);
+        setTab('overview');
+        say('الطلب وصل فريق كارما — هنكلمك في أقرب وقت');
+    };
+
+    const project = db.projects.find((p) => p.clientId === client.id);
+    const payments = db.payments.filter((p) => p.clientId === client.id).sort((a, b) => b.requestedAt - a.requestedAt);
+    const photos = db.photos.filter((p) => p.clientId === client.id).sort((a, b) => b.at - a.at);
+    const docs = db.docs.filter((p) => p.clientId === client.id).sort((a, b) => b.at - a.at);
+    const msgs = db.msgs.filter((m) => m.clientId === client.id).sort((a, b) => a.at - b.at);
+
+    const paid = payments.filter((p) => p.status === 'paid').reduce((s, p) => s + p.amount, 0);
+    const due = payments.filter((p) => p.status !== 'paid').reduce((s, p) => s + p.amount, 0);
+    const waiting = payments.find((p) => p.status === 'requested');
+
+    const unitTab = client.unit === 'فيلا' ? 'فيلتي' : client.unit === 'شقة' ? 'شقتي' : client.unit.indexOf('تجاري') === 0 ? 'محلي' : 'مشروعي';
+    const steps = [
+        { label: 'الطلب وصل', done: true },
+        { label: 'تم التواصل', done: ['contacted', 'visit', 'deal', 'working'].includes(client.status) },
+        { label: 'المعاينة', done: ['visit', 'deal', 'working'].includes(client.status) },
+        { label: 'التعاقد', done: ['deal', 'working'].includes(client.status) },
+        { label: project?.stage === 'done' ? 'تم التسليم' : 'المشروع شغال', done: client.status === 'working' },
+    ];
+
+    const sendMsg = () => {
+        if (!msg.trim()) return;
+        const text = msg.trim();
+        update((d) => {
+            d.msgs.push({ id: uid('m-'), clientId: client.id, from: 'client', text, at: Date.now() });
+        });
+        setMsg('');
+        say('وصلت لكارما');
+    };
+
+    const uploadReceipt = async (p: Payment, file: File) => {
+        const url = await imageToDataUrl(file, 1200, 0.7);
+        update((d) => {
+            const row = d.payments.find((x) => x.id === p.id);
+            if (row) {
+                row.receipt = { name: file.name, url, at: Date.now() };
+                row.status = 'uploaded';
+            }
+        });
+        say('الإيصال اترفع — مستني تأكيد كارما');
+    };
+
+    return (
+        <div className="kb-client">
+            <header className="kb-chead">
+                <div>
+                    <div className="kb-eyebrow">حسابي</div>
+                    <h1 className="kb-h2">أهلاً {client.name.split(' ')[0]}</h1>
+                    <div className="kb-cmeta">
+                        <span className={'kb-pill kb-pill-' + client.status}>{STATUS_LABEL[client.status]}</span>
+                        <span className="kb-refsm">عضو معانا من {dayLabel(client.createdAt)}</span>
+                    </div>
+                </div>
+                <div className="kb-cheadacts">
+                    <button className="kb-iconbtn kb-logoutbtn" onClick={onLogout} title="خروج من الحساب">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
+                            <path d="M16 17l5-5-5-5" />
+                            <path d="M21 12H9" />
+                        </svg>
+                        خروج
+                    </button>
+                </div>
+            </header>
+
+            <nav className="kb-tabs">
+                {(
+                    [
+                        ['overview', 'نظرة عامة'],
+                        ['project', unitTab],
+                        ['items', 'مراحل التنفيذ'],
+                        ['payments', 'المدفوعات'],
+                        ['photos', 'صور التنفيذ'],
+                        ['docs', 'العقود'],
+                        ['chat', 'المحادثة'],
+                        ['me', 'بياناتي'],
+                    ] as [Tab, string][]
+                ).map(([id, label]) => (
+                    <button key={id} className={'kb-tab' + (tab === id ? ' on' : '')} onClick={() => setTab(id)}>
+                        {label}
+                        {id === 'payments' && waiting ? <i className="kb-dot" /> : null}
+                    </button>
+                ))}
+            </nav>
+
+            {tab === 'overview' && !hasRequest ? (
+                <div className="kb-ccard kb-noreq">
+                    <b className="kb-noreqtitle">لا يوجد طلب</b>
+                    <p>
+                        أهلاً {client.name.split(' ')[0]} — حسابك جاهز. ابدأ باختيار نوع التشطيب اللي يناسبك، وشوف الباكدجات والأسعار،
+                        وبعدها ابعت طلب معاينة وهنكلمك ونرتّب المعاينة.
+                    </p>
+                    <a className="kb-btn kb-btnprimary kb-noreqmain" href="https://kebt.vercel.app/#packages">
+                        اختار نوع التشطيب
+                    </a>
+                    <button className="kb-linkbtn kb-noreqalt" onClick={() => setShowReq(true)}>
+                        عندك التفاصيل؟ ابعت طلب معاينة
+                    </button>
+                </div>
+            ) : null}
+
+            {!hasRequest && tab !== 'overview' && tab !== 'me' ? (
+                <div className="kb-ccard kb-noreq">
+                    <div className="kb-noreqicon">🔒</div>
+                    <b>القسم ده بيفتح بعد ما تبعت طلب معاينة</b>
+                    <p>ابعت طلب معاينة الأول، وبعد ما فريق كارما يستلمه هتلاقي كل حاجة هنا.</p>
+                    <Btn variant="primary" onClick={() => setShowReq(true)}>
+                        اطلب معاينة
+                    </Btn>
+                </div>
+            ) : null}
+
+            {tab === 'overview' && hasRequest ? (
+                <div className="kb-ccard">
+                    <div className="kb-track">
+                        {steps.map((s, i) => (
+                            <div key={i} className={'kb-tstep' + (s.done ? ' done' : '')}>
+                                <span className="kb-tdot">{s.done ? <Tick /> : i + 1}</span>
+                                <span>{s.label}</span>
+                            </div>
+                        ))}
+                    </div>
+                    {waiting ? (
+                        <div className="kb-alert">
+                            <b>مطلوب منك دفعة:</b> {waiting.title} — {fmt(waiting.amount)} ج. ارفع صورة الإيصال من تاب المدفوعات.
+                            <button className="kb-linkbtn" onClick={() => setTab('payments')}>
+                                روح للمدفوعات
+                            </button>
+                        </div>
+                    ) : null}
+                    <div className="kb-cgrid">
+                        <div className="kb-cbox">
+                            <h3>طلبك</h3>
+                            <div className="kb-drow"><span>الباكدج</span><b>{pkgOf(client.packageId).name} — {fmt(pkgOf(client.packageId).price)} ج/م²</b></div>
+                            <div className="kb-drow"><span>المساحة</span><b>{client.size} م²</b></div>
+                            <div className="kb-drow"><span>الوحدة</span><b>{client.unit}</b></div>
+                            <div className="kb-drow"><span>المنطقة</span><b>{client.area}</b></div>
+                            {client.appointment ? <div className="kb-drow"><span>ميعاد المعاينة</span><b>{client.appointment}</b></div> : null}
+                            {client.notes ? <div className="kb-drow"><span>ملاحظاتك</span><b>{client.notes}</b></div> : null}
+                        </div>
+                        <div className="kb-cbox">
+                            <h3>{project ? 'مشروعك' : 'الخطوة الجاية'}</h3>
+                            {project ? (
+                                <>
+                                    <div className="kb-drow"><span>إجمالي المشروع</span><b>{fmt(project.total)} ج</b></div>
+                                    <div className="kb-drow"><span>المدفوع</span><b>{fmt(paid)} ج</b></div>
+                                    <div className="kb-drow"><span>الباقي</span><b>{fmt(Math.max(0, project.total - paid))} ج</b></div>
+                                    <div className="kb-drow"><span>المرحلة</span><b>{STAGES[STAGE_INDEX[project.stage]].label}</b></div>
+                                </>
+                            ) : (
+                                <p className="kb-empty2">
+                                    لسه بنرتب معاك المعاينة. أول ما تتعاقد، المشروع بيتفتح هنا بمراحله ومدفوعاته.
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                    <div className="kb-quick">
+                        <button onClick={() => setTab('photos')}>صور التنفيذ ({photos.length})</button>
+                        <button onClick={() => setTab('docs')}>العقود ({docs.length})</button>
+                        <button onClick={() => setTab('chat')}>المحادثة ({msgs.length})</button>
+                    </div>
+                </div>
+            ) : null}
+
+            {tab === 'project' && hasRequest ? (
+                project ? (
+                    <div className="kb-ccard">
+                        <div className="kb-phead">
+                            <h2>{project.name}</h2>
+                            <span className="kb-pill kb-pill-working">{STAGES[STAGE_INDEX[project.stage]].label}</span>
+                        </div>
+                        <div className="kb-bar"><i style={{ width: `${((STAGE_INDEX[project.stage] + 1) / 4) * 100}%` }} /></div>
+                        <div className="kb-rows">
+                            {STAGES.map((s, i) => {
+                                const row = project.stages.find((x) => x.id === s.id);
+                                const state = row?.done ? 'done' : i === STAGE_INDEX[project.stage] ? 'now' : 'next';
+                                return (
+                                    <div key={s.id} className={'kb-srow ' + state}>
+                                        <span className="kb-sdot">{row?.done ? <Tick /> : i + 1}</span>
+                                        <div>
+                                            <b>{s.label}</b>
+                                            <span>{s.hint}</span>
+                                        </div>
+                                        <em>{row?.at ? dayLabel(row.at) : state === 'now' ? 'شغال دلوقتي' : 'لسه'}</em>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        <div className="kb-paysum">
+                            <div><span>إجمالي المشروع</span><b>{fmt(project.total)} ج</b></div>
+                            <div><span>مدفوع</span><b>{fmt(paid)} ج</b></div>
+                            <div><span>باقي</span><b>{fmt(Math.max(0, project.total - paid))} ج</b></div>
+                        </div>
+                    </div>
+                ) : (
+                    <Empty title="لسه مفيش مشروع" text="المشروع بيتفتح بعد التعاقد، وتشوف فيه كل مرحلة بتتحدث يوم بيوم." />
+                )
+            ) : null}
+
+            {tab === 'items' && hasRequest ? (
+                project && project.items && project.items.length ? (
+                    <div className="kb-ccard">
+                        <div className="kb-phead">
+                            <h2>مراحل التنفيذ</h2>
+                            <span className="kb-pill">{project.items.filter((x) => x.done).length} من {project.items.length}</span>
+                        </div>
+                        <div className="kb-bar">
+                            <i style={{ width: `${Math.round((project.items.filter((x) => x.done).length / project.items.length) * 100)}%` }} />
+                        </div>
+                        <div className="kb-rows">
+                            {project.items.map((it, i) => {
+                                const firstUndone = project.items!.findIndex((x) => !x.done);
+                                const state = it.done ? 'done' : i === firstUndone ? 'now' : 'next';
+                                return (
+                                    <div key={it.id} className={'kb-srow ' + state}>
+                                        <span className="kb-sdot">{it.done ? <Tick /> : i + 1}</span>
+                                        <div>
+                                            <b>{it.label}</b>
+                                            <span>{it.done ? (it.at ? 'خلص ' + dayLabel(it.at) : 'خلص') : i === firstUndone ? 'شغال فيه دلوقتي' : 'مستني دوره'}</span>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                ) : (
+                    <Empty title="لسه مفيش بنود تنفيذ" text="أول ما يبدأ الشغل، بنود التنفيذ بتظهر هنا واحد واحد وبيتأكد كل بند لما يخلص." />
+                )
+            ) : null}
+
+            {tab === 'payments' && hasRequest ? (
+                <div className="kb-ccard">
+                    <div className="kb-paysum">
+                        <div><span>مدفوع</span><b>{fmt(paid)} ج</b></div>
+                        <div><span>مطلوب</span><b>{fmt(due)} ج</b></div>
+                        <div><span>الإجمالي</span><b>{project ? fmt(project.total) + ' ج' : '—'}</b></div>
+                    </div>
+                    {payments.length === 0 ? <Empty title="مفيش مدفوعات لسه" text="أول ما نطلب دفعة هتلاقيها هنا مع زرار رفع الإيصال." /> : null}
+                    {payments.map((p) => (
+                        <div key={p.id} className="kb-payrow">
+                            <div>
+                                <b>{p.title}</b>
+                                <span className="kb-micro">{dayLabel(p.requestedAt)} · {fmt(p.amount)} ج</span>
+                                {p.receipt ? (
+                                    <span className="kb-receipt">
+                                        <img src={p.receipt.url || ''} alt="" />
+                                        {p.receipt.name}
+                                    </span>
+                                ) : null}
+                            </div>
+                            <div className="kb-payacts">
+                                <span className={'kb-tagpay ' + p.status}>
+                                    {p.status === 'paid' ? 'مدفوع' : p.status === 'uploaded' ? 'مستني تأكيد' : 'مطلوبة'}
+                                </span>
+                                {p.status !== 'paid' ? (
+                                    <label className="kb-btn kb-btnsm kb-btnghost">
+                                        {p.status === 'uploaded' ? 'تغيير الإيصال' : 'ارفع الإيصال'}
+                                        <input
+                                            type="file"
+                                            accept="image/*,.pdf"
+                                            style={{ display: 'none' }}
+                                            onChange={(e) => {
+                                                const f = e.target.files?.[0];
+                                                if (f) void uploadReceipt(p, f);
+                                            }}
+                                        />
+                                    </label>
+                                ) : (
+                                    <span className="kb-micro">{p.paidAt ? dayLabel(p.paidAt) : ''}</span>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            ) : null}
+
+            {tab === 'photos' && hasRequest ? (
+                <div className="kb-ccard">
+                    {photos.length === 0 ? <Empty title="مفيش صور لسه" text="صور التنفيذ بتترفع من فريق كارما أول بأول وبتظهر هنا." /> : null}
+                    <div className="kb-photos">
+                        {photos.map((p) => (
+                            <figure key={p.id}>
+                                <img src={p.url} alt={p.label} />
+                                <figcaption>
+                                    <b>{p.label}</b>
+                                    <span>{dayLabel(p.at)}</span>
+                                </figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </div>
+            ) : null}
+
+            {tab === 'docs' && hasRequest ? (
+                <div className="kb-ccard">
+                    {docs.length === 0 ? <Empty title="مفيش عقود لسه" text="العقد بيظهر هنا بعد التعاقد، وتقدر تنزّله في أي وقت." /> : null}
+                    {docs.map((d) => (
+                        <div key={d.id} className="kb-docrow">
+                            <div>
+                                <b>{d.name}</b>
+                                <span className="kb-micro">{d.kind === 'contract' ? 'عقد' : 'مستند'} · {dayLabel(d.at)}</span>
+                            </div>
+                            {d.url ? (
+                                <a className="kb-btn kb-btnsm kb-btnghost" href={d.url} download={d.name}>
+                                    تنزيل
+                                </a>
+                            ) : (
+                                <span className="kb-micro">مرفوع عند الإدارة</span>
+                            )}
+                        </div>
+                    ))}
+                </div>
+            ) : null}
+
+            {tab === 'chat' && hasRequest ? (
+                <div className="kb-ccard">
+                    <div className="kb-thread">
+                        {msgs.length === 0 ? <p className="kb-empty2">ابدأ الكلام مع فريق كارما من هنا.</p> : null}
+                        {msgs.map((m: Msg) => (
+                            <div key={m.id} className={'kb-bub ' + (m.from === 'client' ? 'me' : 'them')}>
+                                <p>{m.text}</p>
+                                <span>{timeLabel(m.at)}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="kb-composer">
+                        <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="اكتب رسالتك…" onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
+                        <Btn variant="primary" onClick={sendMsg}>
+                            ابعت
+                        </Btn>
+                    </div>
+                </div>
+            ) : null}
+
+            {showReq ? (
+                <div className="kb-sheet" onClick={() => setShowReq(false)}>
+                    <div className="kb-sheetcard" onClick={(e) => e.stopPropagation()}>
+                        <h3>طلب معاينة</h3>
+                        <p className="kb-micro">الاسم والموبايل من حسابك — ناقص بس تفاصيل الوحدة.</p>
+                        <div className="kb-drow"><span>الاسم</span><b>{client.name}</b></div>
+                        <div className="kb-drow"><span>الموبايل</span><b>{client.phone}</b></div>
+                        <label className="kb-label">المنطقة</label>
+                        <select className="kb-input" value={rq.area} onChange={(e) => setRq({ ...rq, area: e.target.value })}>
+                            {AREAS.map((a) => (
+                                <option key={a}>{a}</option>
+                            ))}
+                        </select>
+                        <label className="kb-label">المساحة (م²)</label>
+                        <input className="kb-input" inputMode="numeric" value={rq.size} onChange={(e) => setRq({ ...rq, size: e.target.value })} placeholder="140" />
+                        <label className="kb-label">نوع الوحدة</label>
+                        <div className="kb-chips">
+                            {UNITS.map((u) => (
+                                <Chip key={u} on={rq.unit === u} onClick={() => setRq({ ...rq, unit: u })}>
+                                    {u}
+                                </Chip>
+                            ))}
+                        </div>
+                        <label className="kb-label">الباكدج</label>
+                        <div className="kb-pkgs">
+                            {PACKAGES.map((p) => (
+                                <button key={p.id} className={'kb-pkg' + (rq.packageId === p.id ? ' on' : '')} onClick={() => setRq({ ...rq, packageId: p.id })}>
+                                    <b>{p.name}</b>
+                                    <span>{fmt(p.price)} ج/م²</span>
+                                </button>
+                            ))}
+                        </div>
+                        <label className="kb-label">ملاحظات</label>
+                        <textarea className="kb-input" rows={2} value={rq.notes} onChange={(e) => setRq({ ...rq, notes: e.target.value })} placeholder="أي تفاصيل تحب تقولها (اختياري)" />
+                        {rqErr ? <div className="kb-err">{rqErr}</div> : null}
+                        <Btn variant="primary" onClick={sendRequest}>
+                            ابعت الطلب
+                        </Btn>
+                    </div>
+                </div>
+            ) : null}
+
+            {tab === 'me' ? (
+                <div className="kb-ccard">
+                    <div className="kb-drow"><span>الاسم</span><b>{client.name}</b></div>
+                    <div className="kb-drow"><span>الموبايل</span><b>{client.phone}</b></div>
+                    <div className="kb-drow"><span>المنطقة</span><b>{client.area}</b></div>
+                    <div className="kb-drow"><span>الوحدة</span><b>{client.unit} — {client.size} م²</b></div>
+                    <div className="kb-drow"><span>الباكدج</span><b>{pkgOf(client.packageId).name}</b></div>
+                    <div className="kb-drow"><span>عضو معانا من</span><b>{dayLabel(client.createdAt)}</b></div>
+                    <Btn variant="ghost" onClick={onLogout}>
+                        خروج من الحساب
+                    </Btn>
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+function Empty(props: { title: string; text: string }) {
+    return (
+        <div className="kb-empty2">
+            <b>{props.title}</b>
+            <p>{props.text}</p>
+        </div>
+    );
+}
