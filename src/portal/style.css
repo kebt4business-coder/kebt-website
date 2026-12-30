@@ -499,3 +499,39 @@ textarea.kb-input { resize: none; }
 /* sticky needs a plain block container: the dashboard grid breaks it */
 .kapp-accountbody .kb-client { display: block; }
 .kapp-accountbody .kb-client > * { margin-bottom: 12px; }
+/* slim pinned header: circles + chips, content scrolls under it */
+.kapp-accountbody .kb-client { display: block; }
+.kapp-accountbody .kb-pinhead {
+  position: sticky; top: 0; z-index: 32; background: #FFFDF8;
+  padding: 6px 0 7px; margin: -6px 0 10px;
+  border-bottom: 1px solid #EFE9DC;
+}
+.kapp-accountbody .kb-pinhead .kb-chead { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0 0 7px; }
+.kapp-accountbody .kb-pinhead .kb-eyebrow { display: none; }
+.kapp-accountbody .kb-pinhead .kb-h2 { font-size: 15px; line-height: 1.2; margin: 0; }
+.kapp-accountbody .kb-pinhead .kb-cmeta { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.kapp-accountbody .kb-pinhead .kb-cmeta .kb-pill { font-size: 10px; padding: 2px 7px; }
+.kapp-accountbody .kb-pinhead .kb-refsm { font-size: 10px; opacity: .6; }
+.kapp-accountbody .kb-pinhead .kb-cheadacts { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
+.kapp-accountbody .kb-pinhead .kb-avatarbtn,
+.kapp-accountbody .kb-pinhead .kb-chatbtn { width: 34px; height: 34px; font-size: 14px; }
+.kapp-accountbody .kb-pinhead .kb-chatbtn svg { width: 16px; height: 16px; }
+.kapp-accountbody .kb-pinhead .kb-logoutbtn { width: auto; height: 28px; padding: 0 8px; border-radius: 999px; font-size: 11px; gap: 4px; }
+.kapp-accountbody .kb-pinhead .kb-logoutbtn svg { width: 12px; height: 12px; }
+.kapp-accountbody .kb-pinhead .kb-tabs {
+  display: flex; flex-direction: row; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; overflow-y: hidden; padding: 0; margin: 0;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.kapp-accountbody .kb-pinhead .kb-tabs::-webkit-scrollbar { display: none; }
+.kapp-accountbody .kb-pinhead .kb-tab {
+  flex: 0 0 auto; font-size: 11.5px; line-height: 1; padding: 7px 11px; border-radius: 999px;
+  border: 1px solid #E4DCCA; background: #fff; color: #4A4438; white-space: nowrap;
+}
+.kapp-accountbody .kb-pinhead .kb-tab.on { background: #0A0A0A; color: #fff; border-color: #0A0A0A; font-weight: 700; }
+/* compact stepper pinned under the header */
+.kapp-accountbody .kb-stickybar { top: 92px; padding: 8px 10px; }
+.kapp-accountbody .kb-stickybar .kb-track { gap: 4px; }
+.kapp-accountbody .kb-stickybar .kb-tstep { font-size: 10px; gap: 4px; }
+.kapp-accountbody .kb-stickybar .kb-tdot { width: 18px; height: 18px; font-size: 9px; }
+.kapp-accountbody .kb-stickybar .kb-alert { font-size: 11px; line-height: 1.5; padding: 6px 8px; margin-top: 6px; }

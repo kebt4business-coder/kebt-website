@@ -746,6 +746,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
 
     return (
         <div className="kb-client">
+            <div className="kb-pinhead">
             <header className="kb-chead">
                 <div>
                     <div className="kb-eyebrow">حسابي</div>
@@ -795,6 +796,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </button>
                 ))}
             </nav>
+            </div>
 
             {tab === 'overview' && !hasRequest ? (
                 <div className="kb-ccard kb-noreq">
