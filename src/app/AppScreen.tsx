@@ -11,6 +11,49 @@ import styleFarmhouse from './photos/style-farmhouse.jpg';
 import styleIndustrial from './photos/style-industrial.jpg';
 import { BeforeAfter } from './BeforeAfter';
 
+type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
+
+// Desktop install button: shows only when the browser says the app is installable
+// and it is not already installed. Phones keep the browser's own install flow.
+function WebInstall() {
+  const [evt, setEvt] = useState<BipEvent | null>(null);
+  const [installed, setInstalled] = useState(false);
+  useEffect(() => {
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setEvt(e as BipEvent);
+    };
+    const onInstalled = () => {
+      setInstalled(true);
+      setEvt(null);
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    if (window.matchMedia('(display-mode: standalone)').matches) setInstalled(true);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+  if (installed || !evt) return null;
+  return (
+    <a
+      className="kweb-install"
+      onClick={async () => {
+        try {
+          await evt.prompt();
+          await evt.userChoice;
+        } catch {
+          /* dismissed */
+        }
+        setEvt(null);
+      }}
+    >
+      {I.dl(16)} حمّل التطبيق
+    </a>
+  );
+}
+
 const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
 const EMAIL = 'kebt4business@gmail.com';
@@ -139,6 +182,7 @@ const I = {
   fb: (s?: number) => <S s={s} d={<path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z" />} />,
   msg: (s?: number) => <S s={s} d={<><path d="M12 3.6c-4.5 0-8.2 3-8.2 6.7 0 2.2 1.3 4.1 3.2 5.3v3.5l3.1-1.8c.6.1 1.2.2 1.9.2 4.5 0 8.2-3 8.2-6.7S16.5 3.6 12 3.6Z" /><path d="m12.9 7.9-2.8 3.5h2.2l-.9 2.7 2.9-3.6h-2.2Z" /></>} />,
   back: () => <S s={20} d={<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>} />,
+  dl: (s?: number) => <S s={s} d={<><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M4 20h16" /></>} />,
   chev: () => <S s={16} d={<path d="m6 9 6 6 6-6" />} />,
   chevL: (s?: number) => <S s={s} d={<path d="m14 6-6 6 6 6" />} />,
   home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
@@ -309,6 +353,7 @@ export function AppScreen() {
                     <a key={id} className={screen === id ? 'on' : ''} onClick={go(id)}>{label}</a>
                   ))}
                 </nav>
+                <WebInstall />
                 <a className="kweb-cta" href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل على واتساب</a>
               </div>
             </div>

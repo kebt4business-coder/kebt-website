@@ -303,6 +303,9 @@
 .kweb-nav a{font-family:var(--kufi);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;padding:7px 2px;border-bottom:2px solid transparent;}
 .kweb-nav a:hover{color:var(--ink);}
 .kweb-nav a.on{color:var(--ink);border-bottom-color:var(--ink);}
+.kweb-install{display:none;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--kufi);font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap;}
+.kweb-install:hover{background:var(--chip);}
+.kweb-install svg{width:16px;height:16px;flex:none;}
 .kweb-cta{display:flex;align-items:center;gap:8px;background-image:var(--btn-grad);color:#fff;border-radius:12px;padding:11px 18px;
   font-size:13px;font-weight:600;text-decoration:none;flex:none;}
 
@@ -315,6 +318,7 @@
   .kapp-body{display:block;}
   .kapp-fill{display:block;}
   .kweb-bar{display:block;position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--hair);}
+  .kweb-install{display:inline-flex;}
   .kapp-brand{display:none;}
   .kapp-tabs{display:none;}
   .kapp-foot{position:static;background:transparent;max-width:1200px;margin:0 auto;padding:0 40px 40px;}
