@@ -4,6 +4,12 @@ import logoTrans from './photos/logo-transparent.png';
 import conceptLivingModern from './photos/concept-living-modern.jpg';
 import conceptLivingMinimal from './photos/concept-living-minimal.jpg';
 import conceptBedroomModern from './photos/concept-bedroom-modern.jpg';
+import styleModern from './photos/style-modern.jpg';
+import styleMinimal from './photos/style-minimal.jpg';
+import styleNeoclassic from './photos/style-neoclassic.jpg';
+import styleClassic from './photos/style-classic.jpg';
+import styleFarmhouse from './photos/style-farmhouse.jpg';
+import styleIndustrial from './photos/style-industrial.jpg';
 
 const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
@@ -11,9 +17,37 @@ const EMAIL = 'kebt4business@gmail.com';
 // One greeting line for every WhatsApp message the app sends.
 const greet = (name: string, phone: string) => `السلام عليكم شركة الكارما (KEBT)، أنا ${name} — ${phone}`;
 const GREET_PLAIN = 'السلام عليكم شركة الكارما (KEBT)، أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة';
+const GREET_ONLY = 'السلام عليكم شركة الكارما (KEBT)';
 const FB = 'https://www.facebook.com/elkarma.kebt';
 const MSG = 'https://m.me/elkarma.kebt';
 // Design concepts, not real projects: shown on «أعمالنا» above the real-work placeholder.
+// The six finishing styles shown on «الطرز». Design concepts, not executed projects.
+const STYLES = [
+  { id: 'modern', name: 'مودرن', img: styleModern,
+    def: 'خطوط نظيفة وخامات حديثة، جبس بورد بإضاءة مخفية وبورسلين كبير.',
+    who: 'يناسب من يريد شكلًا عصريًا وسهل التنظيف.',
+    pkgs: 'يناسب كل الباقات.' },
+  { id: 'minimal', name: 'مينيمال', img: styleMinimal,
+    def: 'أقل تفاصيل وأقل قطع، أبيض وخشب فاتح، ولكل شيء مكانه.',
+    who: 'يناسب المساحات الصغيرة ومن لا يحب الزحام.',
+    pkgs: 'يناسب بيسك وسيلفر.' },
+  { id: 'neoclassic', name: 'نيو كلاسيك', img: styleNeoclassic,
+    def: 'كرانيش وتفاصيل جبس بورد، ألوان فاتحة ولمسات ذهبية هادئة.',
+    who: 'يناسب من يريد فخامة دون ثقل الكلاسيك.',
+    pkgs: 'يناسب جولد ودايموند.' },
+  { id: 'classic', name: 'كلاسيك', img: styleClassic,
+    def: 'خشب غامق وكرانيش وتفاصيل نجارة غنية.',
+    who: 'يناسب المساحات الكبيرة.',
+    pkgs: 'يناسب جولد ودايموند.' },
+  { id: 'farmhouse', name: 'فارم هاوس', img: styleFarmhouse,
+    def: 'خشب طبيعي وألوان ترابية ودفء في الملمس.',
+    who: 'يناسب من يحب الطابع الريفي.',
+    pkgs: 'يناسب سيلفر وجولد.' },
+  { id: 'industrial', name: 'إندستريال', img: styleIndustrial,
+    def: 'أسمنت وخشب ومعدن وألوان غامقة.',
+    who: 'يناسب الشباب والاستوديوهات.',
+    pkgs: 'يناسب سيلفر.' },
+];
 const CONCEPTS = [
   { src: conceptLivingModern, cap: 'الصالة — مودرن', alt: 'تصور تصميمي لصالة مودرن' },
   { src: conceptLivingMinimal, cap: 'الصالة — مينيمال', alt: 'تصور تصميمي لصالة مينيمال' },
@@ -114,13 +148,14 @@ const I = {
   home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
   build: (s?: number) => <S s={s} d={<><path d="M3 21h18" /><path d="M6 21V9l6-5 6 5v12" /><path d="M10 21v-5h4v5" /></>} />,
   bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
+  styles: (s?: number) => <S s={s} d={<><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2c1.2 0 1.9-.8 1.9-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.8-1.6 1.7-1.6h1.4c2.1 0 3.6-1.6 3.6-3.6 0-3.9-3.4-7.9-7.6-7.9Z" /><circle cx="8.2" cy="9.4" r=".9" /><circle cx="12" cy="7.4" r=".9" /><circle cx="15.7" cy="9.6" r=".9" /></>} />,
   star: (s?: number) => <S s={s} d={<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />} />,
   wallet: (s?: number) => <S s={s} d={<><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /><path d="M16.5 14.5h1.5" /></>} />,
   shield: (s?: number) => <S s={s} d={<><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></>} />,
   clock: (s?: number) => <S s={s} d={<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>} />,
 };
 
-type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why';
+type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why' | 'styles';
 
 const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }[] = [
   { id: 'home', label: 'الرئيسية', icon: I.home },
@@ -258,6 +293,10 @@ export function AppScreen() {
     ? [greet(knownName, knownPhone), '', 'أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة'].join('\n')
     : GREET_PLAIN;
   const contactHref = `${WA}?text=${encodeURIComponent(contactMsg)}`;
+  const styleHref = (styleName: string) => {
+    const head = knownName.length > 1 && knownPhone ? greet(knownName, knownPhone) : GREET_ONLY;
+    return `${WA}?text=${encodeURIComponent([head, '', `أرغب في طراز ${styleName}`].join('\n'))}`;
+  };
 
   return (
     <div className="kapp-shell">
@@ -289,15 +328,16 @@ export function AppScreen() {
                     </div>
                     <Label>خدمات</Label>
                     <div className="kapp-grid2">
+                      <a className="kapp-t2" onClick={go('styles')}><span className="ic">{I.styles(15)}</span><b>الطرز</b></a>
                       <a className="kapp-t2" onClick={go('book')}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
                       <a className="kapp-t2" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
                       <a className="kapp-t2" onClick={go('works')}><span className="ic">{I.image(15)}</span><b>أعمالنا</b></a>
                       <a className="kapp-t2" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
-                      <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
+                      <a className="kapp-t2 wide" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                     </div>
-                    <p className="kapp-note" style={{ marginTop: 35 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 26 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
+                    <p className="kapp-note" style={{ marginTop: 31 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 24 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                   </div>
                 </>
               )}
@@ -518,6 +558,27 @@ export function AppScreen() {
                     <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
                     <CalcContact />
                     <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'سيُفتح واتساب والبيانات جاهزة، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف مطلوبان لإرسال الطلب.'}</p>
+                  </div>
+                </>
+              )}
+
+              {screen === 'styles' && (
+                <>
+                  <Head title="الطرز" onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 14 }}>
+                    <p className="kapp-style-disclaimer">تصورات تصميمية لكل طراز — ليست مشاريع منفذة.</p>
+                    <div className="kapp-stack">
+                      {STYLES.map((st) => (
+                        <div className="kapp-card kapp-style" key={st.id}>
+                          <img className="kapp-style-img" src={st.img} alt={`تصور تصميمي لطراز ${st.name}`} />
+                          <b className="kapp-style-name">{st.name}</b>
+                          <p className="kapp-style-line">{st.def}</p>
+                          <p className="kapp-style-line">{st.who}</p>
+                          <p className="kapp-style-pkg">{st.pkgs}</p>
+                          <a className="kapp-btn kapp-btn--ink" href={styleHref(st.name)} target="_blank" rel="noreferrer">{I.wa(15)} أرغب في هذا الطراز</a>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </>
               )}
