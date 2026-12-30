@@ -253,7 +253,7 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
                       <a className="kapp-t2" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
                     </div>
-                    <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
+                    <p className="kapp-note" style={{ marginTop: 35 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                   </div>
                 </>
