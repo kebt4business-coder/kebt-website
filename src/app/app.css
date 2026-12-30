@@ -239,8 +239,8 @@
 .kapp-calcrow.big b{font-size:19px;}
 .kapp-pkgsel--in{position:static;padding:0;background:transparent;gap:5px;}
 
-.kapp-brand{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;min-height:120px;padding:7px 20px;border-bottom:1px solid var(--hair);}
-.kapp-brand img{position:relative;z-index:2;width:64px;height:55px;object-fit:contain;display:block;}
+.kapp-brand{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;min-height:190px;padding:7px 20px;border-bottom:1px solid var(--hair);}
+.kapp-brand img{position:relative;z-index:4;width:64px;height:55px;object-fit:contain;display:block;}
 .kapp-install{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-family:var(--kufi);font-weight:700;font-size:10.5px;line-height:1;cursor:pointer;white-space:nowrap;}
 .kapp-install svg{width:13px;height:13px;flex:none;}
 .kapp-h1{margin:14px 0 0;font-family:var(--kufi);font-weight:700;font-size:12.5px;line-height:18px;color:var(--ink);text-align:right;}
@@ -406,23 +406,25 @@
 }
 
 /* hero animation: wireframe -> 2D -> 3D -> real flat (pure CSS, 7.5s loop) */
-.ha-wrap{position:relative;margin:12px 0 0;aspect-ratio:600/240;border-radius:14px;overflow:hidden;background:#EFE9DE;border:1px solid var(--line);}
-.ha-stage{position:absolute;inset:0;transform-origin:50% 62%;animation:haTilt 7.5s ease-in-out infinite;backface-visibility:hidden;}
-.ha-svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.ha-flat{opacity:0;animation:haFlat 7.5s linear infinite;}
-.ha-p{stroke-dasharray:900;stroke-dashoffset:900;animation:haDraw 7.5s linear infinite;animation-delay:calc(var(--i,0) * .11s);}
-.ha-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:haPhoto 7.5s linear infinite;}
-@keyframes haDraw{0%{stroke-dashoffset:900;opacity:0}3%{opacity:1}26%{stroke-dashoffset:0;opacity:1}86%{stroke-dashoffset:0;opacity:1}90%{opacity:0}100%{stroke-dashoffset:900;opacity:0}}
-@keyframes haFlat{0%,34%{opacity:0}42%,90%{opacity:1}95%,100%{opacity:0}}
-@keyframes haTilt{0%,45%{transform:none}58%{transform:perspective(700px) rotateY(-9deg) rotateX(4deg) scale(1.02)}70%,100%{transform:none}}
-@keyframes haPhoto{0%,62%{opacity:0}70%,88%{opacity:.85}93%,100%{opacity:0}}
+.ha-wrap{position:relative;margin:12px 0 0;aspect-ratio:900/457;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);}
+.ha-stage{position:absolute;inset:0;transform-origin:50% 58%;animation:haTilt 10s ease-in-out infinite;backface-visibility:hidden;}
+.ha-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;}
+.ha-flat-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;animation:haFlat 10s linear infinite;}
+.ha-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1;animation:haPhoto 10s linear infinite;}
+.ha-shade{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%,rgba(60,40,20,.18) 72%,rgba(30,20,10,.30) 100%);animation:haShade 10s linear infinite;}
+.ha-p{stroke-dasharray:1;stroke-dashoffset:1;animation:haDraw 10s linear infinite;animation-delay:calc(var(--i,0) * .03s);}
+@keyframes haDraw{0%{stroke-dashoffset:1;opacity:0}3%{opacity:1}40%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}93%{opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes haFlat{0%,34%{opacity:0}40%,74%{opacity:1}80%,100%{opacity:0}}
+@keyframes haPhoto{0%,74%{opacity:0}80%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes haShade{0%,56%{opacity:0}62%,72%{opacity:1}78%,100%{opacity:0}}
+@keyframes haTilt{0%,56%{transform:none}64%{transform:perspective(760px) rotateY(-8deg) rotateX(4deg) scale(1.04)}74%,100%{transform:none}}
 @media (prefers-reduced-motion: reduce){
   .ha-stage{animation:none;}
-  .ha-flat,.ha-p{animation:none;opacity:1;}
+  .ha-flat-img{animation:none;opacity:1;}
   .ha-photo{animation:none;opacity:1;}
+  .ha-shade{animation:none;}
+  .ha-p{animation:none;stroke-dashoffset:0;opacity:1;}
 }
-
-/* the hero animation lives in the logo band, behind the logo */
-.kapp-brand .ha-wrap{position:absolute;inset:0;margin:0;border:0;border-radius:0;aspect-ratio:auto;background:transparent;opacity:.58;}
-.kapp-brand .ha-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;}
-.ha-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(92px 62px at 50% 50%,#fff 0%,rgba(255,255,255,.92) 55%,rgba(255,255,255,0) 100%);}
+.ha-veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(118px 72px at 50% 50%,#fff 0%,rgba(255,255,255,.93) 52%,rgba(255,255,255,.42) 80%,rgba(255,255,255,0) 100%);}
+.kapp-brand .ha-wrap{position:absolute;inset:0;margin:0;border:0;border-radius:0;aspect-ratio:auto;background:transparent;opacity:.68;}
+.kapp-brand .ha-photo,.kapp-brand .ha-flat-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
