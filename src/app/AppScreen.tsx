@@ -50,7 +50,7 @@ function InstallBtn({ cls, tile }: { cls: string; tile?: boolean }) {
         setEvt(null);
       }}
     >
-      {tile ? (<><span className="ic">{I.dl(15)}</span><b>حمّل التطبيق</b></>) : (<>{I.dl(16)} حمّل التطبيق</>)}
+      {tile ? (<><span className="ic">{I.dl(15)}</span><b>حمل التطبيق</b></>) : (<>{I.dl(16)} حمل التطبيق</>)}
     </a>
   );
 }

@@ -60,10 +60,10 @@ export const InstallAppButton: React.FC<{ className?: string; full?: boolean }> 
         type="button"
         onClick={handleClick}
         className={`k-pill ${full ? 'w-full justify-center' : ''} ${className}`}
-        aria-label="حمّل التطبيق"
+        aria-label="حمل التطبيق"
       >
         <Download className="w-3.5 h-3.5" />
-        <span>حمّل التطبيق</span>
+        <span>حمل التطبيق</span>
       </button>
 
       {sheet && createPortal(
