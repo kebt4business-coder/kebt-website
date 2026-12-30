@@ -10,7 +10,6 @@ import styleNeoclassic from './photos/style-neoclassic.jpg';
 import styleFarmhouse from './photos/style-farmhouse.jpg';
 import styleIndustrial from './photos/style-industrial.jpg';
 import { BeforeAfter } from './BeforeAfter';
-import { HeroAnim } from './HeroAnim';
 
 type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -361,8 +360,6 @@ export function AppScreen() {
               {screen === 'home' && (
                 <>
                   <div className="kapp-brand">
-                    <HeroAnim />
-                    <span className="ha-veil" />
                     <img src={logoTrans} alt="كارما KEBT" />
                   </div>
                   <div className="kapp-pad kapp-home">
