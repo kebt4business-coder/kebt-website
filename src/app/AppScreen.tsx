@@ -99,11 +99,12 @@ const I = {
   home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
   build: (s?: number) => <S s={s} d={<><path d="M3 21h18" /><path d="M6 21V9l6-5 6 5v12" /><path d="M10 21v-5h4v5" /></>} />,
   bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
+  star: (s?: number) => <S s={s} d={<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />} />,
   wallet: (s?: number) => <S s={s} d={<><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /><path d="M16.5 14.5h1.5" /></>} />,
   clock: (s?: number) => <S s={s} d={<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>} />,
 };
 
-type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform';
+type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why';
 
 const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }[] = [
   { id: 'home', label: 'الرئيسية', icon: I.home },
@@ -209,7 +210,7 @@ export function AppScreen() {
     `المساحة: ${sup.area || '-'} م²`,
     `المنطقة: ${sup.region || '-'}`,
     `المطلوب: ${sup.need.trim() || '-'}`,
-    'نسبة الإشراف: تُحدد في التعاقد بعد المقايسة',
+    'نسبة الإشراف: 15% على إجمالي التكلفة الفعلية',
   ].join('\n');
   const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
   const bookMsg = `حجز معاينة - كارما KEBT%0Aالاسم: ${form.name || '-'}%0Aالهاتف: ${form.phone || '-'}%0Aالمساحة: ${form.area || '-'} م²%0Aالمنطقة: ${form.region}`;
@@ -236,18 +237,25 @@ export function AppScreen() {
                     </div>
                   </div>
                   <div className="kapp-pad kapp-home">
-                    <p className="kapp-intro">نتولى الحصر والتنفيذ والإشراف على الأعمال. مسؤولية واحدة من المقايسة حتى التسليم.</p>
+                    <h2 className="kapp-h1">تشطيبات وديكورات متكاملة بأعلى معايير الجودة والإتقان</h2>
+                    <p className="kapp-serve">نخدم: التجمع الخامس • الشيخ زايد • 6 أكتوبر • حدائق أكتوبر • العاصمة الإدارية</p>
+                    <p className="kapp-intro">ندرك أن عملية التشطيب قد تكون تجربة مرهقة ومكلفة؛ لذلك بنَينا في شركة الكارما (KEBT) نموذج عمل هندسي متكامل يضمن لك الشفافية التامة بدون مصاريف مخفية، الالتزام الصارم بمواعيد الاستلام، وباقات مرنة تبدأ من ٢٬٦٠٠ ج.م / م² مع تسهيلات تقسيط حقيقية.</p>
+                    <div className="kapp-grid3 kapp-pillars">
+                      <a className="kapp-pill" onClick={go('why')}><b>الالتزام بالمواعيد</b><span>تسليم في الموعد المحدد</span></a>
+                      <a className="kapp-pill" onClick={go('why')}><b>الشفافية التامة</b><span>بدون أي مصاريف مخفية</span></a>
+                      <a className="kapp-pill" onClick={go('why')}><b>مرونة السداد</b><span>خطط دفع تناسب ميزانيتك</span></a>
+                    </div>
                     <Label>أنظمة التعاقد</Label>
                     <div className="kapp-choice">
                       <a className="kapp-big" onClick={go('supervise')}>
                         <span className="ic">{I.build(18)}</span>
                         <b>التعاقد بالنسبة على الإشراف والتنفيذ</b>
-                        <span>إشراف هندسي على التنفيذ</span>
+                        <span>نسبة <bdi dir="ltr">15%</bdi> فقط على التكلفة الفعلية</span>
                       </a>
                       <a className="kapp-big dark" onClick={go('packages')}>
                         <span className="ic">{I.layers(18)}</span>
                         <b>تعاقد بنظام الباقات</b>
-                        <span>بسعر المتر، نقدًا أو بالتقسيط</span>
+                        <span>سعر محدد وواضح للمتر يشمل الخامات والمصنعيات</span>
                       </a>
                     </div>
                     <Label>خدمات</Label>
@@ -256,7 +264,8 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('book')}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
                       <a className="kapp-t2" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
-                      <a className="kapp-t2 kapp-t2--wide" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
+                      <a className="kapp-t2" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
+                      <a className="kapp-t2" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
                     </div>
                     <p className="kapp-note" style={{ marginTop: 18 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
@@ -268,33 +277,52 @@ export function AppScreen() {
                 <>
                   <Head title="التعاقد بالنسبة على الإشراف والتنفيذ" long onBack={go('home')} />
                   <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
-                    <p className="kapp-lead">نتولى الحصر والتنفيذ والإشراف على الأعمال. مسؤولية واحدة من المقايسة حتى التسليم.</p>
-                    <p className="kapp-subnote">يُعرف في السوق بنظام التكلفة الفعلية (<bdi dir="ltr">Cost Plus</bdi>)</p>
+                    <p className="kapp-subnote" style={{ margin: '0 0 10px', color: 'var(--muted)' }}>نسبة <bdi dir="ltr">15%</bdi> فقط على التكلفة الفعلية</p>
+                    <div className="kapp-card">
+                      <p className="kapp-para">تحكم كامل في اختيار الخامات المستخدمة وعملية التنفيذ من خلال مقايسة تفصيلية للأعمال، وتُحسب أتعاب الشركة بنسبة <bdi dir="ltr">15%</bdi> على إجمالي مشتريات وتنفيذ التشطيب.</p>
+                      <ul className="kapp-bullets">
+                        <li>نسبة <bdi dir="ltr">15%</bdi> فقط على إجمالي التكلفة الفعلية للمشتريات والأعمال التنفيذية</li>
+                        <li>حرية مطلقة في اختيار وتغيير الخامات والبراندات بحسب تفضيلاتك</li>
+                        <li>فواتير ومستندات حقيقية للمشتريات بشفافية <bdi dir="ltr">100%</bdi></li>
+                        <li>إشراف هندسي يومي دقيق لضمان أعلى مواصفات الكود الهندسي</li>
+                      </ul>
+                    </div>
+                    <p className="kapp-fee-line">مناسب لـ: أصحاب الفيلات والمساحات الكبيرة والوحدات التجارية ذات المواصفات الخاصة والتصاميم المخصصة</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={go('supform')}>طلب معاينة وإعداد مقايسة بنسبة <bdi dir="ltr">15%</bdi></a>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة على واتساب.</p>
+                  </div>
+                </>
+              )}
+
+              {screen === 'why' && (
+                <>
+                  <Head title="لماذا يختار عملاؤنا شركة الكارما (KEBT)؟" long onBack={go('home')} />
+                  <div className="kapp-pad" style={{ paddingTop: 14 }}>
+                    <p className="kapp-intro" style={{ margin: '0 0 12px' }}>بنينا نموذج عملنا على ثلاثة أركان صلبة تضمن للعملاء والشركاء تجربة تشطيب هندسية راقية، خالية من المتاعب والمفاجآت المالية.</p>
                     <div className="kapp-card">
                       <div className="kapp-step">
                         <i>١</i>
                         <div>
-                          <h4>حصر شامل للوحدة</h4>
-                          <p>مقايسة واحدة تشمل المشتريات (مواد، سيراميك، أبواب، سباكة، كهرباء) والمصنعيات (محارة، نجارة، نقاشة، تركيب)، بالكميات والأسعار قبل بدء العمل، دون بنود مستجدة أثناء التنفيذ.</p>
+                          <h4>الالتزام بالمواعيد</h4>
+                          <p>جدول زمني محدد وواضح لكل مرحلة من مراحل التنفيذ مع تقارير متابعة دورية تضمن استلام وحدتك دون أي تأخير.</p>
                         </div>
                       </div>
                       <div className="kapp-step">
                         <i>٢</i>
                         <div>
-                          <h4>تنفيذ وإشراف من جهة واحدة</h4>
-                          <p>يتولى التنفيذ فريقنا المتخصص، ويستلم مهندس مختص كل مرحلة قبل تغطيتها: مراجعة المواد قبل تركيبها، والقياس، وإيقاف العمل عند وجود مخالفة، وتقرير بعد كل زيارة.</p>
+                          <h4>الشفافية التامة</h4>
+                          <p>مقايسة تفصيلية دقيقة تحدد نوعية الخامات والأسعار والتكلفة بكل وضوح قبل بدء العمل، دون مفاجآت مالية.</p>
                         </div>
                       </div>
                       <div className="kapp-step">
                         <i>٣</i>
                         <div>
-                          <h4>الفواتير الفعلية مضافًا إليها النسبة</h4>
-                          <p>تستلم فواتير المشتريات والمصنعيات بقيمتها الفعلية، مضافًا إليها نسبة الإشراف المتفق عليها في التعاقد بعد المقايسة، دون أي تكاليف مخفية.</p>
+                          <h4>مرونة السداد</h4>
+                          <p>أنظمة سداد متعددة تشمل الدفع الكاش بمراحل تنفيذية ميسرة، أو تقسيط يصل حتى 24 شهراً.</p>
                         </div>
                       </div>
                     </div>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 14 }} onClick={go('supform')}>تعاقد</a>
-                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة على واتساب.</p>
+                    <div className="kapp-quote">«نحن ندرك أن التشطيب يمثل استثمار العمر؛ لذلك نضمن لك حماية ميزانيتك، وتوثيق كافة البنود بعقد رسمي ملزم يحفظ حقوقك كاملة.»</div>
                   </div>
                 </>
               )}
@@ -329,7 +357,7 @@ export function AppScreen() {
                         <textarea className="kapp-input kapp-textarea" placeholder="مثال: تشطيب وحدة ٣ غرف، سباكة وكهرباء ودهانات" value={sup.need} onChange={(e) => setSup({ ...sup, need: e.target.value })} />
                       </div>
                     </div>
-                    <p className="kapp-fee-line">نسبة الإشراف تُحدد في التعاقد بعد المقايسة</p>
+                    <p className="kapp-fee-line">نسبة الإشراف <bdi dir="ltr">15%</bdi> على إجمالي التكلفة الفعلية.</p>
                     {supReady ? (
                       <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(supMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} إرسال طلب المقايسة</a>
                     ) : (
@@ -368,12 +396,13 @@ export function AppScreen() {
                           </div>
                           <div className="kapp-price"><b><bdi dir="ltr">{money(p.price)}</bdi></b><small>ج.م / م²</small></div>
                         </div>
+                        <p className="kapp-pkg-incl">شامل الخامات والمصنعيات</p>
                         <div className="kapp-pkg-meta-row">
-                          <span>{p.items.length} بند</span>
+                          <span>{p.items.length} بنود</span>
                           {p.has3d && <span className="kapp-chip">معاينة 3D</span>}
                           {p.badge && <span className="kapp-chip">{p.badge.replace(/[^\u0600-\u06FF\s]/g, '').trim()}</span>}
                         </div>
-                        <p className="kapp-pkg-ideal">مناسبة لـ: {p.ideal}</p>
+                        <p className="kapp-pkg-ideal">مثالي لـ: {p.ideal}</p>
                         <ul className="kapp-items">
                           {p.items.map((it) => (
                             <li key={it.c}><b>{it.c}</b><span>{it.d}</span></li>
