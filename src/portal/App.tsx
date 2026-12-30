@@ -815,7 +815,8 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             ) : null}
 
             {tab === 'overview' && hasRequest ? (
-                <div className="kb-ccard">
+                <>
+                <div className={'kb-stickybar' + (waiting ? ' has-alert' : '')}>
                     <div className="kb-track">
                         {steps.map((s, i) => (
                             <div key={i} className={'kb-tstep' + (s.done ? ' done' : '')}>
@@ -825,13 +826,15 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         ))}
                     </div>
                     {waiting ? (
-                        <div className="kb-alert">
+                        <div className="kb-alert kb-alertstick">
                             <b>مطلوب منك دفعة:</b> {waiting.title} — {fmt(waiting.amount)} ج. ارفع صورة الإيصال من تاب المدفوعات.
                             <button className="kb-linkbtn" onClick={() => setTab('payments')}>
                                 روح للمدفوعات
                             </button>
                         </div>
                     ) : null}
+                </div>
+                <div className="kb-ccard">
                     <div className="kb-cgrid">
                         <div className="kb-cbox">
                             <h3>طلبك</h3>
@@ -864,6 +867,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         <button onClick={() => setTab('chat')}>المحادثة ({msgs.length})</button>
                     </div>
                 </div>
+                </>
             ) : null}
 
             {tab === 'project' && hasRequest ? (

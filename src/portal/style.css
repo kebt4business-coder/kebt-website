@@ -482,3 +482,9 @@ textarea.kb-input { resize: none; }
 .kb-noreqtitle { display:block; font-size:20px; color:#1a1a1a; margin-bottom:10px; }
 .kb-noreqmain { display:flex; align-items:center; justify-content:center; text-decoration:none; max-width:260px; margin:0 auto 12px; }
 .kb-noreqalt { display:block; margin:0 auto; font-size:13px; }
+
+/* pinned progress + payment due on the overview */
+.kb-stickybar { position: sticky; top: 0; z-index: 30; background: #FFFDF8; border: 1px solid #E7E3D8; border-radius: 14px; padding: 8px 12px 10px; box-shadow: 0 2px 6px rgba(20,16,8,.04); }
+.kb-stickybar .kb-track { margin: 4px 0 0; }
+.kb-stickybar.has-alert { padding-bottom: 10px; }
+.kb-stickybar .kb-alertstick { margin-top: 8px; }
