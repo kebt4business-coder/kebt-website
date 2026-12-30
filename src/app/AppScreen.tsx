@@ -765,10 +765,10 @@ export function AppScreen() {
                   <span>{t.label}</span>
                 </button>
               ))}
-              <a className="kapp-tab" href="/app/">
+              <button type="button" className="kapp-tab" onClick={() => { window.location.href = '/app/'; }}>
                 <span className="ic">{I.user(17)}</span>
                 <span>حسابي</span>
-              </a>
+              </button>
             </nav>
             </div>
       </div>
