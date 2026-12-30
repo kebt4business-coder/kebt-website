@@ -15,7 +15,7 @@ type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ out
 
 // Install button: shows only when the browser says the app is installable
 // and it is not already installed. Two placements share the same logic.
-function InstallBtn({ cls }: { cls: string }) {
+function InstallBtn({ cls, tile }: { cls: string; tile?: boolean }) {
   const [evt, setEvt] = useState<BipEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   useEffect(() => {
@@ -49,7 +49,7 @@ function InstallBtn({ cls }: { cls: string }) {
         setEvt(null);
       }}
     >
-      {I.dl(16)} حمّل التطبيق
+      {tile ? (<><span className="ic">{I.dl(15)}</span><b>تحميل التطبيق</b></>) : (<>{I.dl(16)} حمّل التطبيق</>)}
     </a>
   );
 }
@@ -353,7 +353,6 @@ export function AppScreen() {
                     <a key={id} className={screen === id ? 'on' : ''} onClick={go(id)}>{label}</a>
                   ))}
                 </nav>
-                <InstallBtn cls="kweb-install" />
                 <a className="kweb-cta" href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل على واتساب</a>
               </div>
             </div>
@@ -361,7 +360,6 @@ export function AppScreen() {
               {screen === 'home' && (
                 <>
                   <div className="kapp-brand">
-                    <InstallBtn cls="kapp-install" />
                     <img src={logoTrans} alt="كارما KEBT" />
                   </div>
                   <div className="kapp-pad kapp-home">
@@ -391,6 +389,7 @@ export function AppScreen() {
                       <a className="kapp-t2 wide" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2 wide" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
                       <a className="kapp-t2 wide" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
+                      <InstallBtn cls="kapp-t2 wide" tile />
                     </div>
                     <p className="kapp-note" style={{ marginTop: 8 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 10 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
