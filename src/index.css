@@ -47,3 +47,15 @@
 .kebt-glow {
   box-shadow: 0 0 35px -5px rgba(220, 38, 38, 0.15);
 }
+
+/* dashboard skeleton while the portal boots */
+.kb-skel { display: grid; gap: 10px; padding: 4px 0 16px; }
+.kb-skelhead { display: flex; align-items: center; gap: 10px; }
+.kb-skelbar { height: 11px; border-radius: 999px; background: #EFE9DC; animation: kbShim 1.1s ease-in-out infinite; }
+.kb-skelbar.w25 { width: 25%; } .kb-skelbar.w40 { width: 40%; } .kb-skelbar.w45 { width: 45%; }
+.kb-skelbar.w50 { width: 50%; } .kb-skelbar.w60 { width: 60%; } .kb-skelbar.w70 { width: 70%; } .kb-skelbar.w80 { width: 80%; }
+.kb-skelcirc { width: 34px; height: 34px; border-radius: 50%; background: #EFE9DC; margin-inline-start: auto; animation: kbShim 1.1s ease-in-out infinite; }
+.kb-skelrow { height: 26px; border-radius: 999px; background: #EFE9DC; animation: kbShim 1.1s ease-in-out infinite; }
+.kb-skelcard { border: 1px solid #EFE9DC; border-radius: 14px; padding: 14px; display: grid; gap: 10px; background: #fff; }
+@keyframes kbShim { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.kapp-accountskel { padding: 14px 14px 0; background: #FFFDF8; }

@@ -243,6 +243,16 @@ export function AppScreen() {
     return () => clearTimeout(t);
   }, []);
 
+  /* warm the «حسابي» chunk during idle time so the first tap is instant */
+  useEffect(() => {
+    const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
+    let id = 0;
+    const run = () => { import('../portal/App').catch(() => {}); };
+    if (typeof w.requestIdleCallback === 'function') id = w.requestIdleCallback(run, { timeout: 2500 });
+    else id = window.setTimeout(run, 1500);
+    return () => { if (typeof w.requestIdleCallback === 'function') { (window as unknown as { cancelIdleCallback?: (h: number) => void }).cancelIdleCallback?.(id); } else window.clearTimeout(id); };
+  }, []);
+
   useEffect(() => {
     const onHash = () => setScreen(screenFromHash());
     window.addEventListener('hashchange', onHash);
@@ -372,7 +382,7 @@ export function AppScreen() {
               </div>
             </div>
           <div className="kapp-accountbody">
-            <React.Suspense fallback={<div className="kapp-accountload">لحظة…</div>}>
+            <React.Suspense fallback={<div className="kapp-accountload kapp-accountskel" aria-busy="true"><div className="kb-skel" dir="rtl"><div className="kb-skelhead"><div className="kb-skelbar w40" /><div className="kb-skelbar w25" /><div className="kb-skelcirc" /></div><div className="kb-skelrow" /><div className="kb-skelcard"><div className="kb-skelbar w60" /><div className="kb-skelbar w80" /><div className="kb-skelbar w50" /></div></div></div>}>
               <PortalApp />
             </React.Suspense>
           </div>

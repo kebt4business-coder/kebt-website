@@ -22,6 +22,11 @@ const phoneOk = (v: string) => /^01\d{9}$/.test(digits(v));
 
 const emptyDB = (): DB => ({ v: 1, requestNo: 1042, users: [], clients: [], projects: [], payments: [], photos: [], docs: [], msgs: [], notes: [] });
 
+/* keep the last loaded bundle in memory for this page session so coming back
+   to «حسابي» paints instantly instead of re-booting and re-fetching */
+let CACHED_DB: DB | null = null;
+let CACHED_AUTH: AuthSession | null = null;
+
 export function App() {
     const [db, setDb] = useState<DB | null>(null);
     const [session, setSession] = useState<Session | null>(readSession());
@@ -66,6 +71,13 @@ export function App() {
         let alive = true;
         (async () => {
             let next: DB | null = null;
+            if (CLOUD && CACHED_DB && CACHED_AUTH) {
+                /* paint from memory first, refresh in the background */
+                setAuth(CACHED_AUTH);
+                setSession({ userId: CACHED_AUTH.uid, role: CACHED_AUTH.role, clientId: CACHED_AUTH.role === 'client' ? CACHED_AUTH.uid : undefined });
+                setDb(CACHED_DB);
+                setReady(true);
+            }
             if (CLOUD) {
                 const a = readAuth();
                 if (a) {
@@ -74,6 +86,7 @@ export function App() {
                         next = await loadFor(fa);
                         if (!alive) return;
                         setAuth(fa);
+                        CACHED_AUTH = fa;
                         setSession({ userId: fa.uid, role: fa.role, clientId: fa.role === 'client' ? fa.uid : undefined });
                     } catch {
                         next = emptyDB();
@@ -93,6 +106,7 @@ export function App() {
                 next = loaded;
             }
             if (!alive || !next) return;
+            CACHED_DB = next;
             setDb(next);
             setReady(true);
         })();
@@ -187,7 +201,25 @@ export function App() {
         setSession({ userId: a.uid, role: a.role, clientId: a.role === 'client' ? a.uid : undefined });
     };
 
-    if (!ready || !db) return <div className="kb-boot">لحظة…</div>;
+    if (!ready || !db) return (
+        <div className="kb-skel" dir="rtl" aria-busy="true" aria-label="بحمّل بياناتك">
+            <div className="kb-skelhead">
+                <div className="kb-skelbar w40" />
+                <div className="kb-skelbar w25" />
+                <div className="kb-skelcirc" />
+            </div>
+            <div className="kb-skelrow" />
+            <div className="kb-skelcard">
+                <div className="kb-skelbar w60" />
+                <div className="kb-skelbar w80" />
+                <div className="kb-skelbar w50" />
+            </div>
+            <div className="kb-skelcard">
+                <div className="kb-skelbar w70" />
+                <div className="kb-skelbar w45" />
+            </div>
+        </div>
+    );
 
     const client = session?.role === 'client' ? db.clients.find((c) => c.id === session.clientId) : undefined;
 
