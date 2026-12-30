@@ -225,11 +225,10 @@ export function AppScreen() {
             <div className="kapp-body">
               {screen === 'home' && (
                 <>
+                  <div className="kapp-brand">
+                    <img src={logoTrans} alt="كارما KEBT" />
+                  </div>
                   <div className="kapp-pad kapp-home">
-                    <div className="kapp-brand">
-                      <img src={logoTrans} alt="كارما KEBT" />
-                      <span className="kapp-brand-rule" />
-                    </div>
                     <h2 className="kapp-h1">تشطيبات متكاملة بأعلى معايير الجودة والإتقان</h2>
                     <p className="kapp-intro">ندرك أن عملية التشطيب قد تكون تجربة مرهقة ومكلفة؛ لذلك بنَينا في شركة الكارما (KEBT) نموذج عمل هندسي متكامل يضمن لك الشفافية التامة بدون مصاريف مخفية، الالتزام الصارم بمواعيد الاستلام، وباقات مرنة تبدأ من ٢٬٦٠٠ ج.م / م² مع تسهيلات تقسيط حقيقية.</p>
                     <a className="kapp-whybox" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا يختار عملاؤنا شركة الكارما (KEBT)؟</b>{I.chevL(16)}</a>
