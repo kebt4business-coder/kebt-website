@@ -309,6 +309,8 @@ export function AppScreen() {
                   <div className="kapp-pad kapp-home">
                     <h2 className="kapp-h1">تشطيبات متكاملة بأعلى معايير الجودة والإتقان</h2>
                     <p className="kapp-intro">ندرك أن عملية التشطيب قد تكون تجربة مرهقة ومكلفة؛ لذلك بنَينا في شركة الكارما (KEBT) نموذج عمل هندسي متكامل يضمن لك الشفافية التامة بدون مصاريف مخفية، الالتزام الصارم بمواعيد الاستلام، وباقات مرنة تبدأ من ٢٬٦٠٠ ج.م / م² مع تسهيلات تقسيط حقيقية.</p>
+                    <BeforeAfter compact />
+                    <p className="kapp-ba-note">تصور تصميمي — ليس مشروعًا منفذًا.</p>
                     <Label>أنظمة التعاقد</Label>
                     <div className="kapp-choice">
                       <a className="kapp-big" onClick={go('supervise')}>
@@ -332,8 +334,8 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
                       <a className="kapp-t2 wide" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                     </div>
-                    <p className="kapp-note" style={{ marginTop: 31 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 24 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
+                    <p className="kapp-note" style={{ marginTop: 8 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 10 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                   </div>
                 </>
               )}

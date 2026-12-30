@@ -7,7 +7,7 @@ import baAfter from './photos/ba-after.jpg';
 // only the horizontal drag is captured here.
 const clampPct = (n: number) => Math.min(94, Math.max(6, n));
 
-export function BeforeAfter() {
+export function BeforeAfter({ compact = false }: { compact?: boolean }) {
   const [pct, setPct] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -58,7 +58,7 @@ export function BeforeAfter() {
   return (
     <div
       ref={boxRef}
-      className={'kapp-ba' + (dragging ? ' is-drag' : '')}
+      className={'kapp-ba' + (compact ? ' kapp-ba--strip' : '') + (dragging ? ' is-drag' : '')}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={stop}
