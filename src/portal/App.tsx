@@ -816,6 +816,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
 
             {tab === 'overview' && hasRequest ? (
                 <>
+                <div className="kb-ovwrap">
                 <div className={'kb-stickybar' + (waiting ? ' has-alert' : '')}>
                     <div className="kb-track">
                         {steps.map((s, i) => (
@@ -866,6 +867,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         <button onClick={() => setTab('docs')}>العقود ({docs.length})</button>
                         <button onClick={() => setTab('chat')}>المحادثة ({msgs.length})</button>
                     </div>
+                </div>
                 </div>
                 </>
             ) : null}
