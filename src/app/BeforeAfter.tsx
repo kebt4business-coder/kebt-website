@@ -71,7 +71,7 @@ export function BeforeAfter() {
         src={baBefore}
         alt="قبل التشطيب — شقة على الطوب الأحمر"
         draggable={false}
-        style={{ clipPath: `inset(0 0 0 ${100 - pct}%)`, WebkitClipPath: `inset(0 0 0 ${100 - pct}%)` }}
+        style={{ clipPath: `inset(0 0 0 ${pct}%)`, WebkitClipPath: `inset(0 0 0 ${pct}%)` }}
       />
       <span className="kapp-ba-tag" style={{ right: 10 }}>قبل</span>
       <span className="kapp-ba-tag" style={{ left: 10 }}>بعد</span>
