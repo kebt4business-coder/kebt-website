@@ -54,9 +54,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       notes,
     });
 
-    const message = `طلب حجز معاينة واستشارة هندسية - شركة الكارما (${companyInfo.acronym}):
-- الاسم: ${name}
-- الهاتف: ${phone}
+    const message = `السلام عليكم شركة الكارما (${companyInfo.acronym})، أنا ${name} — ${phone}
+
 - الموقع / المدينة: ${location || 'غير محدد'}
 - نوع الوحدة: ${unitType}
 - المساحة: ${area} م²

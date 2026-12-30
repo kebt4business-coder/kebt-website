@@ -42,9 +42,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     }
 
     // Build the lead as a WhatsApp message so it reaches the team directly
-    const message = `طلب حجز معاينة واستشارة هندسية - شركة الكارما (${companyInfo.acronym}):
-- الاسم: ${formData.name}
-- الهاتف: ${formData.phone}
+    const message = `السلام عليكم شركة الكارما (${companyInfo.acronym})، أنا ${formData.name} — ${formData.phone}
+
 - الموقع / المدينة: ${formData.unitLocation || 'غير محدد'}
 - حالة الوحدة: ${formData.unitStatus}
 - المساحة: ${formData.unitArea} م²
@@ -63,7 +62,7 @@ ${formData.notes ? `- ملاحظات إضافية: ${formData.notes}` : ''}
   };
 
   const whatsappMessage = encodeURIComponent(
-    `مرحباً شركة الكارما (KEBT)، أود حجز موعد معاينة واستشارة هندسية لوحدتي بمساحة ${formData.unitArea} م² في ${formData.unitLocation}.`
+    `السلام عليكم شركة الكارما (KEBT)، أود حجز موعد معاينة واستشارة هندسية لوحدتي بمساحة ${formData.unitArea} م² في ${formData.unitLocation}.`
   );
 
   return (

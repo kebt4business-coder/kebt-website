@@ -189,7 +189,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                   </button>
 
                   <a
-                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`مرحباً شركة الكارما، أرغب في الاستفسار عن تفاصيل ${pkg.name} (${pkg.pricePerMeter} ج/م) ومواعيد المعاينة`)}`}
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`السلام عليكم شركة الكارما (KEBT)، أرغب في الاستفسار عن تفاصيل ${pkg.name} (${pkg.pricePerMeter} ج/م) ومواعيد المعاينة`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 font-bold text-xs transition-colors"
