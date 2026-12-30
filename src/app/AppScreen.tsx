@@ -95,6 +95,7 @@ const I = {
   fb: (s?: number) => <S s={s} d={<path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z" />} />,
   back: () => <S s={20} d={<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>} />,
   chev: () => <S s={16} d={<path d="m6 9 6 6 6-6" />} />,
+  chevL: (s?: number) => <S s={s} d={<path d="m14 6-6 6 6 6" />} />,
   home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
   build: (s?: number) => <S s={s} d={<><path d="M3 21h18" /><path d="M6 21V9l6-5 6 5v12" /><path d="M10 21v-5h4v5" /></>} />,
   bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
@@ -235,7 +236,7 @@ export function AppScreen() {
                     <h2 className="kapp-h1">تشطيبات متكاملة بأعلى معايير الجودة والإتقان</h2>
                     <p className="kapp-serve">نخدم: التجمع الخامس • الشيخ زايد • 6 أكتوبر • حدائق أكتوبر • العاصمة الإدارية</p>
                     <p className="kapp-intro">ندرك أن عملية التشطيب قد تكون تجربة مرهقة ومكلفة؛ لذلك بنَينا في شركة الكارما (KEBT) نموذج عمل هندسي متكامل يضمن لك الشفافية التامة بدون مصاريف مخفية، الالتزام الصارم بمواعيد الاستلام، وباقات مرنة تبدأ من ٢٬٦٠٠ ج.م / م² مع تسهيلات تقسيط حقيقية.</p>
-                    <a className="kapp-strip" onClick={go('why')}>التزام بالمواعيد • شفافية تامة • مرونة في السداد</a>
+                    <a className="kapp-whybox" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا يختار عملاؤنا كارما</b>{I.chevL(16)}</a>
                     <Label>أنظمة التعاقد</Label>
                     <div className="kapp-choice">
                       <a className="kapp-big" onClick={go('supervise')}>
