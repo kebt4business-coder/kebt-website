@@ -9,6 +9,7 @@ import styleMinimal from './photos/style-minimal.jpg';
 import styleNeoclassic from './photos/style-neoclassic.jpg';
 import styleFarmhouse from './photos/style-farmhouse.jpg';
 import styleIndustrial from './photos/style-industrial.jpg';
+import { BeforeAfter } from './BeforeAfter';
 
 const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
@@ -582,6 +583,9 @@ export function AppScreen() {
                 <>
                   <Head title="أعمالنا" onBack={go('home')} />
                   <div className="kapp-pad" style={{ paddingTop: 0 }}>
+                    <Label>قبل وبعد</Label>
+                    <BeforeAfter />
+                    <p className="kapp-ba-note">تصور تصميمي — ليس مشروعًا منفذًا.</p>
                     <Label>تصورات تصميمية</Label>
                     <div className="kapp-concepts">
                       {CONCEPTS.map((c) => (
