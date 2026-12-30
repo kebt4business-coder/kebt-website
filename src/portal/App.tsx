@@ -756,6 +756,9 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </div>
                 </div>
                 <div className="kb-cheadacts">
+                    <button className="kb-iconbtn kb-avatarbtn" onClick={() => setTab('me')} title="بياناتي" aria-label="بياناتي">
+                        {client.name.trim().charAt(0) || '؟'}
+                    </button>
                     <button className="kb-iconbtn kb-logoutbtn" onClick={onLogout} title="خروج من الحساب">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
@@ -777,7 +780,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         ['photos', 'صور التنفيذ'],
                         ['docs', 'العقود'],
                         ['chat', 'المحادثة'],
-                        ['me', 'بياناتي'],
                     ] as [Tab, string][]
                 ).map(([id, label]) => (
                     <button key={id} className={'kb-tab' + (tab === id ? ' on' : '')} onClick={() => setTab(id)}>
