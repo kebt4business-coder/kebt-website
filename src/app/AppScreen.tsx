@@ -13,9 +13,9 @@ import { BeforeAfter } from './BeforeAfter';
 
 type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
-// Desktop install button: shows only when the browser says the app is installable
-// and it is not already installed. Phones keep the browser's own install flow.
-function WebInstall() {
+// Install button: shows only when the browser says the app is installable
+// and it is not already installed. Two placements share the same logic.
+function InstallBtn({ cls }: { cls: string }) {
   const [evt, setEvt] = useState<BipEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   useEffect(() => {
@@ -38,7 +38,7 @@ function WebInstall() {
   if (installed || !evt) return null;
   return (
     <a
-      className="kweb-install"
+      className={cls}
       onClick={async () => {
         try {
           await evt.prompt();
@@ -353,7 +353,7 @@ export function AppScreen() {
                     <a key={id} className={screen === id ? 'on' : ''} onClick={go(id)}>{label}</a>
                   ))}
                 </nav>
-                <WebInstall />
+                <InstallBtn cls="kweb-install" />
                 <a className="kweb-cta" href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل على واتساب</a>
               </div>
             </div>
@@ -361,6 +361,7 @@ export function AppScreen() {
               {screen === 'home' && (
                 <>
                   <div className="kapp-brand">
+                    <InstallBtn cls="kapp-install" />
                     <img src={logoTrans} alt="كارما KEBT" />
                   </div>
                   <div className="kapp-pad kapp-home">
