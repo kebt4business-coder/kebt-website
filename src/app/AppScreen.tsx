@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import logoMark from './photos/logo-mark.png';
 import logoFull from './photos/logo-full.png';
 
 const WA = 'https://wa.me/201006191995';
@@ -101,6 +100,7 @@ const I = {
   bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
   star: (s?: number) => <S s={s} d={<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />} />,
   wallet: (s?: number) => <S s={s} d={<><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /><path d="M16.5 14.5h1.5" /></>} />,
+  shield: (s?: number) => <S s={s} d={<><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></>} />,
   clock: (s?: number) => <S s={s} d={<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>} />,
 };
 
@@ -228,22 +228,17 @@ export function AppScreen() {
                     <div className="kapp-cover">
                       <div className="kapp-greet"><b>{greet}</b></div>
                     </div>
-                    <div className="kapp-avatar"><img src={logoMark} alt="كارما KEBT" /></div>
-                  </div>
-                  <div className="kapp-id">
-                    <div>
-                      <h1>كارما KEBT</h1>
-                      <p>الكارما للأعمال الهندسية والتجارية</p>
-                    </div>
                   </div>
                   <div className="kapp-pad kapp-home">
-                    <h2 className="kapp-h1">تشطيبات وديكورات متكاملة بأعلى معايير الجودة والإتقان</h2>
+                    <div className="kapp-logo-sq"><img src={logoFull} alt="كارما KEBT" /></div>
+                    <p className="kapp-tag">الكارما للأعمال الهندسية والتجارية</p>
+                    <h2 className="kapp-h1">تشطيبات متكاملة بأعلى معايير الجودة والإتقان</h2>
                     <p className="kapp-serve">نخدم: التجمع الخامس • الشيخ زايد • 6 أكتوبر • حدائق أكتوبر • العاصمة الإدارية</p>
                     <p className="kapp-intro">ندرك أن عملية التشطيب قد تكون تجربة مرهقة ومكلفة؛ لذلك بنَينا في شركة الكارما (KEBT) نموذج عمل هندسي متكامل يضمن لك الشفافية التامة بدون مصاريف مخفية، الالتزام الصارم بمواعيد الاستلام، وباقات مرنة تبدأ من ٢٬٦٠٠ ج.م / م² مع تسهيلات تقسيط حقيقية.</p>
                     <div className="kapp-grid3 kapp-pillars">
-                      <a className="kapp-pill" onClick={go('why')}><b>الالتزام بالمواعيد</b><span>تسليم في الموعد المحدد</span></a>
-                      <a className="kapp-pill" onClick={go('why')}><b>الشفافية التامة</b><span>بدون أي مصاريف مخفية</span></a>
-                      <a className="kapp-pill" onClick={go('why')}><b>مرونة السداد</b><span>خطط دفع تناسب ميزانيتك</span></a>
+                      <a className="kapp-pill kapp-pill--time" onClick={go('why')}><i className="ic">{I.clock(15)}</i><b>الالتزام بالمواعيد</b><span>تسليم في الموعد المحدد</span></a>
+                      <a className="kapp-pill kapp-pill--trans" onClick={go('why')}><i className="ic">{I.shield(15)}</i><b>الشفافية التامة</b><span>بدون أي مصاريف مخفية</span></a>
+                      <a className="kapp-pill kapp-pill--pay" onClick={go('why')}><i className="ic">{I.wallet(15)}</i><b>مرونة السداد</b><span>خطط دفع تناسب ميزانيتك</span></a>
                     </div>
                     <Label>أنظمة التعاقد</Label>
                     <div className="kapp-choice">
