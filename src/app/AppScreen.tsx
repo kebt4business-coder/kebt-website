@@ -142,7 +142,6 @@ export function AppScreen() {
   }, []);
 
   const areaNum = Math.max(0, Number(area) || 0);
-  const greet = new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
 
   const go = (s: Screen) => () => setScreen(s);
   const activeTab: Screen = screen === 'book' ? 'book' : ['packages', 'pay', 'cash', 'inst'].includes(screen) ? 'packages' : 'home';
@@ -226,9 +225,7 @@ export function AppScreen() {
               {screen === 'home' && (
                 <>
                   <div className="kapp-banner">
-                    <div className="kapp-cover">
-                      <div className="kapp-greet"><b>{greet}</b></div>
-                    </div>
+                    <div className="kapp-cover" />
                     <div className="kapp-avatar"><img src={logoFull} alt="كارما KEBT" /></div>
                   </div>
                   <div className="kapp-id"><p>الكارما للأعمال الهندسية والتجارية</p></div>
