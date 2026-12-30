@@ -228,18 +228,14 @@ export function AppScreen() {
                     <div className="kapp-cover">
                       <div className="kapp-greet"><b>{greet}</b></div>
                     </div>
+                    <div className="kapp-avatar"><img src={logoFull} alt="كارما KEBT" /></div>
                   </div>
+                  <div className="kapp-id"><p>الكارما للأعمال الهندسية والتجارية</p></div>
                   <div className="kapp-pad kapp-home">
-                    <div className="kapp-logo-sq"><img src={logoFull} alt="كارما KEBT" /></div>
-                    <p className="kapp-tag">الكارما للأعمال الهندسية والتجارية</p>
                     <h2 className="kapp-h1">تشطيبات متكاملة بأعلى معايير الجودة والإتقان</h2>
                     <p className="kapp-serve">نخدم: التجمع الخامس • الشيخ زايد • 6 أكتوبر • حدائق أكتوبر • العاصمة الإدارية</p>
                     <p className="kapp-intro">ندرك أن عملية التشطيب قد تكون تجربة مرهقة ومكلفة؛ لذلك بنَينا في شركة الكارما (KEBT) نموذج عمل هندسي متكامل يضمن لك الشفافية التامة بدون مصاريف مخفية، الالتزام الصارم بمواعيد الاستلام، وباقات مرنة تبدأ من ٢٬٦٠٠ ج.م / م² مع تسهيلات تقسيط حقيقية.</p>
-                    <div className="kapp-grid3 kapp-pillars">
-                      <a className="kapp-pill kapp-pill--time" onClick={go('why')}><i className="ic">{I.clock(15)}</i><b>الالتزام بالمواعيد</b><span>تسليم في الموعد المحدد</span></a>
-                      <a className="kapp-pill kapp-pill--trans" onClick={go('why')}><i className="ic">{I.shield(15)}</i><b>الشفافية التامة</b><span>بدون أي مصاريف مخفية</span></a>
-                      <a className="kapp-pill kapp-pill--pay" onClick={go('why')}><i className="ic">{I.wallet(15)}</i><b>مرونة السداد</b><span>خطط دفع تناسب ميزانيتك</span></a>
-                    </div>
+                    <a className="kapp-strip" onClick={go('why')}>التزام بالمواعيد • شفافية تامة • مرونة في السداد</a>
                     <Label>أنظمة التعاقد</Label>
                     <div className="kapp-choice">
                       <a className="kapp-big" onClick={go('supervise')}>

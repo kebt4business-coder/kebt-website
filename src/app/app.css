@@ -20,8 +20,8 @@
 .kapp-greet{position:absolute;inset-inline:16px;top:12px;display:flex;align-items:flex-start;justify-content:space-between;color:#fff;}
 .kapp-greet b{font-family:var(--kufi);font-weight:600;font-size:11.5px;color:rgba(255,255,255,.85);padding-top:12px;}
 .kapp-greet svg{opacity:.9;}
-.kapp-avatar{position:absolute;bottom:-28px;right:20px;width:64px;height:64px;border-radius:999px;overflow:hidden;background:#fff;box-shadow:0 0 0 3px var(--sand);display:grid;place-items:center;}
-.kapp-avatar img{width:76%;height:76%;object-fit:contain;display:block;}
+.kapp-avatar{position:absolute;bottom:-28px;right:20px;width:64px;height:64px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 3px var(--sand);display:grid;place-items:center;padding:4px;}
+.kapp-avatar img{width:100%;height:100%;object-fit:contain;display:block;}
 .kapp-splash{position:absolute;inset:0;z-index:30;background:#fff;display:grid;place-items:center;animation:kapp-splash-out .4s ease 1.05s forwards;}
 .kapp-splash img{width:56%;max-width:210px;display:block;}
 @keyframes kapp-splash-out{to{opacity:0;visibility:hidden;}}
@@ -230,17 +230,7 @@
 
 .kapp-h1{margin:12px 0 0;font-family:var(--kufi);font-weight:700;font-size:12.5px;line-height:20px;color:var(--ink);text-align:right;}
 .kapp-serve{margin:6px 0 0;font-size:10.5px;line-height:17px;color:var(--faint);text-align:right;}
-.kapp-pillars{margin-top:10px;}
-.kapp-logo-sq{width:100%;max-width:260px;aspect-ratio:1/1;margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;padding:10px;overflow:hidden;}
-.kapp-logo-sq img{width:100%;height:100%;object-fit:contain;display:block;}
-.kapp-tag{margin:8px 0 0;text-align:center;font-family:var(--kufi);font-size:10.5px;line-height:17px;color:var(--muted);}
-.kapp-pill{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 9px 9px;border-radius:12px;background:var(--acc-bg2);border:1px solid var(--acc-bd);cursor:pointer;text-decoration:none;color:inherit;}
-.kapp-pill .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;margin-bottom:5px;background:var(--acc-bg);color:var(--acc);}
-.kapp-pill--time{--acc:#1F6F5C;--acc-bg:#E8F2EE;--acc-bg2:#F5FAF8;--acc-bd:rgba(31,111,92,.28);}
-.kapp-pill--trans{--acc:#CF4A2E;--acc-bg:#FBEBE7;--acc-bg2:#FDF6F4;--acc-bd:rgba(207,74,46,.28);}
-.kapp-pill--pay{--acc:#9C7420;--acc-bg:#F6EFDD;--acc-bg2:#FBF8EF;--acc-bd:rgba(156,116,32,.30);}
-.kapp-pill b{font-family:var(--kufi);font-size:10.5px;font-weight:700;line-height:16px;}
-.kapp-pill span{font-size:9.5px;line-height:14px;color:var(--muted);}
+.kapp-strip{display:block;margin:10px 0 0;font-family:var(--kufi);font-size:10.5px;line-height:18px;color:var(--muted);text-align:right;text-decoration:none;cursor:pointer;}
 .kapp-para{margin:0;font-size:11.5px;line-height:19px;color:var(--ink);text-align:right;}
 .kapp-bullets{margin:8px 0 0;padding:0;list-style:none;}
 .kapp-bullets li{position:relative;padding-right:13px;margin-top:6px;font-size:11px;line-height:18px;color:var(--muted);text-align:right;}
