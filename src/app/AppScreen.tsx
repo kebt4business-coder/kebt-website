@@ -198,6 +198,16 @@ const I = {
 
 type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why' | 'styles';
 
+const SCREENS: Screen[] = ['home', 'packages', 'pay', 'cash', 'inst', 'works', 'book', 'steps', 'contact', 'supervise', 'supform', 'why', 'styles'];
+
+// Deep links: /#packages (and the other screens) open straight on that screen,
+// so a link from the client app lands on the packages page instead of home.
+const screenFromHash = (): Screen => {
+  if (typeof window === 'undefined') return 'home';
+  const raw = window.location.hash.replace('#', '').split('?')[0];
+  return (SCREENS as string[]).includes(raw) ? (raw as Screen) : 'home';
+};
+
 const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }[] = [
   { id: 'home', label: 'الرئيسية', icon: I.home },
   { id: 'packages', label: 'الباقات', icon: I.layers },
@@ -217,7 +227,7 @@ const Label = ({ children }: { children: React.ReactNode }) => (
 );
 
 export function AppScreen() {
-  const [screen, setScreen] = useState<Screen>('home');
+  const [screen, setScreen] = useState<Screen>(screenFromHash);
   const [selPkg, setSelPkg] = useState('basic');
   const [sup, setSup] = useState({ name: '', phone: '', area: '', region: '', need: '' });
   const [payFrom, setPayFrom] = useState<Screen>('packages');
@@ -230,6 +240,12 @@ export function AppScreen() {
   useEffect(() => {
     const t = setTimeout(() => setBooting(false), 1450);
     return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => setScreen(screenFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   const areaNum = Math.max(0, Number(area) || 0);
