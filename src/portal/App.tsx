@@ -759,6 +759,13 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     <button className="kb-iconbtn kb-avatarbtn" onClick={() => setTab('me')} title="بياناتي" aria-label="بياناتي">
                         {client.name.trim().charAt(0) || '؟'}
                     </button>
+                    <button className="kb-iconbtn kb-chatbtn" onClick={() => setTab('chat')} title="المحادثة" aria-label="المحادثة">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+                            <path d="M4 14h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
+                            <path d="M20 14h-2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1z" />
+                        </svg>
+                    </button>
                     <button className="kb-iconbtn kb-logoutbtn" onClick={onLogout} title="خروج من الحساب">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
@@ -779,7 +786,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         ['payments', 'المدفوعات'],
                         ['photos', 'صور التنفيذ'],
                         ['docs', 'العقود'],
-                        ['chat', 'المحادثة'],
+
                     ] as [Tab, string][]
                 ).map(([id, label]) => (
                     <button key={id} className={'kb-tab' + (tab === id ? ' on' : '')} onClick={() => setTab(id)}>

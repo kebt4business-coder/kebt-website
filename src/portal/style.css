@@ -493,3 +493,9 @@ textarea.kb-input { resize: none; }
   display: flex; align-items: center; justify-content: center; border: 0; cursor: pointer; padding: 0; }
 .kb-avatarbtn:active { background: #2a2a2a; }
 .kb-cheadacts { display: flex; align-items: center; gap: 8px; }
+.kb-chatbtn { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #0A0A0A; border: 1px solid #DED3BF;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.kb-chatbtn:active { background: #F3ECE0; }
+/* sticky needs a plain block container: the dashboard grid breaks it */
+.kapp-accountbody .kb-client { display: block; }
+.kapp-accountbody .kb-client > * { margin-bottom: 12px; }
