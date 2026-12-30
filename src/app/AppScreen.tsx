@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import logoFull from './photos/logo-full.png';
 import logoTrans from './photos/logo-transparent.png';
+import conceptLivingModern from './photos/concept-living-modern.jpg';
+import conceptLivingMinimal from './photos/concept-living-minimal.jpg';
+import conceptBedroomModern from './photos/concept-bedroom-modern.jpg';
 
 const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
@@ -10,6 +13,12 @@ const greet = (name: string, phone: string) => `السلام عليكم شركة
 const GREET_PLAIN = 'السلام عليكم شركة الكارما (KEBT)، أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة';
 const FB = 'https://www.facebook.com/elkarma.kebt';
 const MSG = 'https://m.me/elkarma.kebt';
+// Design concepts, not real projects: shown on «أعمالنا» above the real-work placeholder.
+const CONCEPTS = [
+  { src: conceptLivingModern, cap: 'الصالة — مودرن', alt: 'تصور تصميمي لصالة مودرن' },
+  { src: conceptLivingMinimal, cap: 'الصالة — مينيمال', alt: 'تصور تصميمي لصالة مينيمال' },
+  { src: conceptBedroomModern, cap: 'غرفة النوم — مودرن', alt: 'تصور تصميمي لغرفة نوم مودرن' },
+];
 
 const money = (n: number) => n.toLocaleString('en-US');
 const BUILD = ((import.meta as any).env?.VITE_BUILD as string) || '2026.12';
@@ -516,8 +525,18 @@ export function AppScreen() {
               {screen === 'works' && (
                 <>
                   <Head title="أعمالنا" onBack={go('home')} />
-                  <div className="kapp-pad" style={{ paddingTop: 16 }}>
-                    <div className="kapp-empty">
+                  <div className="kapp-pad" style={{ paddingTop: 0 }}>
+                    <Label>تصورات تصميمية</Label>
+                    <div className="kapp-concepts">
+                      {CONCEPTS.map((c) => (
+                        <figure className="kapp-concept" key={c.cap}>
+                          <img src={c.src} alt={c.alt} />
+                          <figcaption>{c.cap}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                    <p className="kapp-concept-note">تصورات تصميمية لأنماط التشطيب — ليست مشاريع منفذة.</p>
+                    <div className="kapp-empty" style={{ marginTop: 18 }}>
                       <span className="ic">{I.image(20)}</span>
                       <b>صور المشاريع لم تُضف بعد</b>
                       <p>لم تُرفع صور من أعمالنا حتى الآن، ولا نعرض صورًا من أعمال جهات أخرى. تُعرض صور وحداتنا هنا فور توفرها.</p>
