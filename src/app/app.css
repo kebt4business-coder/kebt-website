@@ -293,3 +293,103 @@
 .kapp-ba--strip .kapp-ba-tag{top:8px;padding:3px 9px;font-size:10px;line-height:15px;}
 .kapp-ba--strip .kapp-ba-hint{bottom:8px;padding:4px 10px;font-size:10px;line-height:15px;}
 .kapp-ba--strip .kapp-ba-img{object-position:center 58%;}
+
+/* desktop top bar (hidden on phones) */
+.kweb-bar{display:none;}
+.kweb-in{max-width:1200px;margin:0 auto;padding:13px 40px;display:flex;align-items:center;gap:26px;}
+.kweb-logo{cursor:pointer;display:block;flex:none;}
+.kweb-logo img{height:56px;width:auto;display:block;}
+.kweb-nav{display:flex;align-items:center;gap:22px;margin-inline-start:auto;}
+.kweb-nav a{font-family:var(--kufi);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;padding:7px 2px;border-bottom:2px solid transparent;}
+.kweb-nav a:hover{color:var(--ink);}
+.kweb-nav a.on{color:var(--ink);border-bottom-color:var(--ink);}
+.kweb-cta{display:flex;align-items:center;gap:8px;background-image:var(--btn-grad);color:#fff;border-radius:12px;padding:11px 18px;
+  font-size:13px;font-weight:600;text-decoration:none;flex:none;}
+
+/* ---------- desktop / web layout ----------
+   The same screens, laid out as a full-width web page. Phones keep the app frame. */
+@media (min-width:1000px){
+  html,body{background:var(--sand);}
+  .kapp-shell{display:block;height:auto;min-height:100vh;overflow:visible;}
+  .kapp-shell .kapp{max-width:none;width:100%;height:auto;min-height:100vh;display:block;overflow:visible;border:0;border-radius:0;}
+  .kapp-body{display:block;}
+  .kapp-fill{display:block;}
+  .kweb-bar{display:block;position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--hair);}
+  .kapp-brand{display:none;}
+  .kapp-tabs{display:none;}
+  .kapp-foot{position:static;background:transparent;max-width:1200px;margin:0 auto;padding:0 40px 40px;}
+  .kapp-foot-btn{max-width:420px;margin:0 auto;}
+
+  /* content column */
+  .kapp-pad{max-width:1200px;margin:0 auto;padding:0 40px 60px;}
+  .kapp-home{padding-bottom:60px;}
+
+  /* inner-screen header becomes a page title */
+  .kapp-head{position:static;background:none;color:var(--ink);border:0;box-shadow:none;
+    max-width:1200px;margin:0 auto;padding:26px 40px 6px;width:100%;}
+  .kapp-head h1{font-size:26px;line-height:40px;color:var(--ink);}
+  .kapp-back{width:38px;height:38px;background:var(--chip);color:var(--ink);border-color:var(--line);}
+  .kapp-head .slot{width:38px;}
+
+  /* home */
+  .kapp-h1{font-size:32px;line-height:52px;margin-top:38px;max-width:940px;}
+  .kapp-intro{font-size:14px;line-height:26px;max-width:860px;}
+  .kapp-ba--strip{aspect-ratio:3.5/1;margin-top:24px;border-radius:18px;}
+  .kapp-label{margin:36px 0 14px;}
+  .kapp-label span{font-size:13px;line-height:22px;}
+  .kapp-choice{gap:16px;}
+  .kapp-big{min-height:150px;padding:22px 20px;border-radius:18px;}
+  .kapp-big .ic{width:38px;height:38px;border-radius:12px;}
+  .kapp-big b{font-size:16px;line-height:26px;}
+  .kapp-big span{font-size:12px;line-height:20px;}
+  .kapp-grid2{grid-template-columns:repeat(4,1fr);gap:12px;}
+  .kapp-t2{min-height:62px;padding:0 16px;border-radius:16px;gap:10px;}
+  .kapp-t2 b{font-size:14px;}
+  .kapp-grid2 .kapp-t2.wide{grid-column:span 2;}
+  .kapp-note{font-size:12px;line-height:20px;}
+  .kapp-home > .kapp-btn--ink{max-width:420px;margin:30px auto 0 !important;}
+  .kapp-pad > .kapp-btn--ink{max-width:420px;margin:26px auto 0 !important;}
+
+  /* styles + concepts become grids */
+  .kapp-stack{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .kapp-concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .kapp-style{padding:14px 14px 16px;display:flex;flex-direction:column;}
+  .kapp-style .kapp-btn{margin-top:auto;}
+  .kapp-style-pkg{margin-bottom:12px;}
+  .kapp-style-name{font-size:15px;line-height:24px;}
+  .kapp-style-line{font-size:12px;line-height:20px;}
+  .kapp-style-pkg{font-size:11px;line-height:18px;}
+  .kapp-concept figcaption{font-size:12px;line-height:19px;}
+
+  /* cards, rows, forms */
+  .kapp-card{padding:20px;}
+  .kapp-rows{max-width:860px;margin:0 auto;}
+  .kapp-row{padding:15px 18px;}
+  .kapp-row span{font-size:13px;}
+  .kapp-row b{font-size:14px;}
+  .kapp-para{font-size:13px;line-height:24px;}
+  .kapp-bullets li{font-size:13px;line-height:24px;}
+  .kapp-lead{font-size:13px;line-height:23px;max-width:860px;}
+  .kapp-empty{max-width:860px;margin:0 auto;}
+  .kapp-empty b{font-size:15px;}
+  .kapp-empty p{font-size:13px;line-height:24px;}
+
+  /* packages */
+  .kapp-pkgsel{position:static;max-width:1200px;margin:0 auto;padding:8px 40px 0;justify-content:flex-start;}
+  .kapp-pk{min-width:140px;}
+  .kapp-pkgd{max-width:900px;margin:0 auto;}
+  .kapp-name h3{font-size:16px;}
+  .kapp-pkg-ideal,.kapp-pkg-incl{font-size:12px;line-height:20px;}
+  .kapp-items li{font-size:12px;line-height:20px;}
+
+  /* steps / why / supervise text */
+  .kapp-step h4{font-size:14px;}
+  .kapp-step p{font-size:12.5px;line-height:22px;}
+  .kapp-quote{font-size:13px;line-height:24px;}
+  .kapp-fee-line{font-size:13px;line-height:22px;}
+
+  /* calculator */
+  .kapp-calcrow span{font-size:13px;}
+  .kapp-calcrow b{font-size:15px;}
+  .kapp-inst-field label{font-size:12px;}
+}

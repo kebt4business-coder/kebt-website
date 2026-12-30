@@ -300,6 +300,18 @@ export function AppScreen() {
             {booting && (
               <div className="kapp-splash"><img src={logoFull} alt="كارما KEBT" /></div>
             )}
+            {/* Desktop-only top bar: the phone app keeps its own header and tab bar. */}
+            <div className="kweb-bar">
+              <div className="kweb-in">
+                <a className="kweb-logo" onClick={go('home')} aria-label="كارما KEBT"><img src={logoTrans} alt="كارما KEBT" /></a>
+                <nav className="kweb-nav" aria-label="تنقل الموقع">
+                  {([['home', 'الرئيسية'], ['styles', 'الطرز'], ['packages', 'الباقات'], ['works', 'أعمالنا'], ['steps', 'مراحل التنفيذ'], ['contact', 'اتصل بنا']] as [Screen, string][]).map(([id, label]) => (
+                    <a key={id} className={screen === id ? 'on' : ''} onClick={go(id)}>{label}</a>
+                  ))}
+                </nav>
+                <a className="kweb-cta" href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل على واتساب</a>
+              </div>
+            </div>
             <div className="kapp-body">
               {screen === 'home' && (
                 <>
