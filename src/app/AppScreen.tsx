@@ -10,6 +10,7 @@ import styleNeoclassic from './photos/style-neoclassic.jpg';
 import styleFarmhouse from './photos/style-farmhouse.jpg';
 import styleIndustrial from './photos/style-industrial.jpg';
 import { BeforeAfter } from './BeforeAfter';
+import { HeroAnim } from './HeroAnim';
 
 type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -360,6 +361,8 @@ export function AppScreen() {
               {screen === 'home' && (
                 <>
                   <div className="kapp-brand">
+                    <HeroAnim />
+                    <span className="ha-veil" />
                     <img src={logoTrans} alt="كارما KEBT" />
                   </div>
                   <div className="kapp-pad kapp-home">
@@ -381,6 +384,7 @@ export function AppScreen() {
                       </a>
                     </div>
                     <Label>خدمات</Label>
+                    <p className="kapp-note" style={{ marginTop: 0, marginBottom: 8 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
                     <div className="kapp-grid2">
                       <a className="kapp-t2" onClick={go('styles')}><span className="ic">{I.styles(15)}</span><b>الطرز</b></a>
                       <a className="kapp-t2" onClick={go('book')}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
@@ -391,8 +395,6 @@ export function AppScreen() {
                       <a className="kapp-t2 wide" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                       <InstallBtn cls="kapp-t2 wide" tile />
                     </div>
-                    <p className="kapp-note" style={{ marginTop: 8 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 10 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                   </div>
                 </>
               )}
