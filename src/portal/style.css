@@ -548,3 +548,17 @@ textarea.kb-input { resize: none; }
 .kb-skelcard { border: 1px solid #EFE9DC; border-radius: 14px; padding: 14px; display: grid; gap: 10px; background: #fff; }
 @keyframes kbShim { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .kapp-accountskel { padding: 14px 14px 0; background: #FFFDF8; }
+/* overview: pinned summary strip, plain payment notice, two cards per row */
+.kapp-accountbody .kb-ovsum { display: flex; align-items: center; gap: 8px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #EFE9DC; flex-wrap: wrap; }
+.kapp-accountbody .kb-ovsum > b { font-size: 11.5px; }
+.kapp-accountbody .kb-ovsumrows { display: flex; gap: 6px; flex-wrap: wrap; }
+.kapp-accountbody .kb-ovsumrows i { font-style: normal; font-size: 10.5px; background: #F6F1E6; border: 1px solid #EAE2D0; color: #4A4438; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.kapp-accountbody .kb-alertplain { margin: 0 0 10px; font-size: 11.5px; line-height: 1.6; }
+.kapp-accountbody .kb-cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.kapp-accountbody .kb-cgrid .kb-cbox { padding: 10px; }
+.kapp-accountbody .kb-cgrid .kb-cbox h3 { font-size: 11.5px; margin-bottom: 6px; }
+.kapp-accountbody .kb-cgrid .kb-drow { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; padding: 3px 0; }
+.kapp-accountbody .kb-cgrid .kb-drow span { opacity: .65; }
+.kapp-accountbody .kb-cgrid .kb-drow b { font-size: 10.5px; text-align: left; }
+.kapp-accountbody .kb-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.kapp-accountbody .kb-quick button { font-size: 10.5px; padding: 8px 4px; }

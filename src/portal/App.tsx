@@ -869,15 +869,27 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                             </div>
                         ))}
                     </div>
-                    {waiting ? (
-                        <div className="kb-alert kb-alertstick">
-                            <b>مطلوب منك دفعة:</b> {waiting.title} — {fmt(waiting.amount)} ج. ارفع صورة الإيصال من تاب المدفوعات.
-                            <button className="kb-linkbtn" onClick={() => setTab('payments')}>
-                                روح للمدفوعات
-                            </button>
-                        </div>
-                    ) : null}
+                    <div className="kb-ovsum">
+                        <b>نظرة عامة</b>
+                        {project ? (
+                            <span className="kb-ovsumrows">
+                                <i>الإجمالي {fmt(project.total)}</i>
+                                <i>المدفوع {fmt(paid)}</i>
+                                <i>الباقي {fmt(Math.max(0, project.total - paid))}</i>
+                            </span>
+                        ) : (
+                            <span className="kb-ovsumrows"><i>لسه مفيش مشروع</i></span>
+                        )}
+                    </div>
                 </div>
+                {waiting ? (
+                    <div className="kb-alert kb-alertplain">
+                        <b>مطلوب منك دفعة:</b> {waiting.title} — {fmt(waiting.amount)} ج. ارفع صورة الإيصال من تاب المدفوعات.
+                        <button className="kb-linkbtn" onClick={() => setTab('payments')}>
+                            روح للمدفوعات
+                        </button>
+                    </div>
+                ) : null}
                 <div className="kb-ccard">
                     <div className="kb-cgrid">
                         <div className="kb-cbox">
