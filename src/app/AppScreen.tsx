@@ -7,7 +7,6 @@ import conceptBedroomModern from './photos/concept-bedroom-modern.jpg';
 import styleModern from './photos/style-modern.jpg';
 import styleMinimal from './photos/style-minimal.jpg';
 import styleNeoclassic from './photos/style-neoclassic.jpg';
-import styleClassic from './photos/style-classic.jpg';
 import styleFarmhouse from './photos/style-farmhouse.jpg';
 import styleIndustrial from './photos/style-industrial.jpg';
 
@@ -34,10 +33,6 @@ const STYLES = [
   { id: 'neoclassic', name: 'نيو كلاسيك', img: styleNeoclassic,
     def: 'كرانيش وتفاصيل جبس بورد، ألوان فاتحة ولمسات ذهبية هادئة.',
     who: 'يناسب من يريد فخامة دون ثقل الكلاسيك.',
-    pkgs: 'يناسب جولد ودايموند.' },
-  { id: 'classic', name: 'كلاسيك', img: styleClassic,
-    def: 'خشب غامق وكرانيش وتفاصيل نجارة غنية.',
-    who: 'يناسب المساحات الكبيرة.',
     pkgs: 'يناسب جولد ودايموند.' },
   { id: 'farmhouse', name: 'فارم هاوس', img: styleFarmhouse,
     def: 'خشب طبيعي وألوان ترابية ودفء في الملمس.',
