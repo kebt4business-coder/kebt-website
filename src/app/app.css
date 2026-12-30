@@ -10,7 +10,7 @@
 .kapp{position:relative;width:100%;max-width:390px;margin:0 auto;background:var(--sand);border:1px solid #E7E3DB;border-radius:26px;overflow:hidden;font-family:var(--sans);color:var(--ink);}
 .kapp *{box-sizing:border-box;}
 .kapp-body{display:flex;flex-direction:column;}
-.kapp-pad{padding:0 20px 24px;}
+.kapp-pad{padding:0 20px 18px;}
 .kapp-home,.kapp-fill{flex:1;display:flex;flex-direction:column;}
 .kapp-home{padding-bottom:8px;}
 
@@ -22,7 +22,7 @@
 /* section label */
 .kapp-label{display:flex;align-items:center;gap:8px;margin:16px 0 8px;}
 .kapp-label:first-child{margin-top:20px;}
-.kapp-home .kapp-label{margin-top:12px;margin-bottom:6px;}
+.kapp-home .kapp-label{margin-top:9px;margin-bottom:6px;}
 .kapp-home .kapp-choice + .kapp-label{margin-top:12px;}
 .kapp-label span{font-family:var(--kufi);font-weight:700;font-size:11.5px;line-height:18px;color:var(--muted);white-space:nowrap;}
 .kapp-label i{flex:1;height:1px;background:var(--hair);}
@@ -34,7 +34,7 @@
 .kapp-t4 .ic{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--chip);color:var(--ink);flex:none;}
 .kapp-t4.dark .ic{background:#000;color:#fff;}
 .kapp-t4 b{font-family:var(--kufi);font-weight:700;font-size:10px;line-height:15px;text-align:center;max-width:100%;}
-.kapp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.kapp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
 .kapp-t2{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;border-radius:14px;background:#fff;
   box-shadow:var(--shadow-card);border:1px solid var(--line);cursor:pointer;text-decoration:none;color:inherit;}
 .kapp-t2 .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--chip);flex:none;}
@@ -239,11 +239,11 @@
 .kapp-calcrow.big b{font-size:19px;}
 .kapp-pkgsel--in{position:static;padding:0;background:transparent;gap:5px;}
 
-.kapp-brand{position:relative;display:flex;justify-content:center;background:#fff;padding:7px 20px 9px;border-bottom:1px solid var(--hair);}
+.kapp-brand{position:relative;display:flex;justify-content:center;background:#fff;padding:4px 20px 6px;border-bottom:1px solid var(--hair);}
 .kapp-brand img{width:56px;height:48px;object-fit:contain;display:block;}
 .kapp-install{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-family:var(--kufi);font-weight:700;font-size:10.5px;line-height:1;cursor:pointer;white-space:nowrap;}
 .kapp-install svg{width:13px;height:13px;flex:none;}
-.kapp-h1{margin:14px 0 0;font-family:var(--kufi);font-weight:700;font-size:12.5px;line-height:18px;color:var(--ink);text-align:right;}
+.kapp-h1{margin:11px 0 0;font-family:var(--kufi);font-weight:700;font-size:12.5px;line-height:18px;color:var(--ink);text-align:right;}
 .kapp-serve{margin:6px 0 0;font-size:10.5px;line-height:17px;color:var(--faint);text-align:right;}
 .kapp-para{margin:0;font-size:11.5px;line-height:19px;color:var(--ink);text-align:right;}
 .kapp-bullets{margin:8px 0 0;padding:0;list-style:none;}
@@ -251,7 +251,7 @@
 .kapp-bullets li:before{content:'•';position:absolute;right:0;top:0;color:var(--ink);}
 .kapp-quote{margin-top:12px;padding:13px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);border-right:3px solid var(--ink);font-size:11.5px;line-height:20px;color:var(--ink);text-align:right;}
 .kapp-pkg-incl{margin:8px 0 0;font-size:10.5px;line-height:16px;color:var(--muted);text-align:right;}
-.kapp-intro{margin:6px 0 0;font-size:10.5px;line-height:16px;color:var(--muted);text-align:right;font-weight:400;}
+.kapp-intro{margin:4px 0 0;font-size:10.5px;line-height:16px;color:var(--muted);text-align:right;font-weight:400;}
 .kapp-lead{margin:0 0 12px;font-size:12px;line-height:20px;color:var(--ink);text-align:right;}
 .kapp-subnote{margin:-4px 0 12px;font-size:11px;line-height:17px;color:var(--faint);text-align:right;}
 .kapp-why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);border-right:3px solid var(--ink);}
@@ -287,10 +287,10 @@
   background:rgba(17,17,17,.62);color:#fff;font-family:var(--kufi);font-weight:700;font-size:10.5px;line-height:16px;
   pointer-events:none;transition:opacity .35s ease;}
 .kapp-ba-hint.is-hidden{opacity:0;}
-.kapp-ba-note{margin:10px 0 0;font-size:10.5px;line-height:17px;color:var(--faint);text-align:center;}
+.kapp-ba-note{margin:7px 0 0;font-size:10.5px;line-height:17px;color:var(--faint);text-align:center;}
 
 /* compact strip version (home) */
-.kapp-ba--strip{aspect-ratio:2.9/1;border-radius:14px;margin-top:12px;}
+.kapp-ba--strip{aspect-ratio:3.15/1;border-radius:14px;margin-top:10px;}
 .kapp-ba--strip .kapp-ba-grip{width:34px;height:34px;margin-left:-17px;}
 .kapp-ba--strip .kapp-ba-tag{top:8px;padding:3px 9px;font-size:10px;line-height:15px;}
 .kapp-ba--strip .kapp-ba-hint{bottom:8px;padding:4px 10px;font-size:10px;line-height:15px;}
@@ -351,7 +351,7 @@
   .kapp-grid2{grid-template-columns:repeat(4,1fr);gap:12px;}
   .kapp-t2{min-height:62px;padding:0 16px;border-radius:16px;gap:10px;}
   .kapp-t2 b{font-size:14px;}
-  .kapp-grid2 .kapp-t2.wide{grid-column:span 2;}
+  .kapp-grid2 .kapp-t2.wide{grid-column:1/-1;}
   .kapp-note{font-size:12px;line-height:20px;}
   .kapp-home > .kapp-btn--ink{max-width:420px;margin:30px auto 0 !important;}
   .kapp-pad > .kapp-btn--ink{max-width:420px;margin:26px auto 0 !important;}
@@ -398,4 +398,9 @@
   .kapp-calcrow span{font-size:13px;}
   .kapp-calcrow b{font-size:15px;}
   .kapp-inst-field label{font-size:12px;}
+}
+
+/* the three full-width rows at the end of the home grid: a touch shorter so home stays one screen */
+@media (max-width:999px){
+  .kapp-grid2 .kapp-t2.wide{min-height:36px;}
 }

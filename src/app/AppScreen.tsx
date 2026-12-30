@@ -388,8 +388,8 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('book')}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
                       <a className="kapp-t2" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
                       <a className="kapp-t2" onClick={go('works')}><span className="ic">{I.image(15)}</span><b>أعمالنا</b></a>
-                      <a className="kapp-t2" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
-                      <a className="kapp-t2" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
+                      <a className="kapp-t2 wide" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
+                      <a className="kapp-t2 wide" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
                       <a className="kapp-t2 wide" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                     </div>
                     <p className="kapp-note" style={{ marginTop: 8 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
