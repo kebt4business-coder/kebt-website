@@ -186,6 +186,7 @@ const I = {
   chev: () => <S s={16} d={<path d="m6 9 6 6 6-6" />} />,
   chevL: (s?: number) => <S s={s} d={<path d="m14 6-6 6 6 6" />} />,
   home: (s?: number) => <S s={s} d={<><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" /></>} />,
+  user: (s?: number) => <S s={s} d={<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" /></>} />,
   build: (s?: number) => <S s={s} d={<><path d="M3 21h18" /><path d="M6 21V9l6-5 6 5v12" /><path d="M10 21v-5h4v5" /></>} />,
   bell: () => <S s={18} d={<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></>} />,
   styles: (s?: number) => <S s={s} d={<><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2c1.2 0 1.9-.8 1.9-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.8-1.6 1.7-1.6h1.4c2.1 0 3.6-1.6 3.6-3.6 0-3.9-3.4-7.9-7.6-7.9Z" /><circle cx="8.2" cy="9.4" r=".9" /><circle cx="12" cy="7.4" r=".9" /><circle cx="15.7" cy="9.6" r=".9" /></>} />,
@@ -764,6 +765,10 @@ export function AppScreen() {
                   <span>{t.label}</span>
                 </button>
               ))}
+              <a className="kapp-tab" href="/app/">
+                <span className="ic">{I.user(17)}</span>
+                <span>حسابي</span>
+              </a>
             </nav>
             </div>
       </div>
