@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/management",
+      "destination": "/management/index.html"
+    },
+    {
+      "source": "/((?!management(?:/|$)).*)",
+      "destination": "/index.html"
+    }
   ]
 }
