@@ -535,3 +535,4 @@ textarea.kb-input { resize: none; }
 .kapp-accountbody .kb-stickybar .kb-tstep { font-size: 10px; gap: 4px; }
 .kapp-accountbody .kb-stickybar .kb-tdot { width: 18px; height: 18px; font-size: 9px; }
 .kapp-accountbody .kb-stickybar .kb-alert { font-size: 11px; line-height: 1.5; padding: 6px 8px; margin-top: 6px; }
+.kapp-accountbody .kb-pinhead .kb-tab { width: auto; min-width: 0; }
