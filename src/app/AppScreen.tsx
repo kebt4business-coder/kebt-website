@@ -254,7 +254,7 @@ export function AppScreen() {
                       <a className="kapp-t2" onClick={go('contact')}><span className="ic">{I.phone(15)}</span><b>اتصل بنا</b></a>
                     </div>
                     <p className="kapp-note" style={{ marginTop: 35 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 26 }} href={WA} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                   </div>
                 </>
               )}
