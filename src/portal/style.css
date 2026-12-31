@@ -574,3 +574,5 @@ textarea.kb-input { resize: none; }
 .kapp-accountbody .kb-stickybar .kb-track { overflow-x: auto; scrollbar-width: none; }
 .kapp-accountbody .kb-stickybar .kb-track::-webkit-scrollbar { display: none; }
 .kapp-accountbody .kb-stickybar .kb-tstep { white-space: nowrap; }
+.kapp-accountbody .kb-stickybar .kb-track { flex-wrap: nowrap; justify-content: flex-start; }
+.kapp-accountbody .kb-stickybar .kb-tstep { flex: 0 0 auto; }
