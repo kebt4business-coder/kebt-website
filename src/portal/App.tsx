@@ -19,6 +19,13 @@ const CLOUD = readCloudCfg();
 
 /* a request that reached the «كلمة السر» step but was never finished: it lives only
    in this browser until the password is set, so nothing lands on the board meanwhile */
+/* رقم الطلب بيتحسب من رقم الحساب نفسه، فمش بيتكرر بين عميلين ومش بيتغير */
+const reqNoOf = (c: { id: string; no?: number }) => {
+    if (c.no) return c.no;
+    let h = 7;
+    for (let i = 0; i < c.id.length; i++) h = (h * 131 + c.id.charCodeAt(i)) % 900000;
+    return 100000 + h;
+};
 const PENDING_LS = 'kb-sup-pending';
 const PENDING_DAYS = 30;
 type PendingReq = { name: string; phone: string; size: string; region: string; need: string; items: string[]; no?: number; at: number };
@@ -506,7 +513,6 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                 id: clientId, name: f.name.trim(), phone, area: f.area, unit: f.unit,
                 size: Number(f.size), packageId: f.packageId, notes: f.notes.trim(),
                 status: 'new', createdAt: Date.now(), payment: f.payment, contractType: f.contractType, unitState: f.unitState,
-                no,
             });
         });
         /* nothing goes to the server before the password step: the request waits here,
@@ -604,7 +610,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                     <p className="kb-donesub">
                         بياناتك جاهزة — حدد كلمة سر دلوقتي وطلبك يتسجل عند فريق كارما في نفس اللحظة، وتقدر تتابعه من حسابك في أي وقت.
                     </p>
-                    <div className="kb-ref">رقم الطلب {fmt(done.no)}</div>
+                    <div className="kb-ref">رقم طلبك هيظهر في حسابك بعد الخطوة دي</div>
                     <p className="kb-micro" style={{ marginTop: 2 }}>طلبك لسه مش متسجل — محتاج كلمة السر. لو قفلت الصفحة قبل كده، بياناتك محفوظة هنا وهتلاقي الخطوة دي مستنياك.</p>
                     <div className="kb-passcard">
                         <label className="kb-label">كلمة السر بتاعتك (لازم تكملها عشان الطلب يتسجل)</label>
@@ -982,17 +988,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         const el = threadRef.current;
         if (el) el.scrollTop = el.scrollHeight;
     }, [tab, msgs.length]);
-
-    /* every request gets a fixed number the client can quote, kept with the account */
-    useEffect(() => {
-        if (client.no) return;
-        update((d) => {
-            const row = d.clients.find((c) => c.id === client.id);
-            if (!row || row.no) return;
-            d.requestNo = (d.requestNo || 0) + 1;
-            row.no = d.requestNo;
-        });
-    }, [client.id, client.no]);
 
     const sendMsg = () => {
         if (!msg.trim()) return;
@@ -1418,7 +1413,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     <div className="kb-thread kb-threadbig" ref={threadRef}>
                         {hasRequest ? (
                             <div className="kb-bub req">
-                                <b className="kb-reqtitle">طلبك رقم {fmt(client.no || db.requestNo)}</b>
+                                <b className="kb-reqtitle">طلبك رقم {fmt(reqNoOf(client))}</b>
                                 <div className="kb-reqline">{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط 15%' : pkgOf(client.packageId).name}</div>
                                 <div className="kb-reqline">{client.unit} · {client.size} م² · {client.area}</div>
                                 {client.unitState && client.unitState.length ? <div className="kb-reqline">حالة الوحدة الآن: {client.unitState.join(' · ')}</div> : null}
