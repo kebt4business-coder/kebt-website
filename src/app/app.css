@@ -137,7 +137,7 @@
 
 /* pinned footer: screen CTA + tab bar */
 .kapp-foot{position:sticky;bottom:0;z-index:20;background:var(--sand);}
-.kapp-foot-btn{margin:0 14px 8px;width:auto;}
+.kapp-foot-btn{margin:0 14px 8px;width:calc(100% - 28px);max-width:calc(100% - 28px);}
 .kapp-foot .kapp-tabs{position:static;}
 
 /* empty state */
