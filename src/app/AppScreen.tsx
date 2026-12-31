@@ -471,7 +471,7 @@ export function AppScreen() {
                     </div>
                     <p className="kapp-fee-line">مناسب لـ: أصحاب الفيلات والمساحات الكبيرة والوحدات التجارية ذات المواصفات الخاصة والتصاميم المخصصة</p>
                     <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={go('supform')}>طلب معاينة وإعداد مقايسة بنسبة <bdi dir="ltr">15%</bdi></a>
-                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة على واتساب.</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة من حسابك.</p>
                   </div>
                 </>
               )}
@@ -635,7 +635,7 @@ export function AppScreen() {
                 <>
                   <Head title="أنظمة الدفع" onBack={go(payFrom)} />
                   <div className="kapp-pad kapp-fill" style={{ paddingTop: 14 }}>
-                    <p className="kapp-lead">اختر نظام الدفع لعرض التكلفة، ثم أرسل الطلب على واتساب.</p>
+                    <p className="kapp-lead">اختر نظام الدفع لعرض التكلفة، ثم اطلب من حسابك.</p>
                     <a className="kapp-paybig" onClick={go('cash')}>
                       <span className="ic">{I.wallet(17)}</span>
                       <b>نظام الكاش</b>
@@ -666,7 +666,7 @@ export function AppScreen() {
                     </div>
                     <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
                     <CalcContact />
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'سيُفتح واتساب والبيانات جاهزة، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف مطلوبان لإرسال الطلب.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'الخطوة الجاية: اطلب وهنفتحلك حساب باسمك ورقمك، وبعدها تكمل مع المسؤول في الشات.' : 'الاسم ورقم الهاتف مطلوبان قبل الطلب.'}</p>
                   </div>
                 </>
               )}
@@ -705,7 +705,7 @@ export function AppScreen() {
                     </div>
                     <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
                     <CalcContact />
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'سيُفتح واتساب والبيانات جاهزة، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف مطلوبان لإرسال الطلب.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'الخطوة الجاية: اطلب وهنفتحلك حساب باسمك ورقمك، وبعدها تكمل مع المسؤول في الشات.' : 'الاسم ورقم الهاتف مطلوبان قبل الطلب.'}</p>
                   </div>
                 </>
               )}
