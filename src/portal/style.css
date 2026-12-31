@@ -741,3 +741,7 @@ textarea.kb-input { resize: none; }
 .kb-composer { border: 1px solid #0A0A0A; }
 .kb-chathead { border-bottom: 1px solid #0A0A0A; padding-bottom: 8px; }
 .kb-bub + .kb-bub { border-top: 1px solid rgba(10,10,10,.55); padding-top: 9px; }
+
+/* خطوط الشات أسود واضح (2px) */
+.kb-thread, .kb-threadbig { border: 2px solid #0A0A0A; }
+.kb-composer { border: 2px solid #0A0A0A; }
