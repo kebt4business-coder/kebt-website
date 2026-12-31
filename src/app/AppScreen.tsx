@@ -55,15 +55,11 @@ function InstallBtn({ cls, tile }: { cls: string; tile?: boolean }) {
   );
 }
 
-const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
-const EMAIL = 'kebt4business@gmail.com';
 // One greeting line for every WhatsApp message the app sends.
 const greet = (name: string, phone: string) => `السلام عليكم شركة الكارما (KEBT)، أنا ${name} — ${phone}`;
 const GREET_PLAIN = 'السلام عليكم شركة الكارما (KEBT)، أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة';
 const GREET_ONLY = 'السلام عليكم شركة الكارما (KEBT)';
-const FB = 'https://www.facebook.com/elkarma.kebt';
-const MSG = 'https://m.me/elkarma.kebt';
 // Design concepts, not real projects: shown on «أعمالنا» above the real-work placeholder.
 // The six finishing styles shown on «الطرز». Design concepts, not executed projects.
 const STYLES = [
@@ -318,27 +314,6 @@ export function AppScreen() {
   const interest = Math.round(rest * 0.24 * (months / 12));
   const restAfter = rest + interest;
   const monthly = months > 0 ? Math.round(restAfter / months) : 0;
-  const cashMsg = [
-    calcGreet,
-    '',
-    pkg.name,
-    'نوع الدفع: نقدي',
-    `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
-    `سعر المتر: ${money(pkg.price)} ج.م`,
-    `الإجمالي: ${money(ptotal)} ج.م`,
-  ].join('\n');
-  const instMsg = [
-    calcGreet,
-    '',
-    pkg.name,
-    'نوع الدفع: تقسيط',
-    `المساحة: ${basis} م²${areaNum > 0 ? '' : ' (مثال)'}`,
-    `الإجمالي: ${money(ptotal)} ج.م`,
-    `نسبة المقدم: ${down}%`,
-    `مبلغ المقدم: ${money(downEGP)} ج.م`,
-    `القسط الشهري: ${money(monthly)} ج.م`,
-    `عدد الشهور: ${months}`,
-  ].join('\n');
   const areaNote = areaNum > 0 ? 'الإجمالي محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب الإجمالي بحسبها.';
   const areaNoteInst = areaNum > 0 ? 'القسط محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب القسط بحسبها.';
   const CalcContact = () => (
@@ -376,18 +351,8 @@ export function AppScreen() {
   const supPhoneOk = /^01\d{9}$/.test(sup.phone.replace(/\D/g, ''));
   const supReady = sup.name.trim().length > 1 && supPhoneOk && sup.region !== '';
   const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
-  const bookMsg = [
-    greet(form.name.trim(), form.phone.trim()),
-    '',
-    `المساحة: ${form.area || '-'} م²`,
-    `المنطقة: ${form.region}`,
-  ].join('\n');
   const knownName = form.name.trim().length > 1 ? form.name.trim() : calc.name.trim();
   const knownPhone = /^01\d{9}$/.test(form.phone.replace(/\D/g, '')) ? form.phone.trim() : calcPhoneOk ? calc.phone.trim() : '';
-  const contactMsg = knownName.length > 1 && knownPhone
-    ? [greet(knownName, knownPhone), '', 'أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة'].join('\n')
-    : GREET_PLAIN;
-  const contactHref = `${WA}?text=${encodeURIComponent(contactMsg)}`;
 
 
   if (screen === 'account') {
