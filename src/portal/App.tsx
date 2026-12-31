@@ -974,6 +974,24 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             ) : null}
 
             {tab === 'overview' && !hasRequest ? (
+                <div className="kb-ccard kb-contract">
+                    <div className="kb-cchead">
+                        <h3>مراحل التعاقد</h3>
+                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
+                    </div>
+                    <div className="kb-csteps">
+                        {cSteps.map((s3, i3) => {
+                            const state = s3.done ? 'done' : i3 === cNowIdx ? 'now' : 'next';
+                            return (
+                                <div key={i3} className={'kb-cstep ' + state}>
+                                    <span className="kb-cnum">{s3.done ? <Tick /> : i3 + 1}</span>
+                                    <span className="kb-clabel">{s3.label}</span>
+                                    <span className="kb-cwho">{s3.who}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
                 <div className="kb-ccard kb-noreq">
                     <b className="kb-noreqtitle">لا يوجد طلب</b>
                     <p>
@@ -1017,6 +1035,24 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
                 ) : null}
                 <div className="kb-ccard">
+                <div className="kb-ccard kb-contract">
+                    <div className="kb-cchead">
+                        <h3>مراحل التعاقد</h3>
+                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
+                    </div>
+                    <div className="kb-csteps">
+                        {cSteps.map((s3, i3) => {
+                            const state = s3.done ? 'done' : i3 === cNowIdx ? 'now' : 'next';
+                            return (
+                                <div key={i3} className={'kb-cstep ' + state}>
+                                    <span className="kb-cnum">{s3.done ? <Tick /> : i3 + 1}</span>
+                                    <span className="kb-clabel">{s3.label}</span>
+                                    <span className="kb-cwho">{s3.who}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
                     <div className="kb-who">
                         <span className="kb-whoname">{client.name}</span>
                         <span className="kb-whophone" dir="ltr">{client.phone}</span>
