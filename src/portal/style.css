@@ -708,3 +708,9 @@ textarea.kb-input { resize: none; }
 .kb-attprev img { width: 34px; height: 34px; object-fit: cover; border-radius: 7px; }
 .kb-attprev b { font-size: 11px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kb-attprev button { border: 0; background: transparent; font-size: 16px; color: #8A8880; cursor: pointer; }
+
+/* حدود خفيفة للشات + خانة كتابة بيضاء + ترتيب الأزرار (إرسال يمين / مشبك شمال) */
+.kb-thread, .kb-threadbig { border: 1px solid #EDE8DC; border-radius: 16px; padding: 10px; background: #FFFDF8; }
+.kb-composer { flex-direction: row-reverse; border: 1px solid #EDE8DC; border-radius: 22px; padding: 4px 6px; background: #fff; }
+.kb-composer .kb-input { background: #fff; border: 0; border-radius: 18px; box-shadow: none; }
+.kb-pick { inset-inline-end: 12px; inset-inline-start: auto; }
