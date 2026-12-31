@@ -199,7 +199,7 @@ const I = {
 
 type Screen = 'home' | 'packages' | 'pay' | 'cash' | 'inst' | 'works' | 'book' | 'steps' | 'contact' | 'supervise' | 'supform' | 'why' | 'styles' | 'account';
 
-const SCREENS: Screen[] = ['home', 'packages', 'pay', 'cash', 'inst', 'works', 'book', 'steps', 'contact', 'supervise', 'supform', 'why', 'styles', 'account'];
+const SCREENS: Screen[] = ['home', 'packages', 'pay', 'cash', 'inst', 'works', 'steps', 'contact', 'supervise', 'supform', 'why', 'styles', 'account'];
 
 // Deep links: /#packages (and the other screens) open straight on that screen,
 // so a link from the client app lands on the packages page instead of home.
@@ -212,7 +212,6 @@ const screenFromHash = (): Screen => {
 const TABS: { id: Screen; label: string; icon: (s?: number) => React.ReactNode }[] = [
   { id: 'home', label: 'الرئيسية', icon: I.home },
   { id: 'packages', label: 'الباقات', icon: I.layers },
-  { id: 'book', label: 'احجز', icon: I.calendar },
 ];
 
 const Head = ({ title, long, onBack }: { title: string; long?: boolean; onBack: () => void }) => (
@@ -376,7 +375,7 @@ export function AppScreen() {
           <div className="kapp-foot">
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
-                <button key={t.id} type="button" className="kapp-tab" onClick={t.id === 'book' ? goAccount : go(t.id)}>
+                <button key={t.id} type="button" className="kapp-tab" onClick={go(t.id)}>
                   <span className="ic">{t.icon(17)}</span>
                   <span>{t.label}</span>
                 </button>
@@ -849,7 +848,7 @@ export function AppScreen() {
               )}
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
-                <button key={t.id} type="button" className={'kapp-tab' + (activeTab === t.id ? ' on' : '')} onClick={t.id === 'book' ? goAccount : go(t.id)}>
+                <button key={t.id} type="button" className={'kapp-tab' + (activeTab === t.id ? ' on' : '')} onClick={go(t.id)}>
                   <span className="ic">{t.icon(17)}</span>
                   <span>{t.label}</span>
                 </button>
