@@ -828,6 +828,19 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </button>
                 ))}
             </nav>
+            {hasRequest ? (
+                <div className="kb-ovsum">
+                    {project ? (
+                        <span className="kb-ovsumrows">
+                            <i>الإجمالي {fmt(project.total)}</i>
+                            <i>المدفوع {fmt(paid)}</i>
+                            <i>الباقي {fmt(Math.max(0, project.total - paid))}</i>
+                        </span>
+                    ) : (
+                        <span className="kb-ovsumrows"><i>المشروع لسه بيترتب</i></span>
+                    )}
+                </div>
+            ) : null}
             </div>
 
             {tab === 'overview' && !hasRequest ? (
@@ -868,18 +881,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                 <span>{s.label}</span>
                             </div>
                         ))}
-                    </div>
-                    <div className="kb-ovsum">
-                        <b>نظرة عامة</b>
-                        {project ? (
-                            <span className="kb-ovsumrows">
-                                <i>الإجمالي {fmt(project.total)}</i>
-                                <i>المدفوع {fmt(paid)}</i>
-                                <i>الباقي {fmt(Math.max(0, project.total - paid))}</i>
-                            </span>
-                        ) : (
-                            <span className="kb-ovsumrows"><i>لسه مفيش مشروع</i></span>
-                        )}
                     </div>
                 </div>
                 {waiting ? (

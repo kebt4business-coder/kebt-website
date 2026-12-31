@@ -562,3 +562,10 @@ textarea.kb-input { resize: none; }
 .kapp-accountbody .kb-cgrid .kb-drow b { font-size: 10.5px; text-align: left; }
 .kapp-accountbody .kb-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
 .kapp-accountbody .kb-quick button { font-size: 10.5px; padding: 8px 4px; }
+/* numbers strip pinned in the header, on every client screen */
+.kapp-accountbody .kb-pinhead .kb-ovsum { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; padding: 0; border: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.kapp-accountbody .kb-pinhead .kb-ovsum::-webkit-scrollbar { display: none; }
+.kapp-accountbody .kb-pinhead .kb-ovsumrows { display: flex; gap: 5px; flex-wrap: nowrap; }
+.kapp-accountbody .kb-pinhead .kb-ovsumrows i { font-style: normal; font-size: 10px; background: #F6F1E6; border: 1px solid #EAE2D0; color: #4A4438; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+/* compact stepper sits right under the taller header */
+.kapp-accountbody .kb-stickybar { top: 122px; padding: 7px 9px; }
