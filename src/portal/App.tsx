@@ -240,7 +240,7 @@ export function App() {
 function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin: (s: Session) => void; onCloudAuth: (a: AuthSession) => Promise<void>; say: (m: string) => void }) {
     const [view, setView] = useState<'home' | 'login' | 'admin'>('login');
     const [done, setDone] = useState<{ clientId: string; no: number } | null>(null);
-    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '' });
+    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '', payment: 'cash' as 'cash' | 'installment' });
     const [err, setErr] = useState('');
     const [pass, setPass] = useState('');
     const [login, setLogin] = useState({ login: '', pass: '' });
@@ -431,7 +431,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
             d.clients.push({
                 id: clientId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
                 size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
-                status: 'new', createdAt: Date.now(),
+                status: 'new', createdAt: Date.now(), payment: form.payment,
             });
         });
         if (CLOUD) {
@@ -440,7 +440,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                 client: {
                     id: leadId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
                     size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
-                    status: 'new', createdAt: Date.now(),
+                    status: 'new', createdAt: Date.now(), payment: form.payment,
                 },
                 payments: [], photos: [], docs: [], msgs: [], notes: [],
             });
@@ -672,6 +672,11 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                             </button>
                         ))}
                     </div>
+                    <label className="kb-label">طريقة الدفع</label>
+                    <div className="kb-chips">
+                        <Chip on={form.payment === 'cash'} onClick={() => set('payment', 'cash')}>كاش</Chip>
+                        <Chip on={form.payment === 'installment'} onClick={() => set('payment', 'installment')}>تقسيط</Chip>
+                    </div>
                     <label className="kb-label">ملاحظات</label>
                     <textarea className="kb-input" rows={3} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="أي تفاصيل تحب تقولها (اختياري)" />
                     {err ? <div className="kb-err">{err}</div> : null}
@@ -768,6 +773,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         { label: 'التسليم', done: stageDone('delivery') },
         { label: 'الاستلام', done: project?.stage === 'done' },
     ];
+    const showJourney = hasRequest && (client.payment ?? 'cash') === 'cash';
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
     const steps = execStarted ? execSteps : contractSteps;
     const nowStep = steps.find((x) => !x.done)?.label || steps[steps.length - 1].label;
@@ -891,6 +897,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             {tab === 'overview' && hasRequest ? (
                 <>
                 <div className="kb-ovwrap">
+                {showJourney ? (
                 <div className={'kb-stickybar' + (waiting ? ' has-alert' : '')}>
                     <div className="kb-trackname">{journeyName} · إنت دلوقتي في: <b>{nowStep}</b></div>
                     <div className="kb-track">
@@ -902,6 +909,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         ))}
                     </div>
                 </div>
+                ) : null}
                 {waiting ? (
                     <div className="kb-alert kb-alertplain">
                         <b>مطلوب منك دفعة:</b> {waiting.title} — {fmt(waiting.amount)} ج. ارفع صورة الإيصال من تاب المدفوعات.

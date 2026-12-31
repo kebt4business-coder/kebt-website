@@ -40,6 +40,7 @@ export type Client = {
     id: string; name: string; phone: string; area: string; unit: string; size: number;
     packageId: string; notes: string; status: ReqStatus; createdAt: number;
     appointment?: string; projectId?: string; userId?: string;
+    payment?: 'cash' | 'installment';
 };
 export type StageRow = { id: Stage; done: boolean; at?: number };
 export type Item = { id: string; label: string; done: boolean; at?: number };
