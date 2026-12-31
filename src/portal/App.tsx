@@ -1355,17 +1355,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                 </button>
                             ))}
                         </div>
-                        <label className="kb-label">حالة الوحدة الآن</label>
-                        <p className="kb-micro" style={{ margin: '0 0 6px' }}>اكتبها بند بند — كهرباء، سباكة، محارة، سيراميك… (اختياري)</p>
-                        <div className="kb-items">
-                            {rqItems.map((it, ii) => (
-                                <div className="kb-itemrow" key={ii}>
-                                    <input className="kb-input" value={it} placeholder="مثال: كهرباء" onChange={(e) => setRqItems(rqItems.map((x, j) => (j === ii ? e.target.value : x)))} />
-                                    <button type="button" className="kb-itemdel" aria-label="شيل البند" onClick={() => setRqItems(rqItems.length > 1 ? rqItems.filter((_, j) => j !== ii) : [''])}>×</button>
-                                </div>
-                            ))}
-                            <button type="button" className="kb-linkbtn kb-itemadd" onClick={() => setRqItems([...rqItems, ''])}>+ إضافة بند</button>
-                        </div>
                         <label className="kb-label">ملاحظات</label>
                         <textarea className="kb-input" rows={2} value={rq.notes} onChange={(e) => setRq({ ...rq, notes: e.target.value })} placeholder="أي تفاصيل تحب تقولها (اختياري)" />
                         {rqErr ? <div className="kb-err">{rqErr}</div> : null}

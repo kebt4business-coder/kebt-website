@@ -231,6 +231,17 @@ export function AppScreen() {
   const [screen, setScreen] = useState<Screen>(screenFromHash);
   const [selPkg, setSelPkg] = useState('basic');
   const [sup, setSup] = useState({ name: '', phone: '', area: '', region: '', need: '' });
+  /* «حالة الوحدة الآن» — بنود يكتبها العميل، بتفضل محفوظة على الجهاز */
+  const [supItems, setSupItems] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('kb-sup-items') || 'null');
+      return Array.isArray(saved) && saved.length ? saved : [''];
+    } catch { return ['']; }
+  });
+  const saveSupItems = (next: string[]) => {
+    setSupItems(next);
+    try { localStorage.setItem('kb-sup-items', JSON.stringify(next)); } catch { /* ignore */ }
+  };
   const [payFrom, setPayFrom] = useState<Screen>('packages');
   const [area, setArea] = useState('');
   const [down, setDown] = useState(35);
@@ -356,6 +367,7 @@ export function AppScreen() {
     '',
     `المساحة: ${sup.area || '-'} م²`,
     `المنطقة: ${sup.region || '-'}`,
+    `حالة الوحدة الآن: ${supItems.map((x) => x.trim()).filter(Boolean).join(' · ') || '-'}`,
     `المطلوب: ${sup.need.trim() || '-'}`,
     'نسبة الإشراف: 15% على إجمالي التكلفة الفعلية',
   ].join('\n');
@@ -549,6 +561,29 @@ export function AppScreen() {
                           <option value="" disabled>اختر المنطقة</option>
                           {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
                         </select>
+                      </div>
+                      <div className="kapp-field">
+                        <label>حالة الوحدة الآن</label>
+                        <div className="kapp-items">
+                          {supItems.map((it, ii) => (
+                            <div className="kapp-itemrow" key={ii}>
+                              <input
+                                className="kapp-input"
+                                placeholder="مثال: كهرباء"
+                                value={it}
+                                onChange={(e) => saveSupItems(supItems.map((x, j) => (j === ii ? e.target.value : x)))}
+                              />
+                              <button
+                                type="button"
+                                className="kapp-itemdel"
+                                aria-label="شيل البند"
+                                onClick={() => saveSupItems(supItems.length > 1 ? supItems.filter((_, j) => j !== ii) : [''])}
+                              >×</button>
+                            </div>
+                          ))}
+                          <button type="button" className="kapp-itemadd" onClick={() => saveSupItems([...supItems, ''])}>+ إضافة بند</button>
+                        </div>
+                        <span className="kapp-note" style={{ marginTop: 4 }}>اكتبها بند بند — كهرباء، سباكة، محارة، سيراميك… (اختياري)</span>
                       </div>
                       <div className="kapp-field">
                         <label>المطلوب</label>

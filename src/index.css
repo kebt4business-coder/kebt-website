@@ -63,3 +63,8 @@
 .kapp-style-chosen { background: #F3F7F2; border: 1px solid #CFE6D6; border-radius: 10px; padding: 9px 11px; display: grid; gap: 3px; }
 .kapp-style-chosen b { font-size: 12.5px; color: #14713F; }
 .kapp-style-chosen span { font-size: 10.5px; color: #4A4438; }
+.kapp-items { display: grid; gap: 8px; }
+.kapp-itemrow { display: flex; gap: 8px; align-items: center; }
+.kapp-itemrow .kapp-input { flex: 1; }
+.kapp-itemdel { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #EAD9D2; background: #FDF4F1; color: #A33A22; font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.kapp-itemadd { justify-self: start; background: none; border: 0; color: #8A6100; font-weight: 700; font-size: 12.5px; padding: 2px 0; cursor: pointer; }
