@@ -55,11 +55,15 @@ function InstallBtn({ cls, tile }: { cls: string; tile?: boolean }) {
   );
 }
 
+const WA = 'https://wa.me/201006191995';
 const PHONE = '01006191995';
+const EMAIL = 'kebt4business@gmail.com';
 // One greeting line for every WhatsApp message the app sends.
 const greet = (name: string, phone: string) => `السلام عليكم شركة الكارما (KEBT)، أنا ${name} — ${phone}`;
 const GREET_PLAIN = 'السلام عليكم شركة الكارما (KEBT)، أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة';
 const GREET_ONLY = 'السلام عليكم شركة الكارما (KEBT)';
+const FB = 'https://www.facebook.com/elkarma.kebt';
+const MSG = 'https://m.me/elkarma.kebt';
 // Design concepts, not real projects: shown on «أعمالنا» above the real-work placeholder.
 // The six finishing styles shown on «الطرز». Design concepts, not executed projects.
 const STYLES = [
@@ -343,6 +347,10 @@ export function AppScreen() {
   const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
   const knownName = form.name.trim().length > 1 ? form.name.trim() : calc.name.trim();
   const knownPhone = /^01\d{9}$/.test(form.phone.replace(/\D/g, '')) ? form.phone.trim() : calcPhoneOk ? calc.phone.trim() : '';
+  const contactMsg = knownName.length > 1 && knownPhone
+    ? [greet(knownName, knownPhone), '', 'أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة'].join('\n')
+    : GREET_PLAIN;
+  const contactHref = `${WA}?text=${encodeURIComponent(contactMsg)}`;
 
 
   if (screen === 'account') {
@@ -817,10 +825,13 @@ export function AppScreen() {
                           <span style={{ fontSize: 10.5, color: 'var(--faint)', display: 'block', lineHeight: '16px' }}>الجمعة إجازة</span>
                         </div>
                       </div>
-                      <div className="kapp-row"><span className="ic">{I.phone(15)}</span><span>الهاتف</span><b><bdi dir="ltr">{PHONE}</bdi></b></div>
+                      <a className="kapp-row" href={`tel:${PHONE}`}><span className="ic">{I.phone(15)}</span><span>الهاتف</span><b><bdi dir="ltr">{PHONE}</bdi></b></a>
+                      <a className="kapp-row" href={contactHref} target="_blank" rel="noreferrer"><span className="ic">{I.wa(15)}</span><span>واتساب</span><b>إرسال رسالة</b></a>
+                      <a className="kapp-row" href={MSG} target="_blank" rel="noreferrer"><span className="ic">{I.msg(15)}</span><span>ميسنجر</span><b>المحادثة</b></a>
+                      <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>البريد الإلكتروني</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
+                      <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
                     </div>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={goAccount}>{I.msg(16)} تحدث مع المسؤول</a>
-                    <p className="kapp-note" style={{ marginTop: 8 }}>كل التواصل بيحصل جوّا التطبيق — من غير ما تطلع منه.</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
                     <p className="kapp-note" style={{ marginTop: 8 }}>نسخة <bdi dir="ltr">{BUILD}</bdi></p>
                   </div>
                 </>
