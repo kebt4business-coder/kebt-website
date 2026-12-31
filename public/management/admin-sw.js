@@ -32,3 +32,7 @@ self.addEventListener('notificationclick', (event) => {
     })
   );
 });
+
+/* a fetch handler keeps the board installable; it answers nothing itself, so every
+   request still goes to the network exactly as before */
+self.addEventListener('fetch', () => {});
