@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './style.css';
 import {
     AuthSession, emailForPhone, fresh, getBundle, listBundles, mergeBundles, putBundle,
-    getLead, markLeadTaken, postLead, readAuth, readCloudCfg, signIn, signInWithGoogle, signInWithGoogleToken, signUp, splitBundle, writeAuth,
+    getLead, markLeadTaken, readAuth, readCloudCfg, signIn, signInWithGoogle, signInWithGoogleToken, signUp, splitBundle, writeAuth,
     GOOGLE_CLIENT_ID, ADMIN_EMAIL,
 } from './cloud';
 import { Btn, Chip, Tick } from './ui';
@@ -16,6 +16,26 @@ import type { Bundle } from './cloud';
 
 /* ---------------- app shell ---------------- */
 const CLOUD = readCloudCfg();
+
+/* a request that reached the «كلمة السر» step but was never finished: it lives only
+   in this browser until the password is set, so nothing lands on the board meanwhile */
+const PENDING_LS = 'kb-sup-pending';
+const PENDING_DAYS = 30;
+type PendingReq = { name: string; phone: string; size: string; region: string; need: string; items: string[]; no?: number; at: number };
+const readPending = (): PendingReq | null => {
+    try {
+        const p = JSON.parse(localStorage.getItem(PENDING_LS) || 'null') as PendingReq | null;
+        if (!p || !p.name || !p.phone) return null;
+        if (p.at && Date.now() - p.at > PENDING_DAYS * 86400000) { localStorage.removeItem(PENDING_LS); return null; }
+        return p;
+    } catch { return null; }
+};
+const writePending = (p: PendingReq | null) => {
+    try {
+        if (p) localStorage.setItem(PENDING_LS, JSON.stringify(p));
+        else localStorage.removeItem(PENDING_LS);
+    } catch { /* ignore */ }
+};
 
 const digits = (v: string) => v.replace(/\D/g, '');
 const phoneOk = (v: string) => /^01\d{9}$/.test(digits(v));
@@ -431,26 +451,40 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
     const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
     /* the supervision form on the site hands its request over here: prefill and submit it,
-       so the visitor lands straight on the «كلمة السر بتاعتك» step */
+       so the visitor lands straight on the «كلمة السر بتاعتك» step. A request that was left
+       at that step comes back from this browser, so it is never silently lost. */
+    const supFrom = (r: PendingReq) => ({
+        name: String(r.name), phone: String(r.phone).replace(/\D/g, ''), area: r.region || AREAS[0],
+        unit: 'شقة', size: String(r.size), packageId: 'gold', notes: String(r.need || ''),
+        payment: 'cash' as const, contractType: 'supervision' as const,
+        unitState: (r.items || []).map((x) => String(x).trim()).filter(Boolean),
+    });
     useEffect(() => {
         let raw: { name?: string; phone?: string; area?: string; region?: string; need?: string; items?: string[] } | null = null;
         try { raw = JSON.parse(localStorage.getItem('kb-sup-req') || 'null'); } catch { /* ignore */ }
-        if (!raw || !raw.name || !raw.phone) return;
-        localStorage.removeItem('kb-sup-req');
-        const phone = String(raw.phone).replace(/\D/g, '');
-        if (!/^01\d{9}$/.test(phone) || !raw.area) {
-            setErr('الاسم والموبايل والمساحة مطلوبة — كمّل بياناتك هنا');
+        if (raw && raw.name && raw.phone) {
+            localStorage.removeItem('kb-sup-req');
+            const phone = String(raw.phone).replace(/\D/g, '');
+            if (!/^01\d{9}$/.test(phone) || !raw.area) {
+                setErr('الاسم والموبايل والمساحة مطلوبة — كمّل بياناتك هنا');
+                return;
+            }
+            const p: PendingReq = {
+                name: String(raw.name), phone, size: String(raw.area), region: raw.region || AREAS[0],
+                need: String(raw.need || ''), items: (raw.items || []).map((x) => String(x).trim()).filter(Boolean),
+                at: Date.now(),
+            };
+            writePending(p);
+            submit(supFrom(p));
             return;
         }
-        submit({
-            name: String(raw.name), phone, area: raw.region || AREAS[0], unit: 'شقة',
-            size: String(raw.area), packageId: 'gold', notes: String(raw.need || ''),
-            payment: 'cash', contractType: 'supervision',
-            unitState: (raw.items || []).map((x) => String(x).trim()).filter(Boolean),
-        });
+        const pend = readPending();
+        if (!pend) return;
+        if (props.db.clients.some((c) => c.phone === digits(pend.phone))) { writePending(null); return; }
+        submit(supFrom(pend), pend.no);
     }, []);
 
-    const submit = (src?: { name: string; phone: string; area: string; unit: string; size: string; packageId: string; notes: string; payment: 'cash' | 'installment'; contractType: 'package' | 'supervision'; unitState?: string[] }) => {
+    const submit = (src?: { name: string; phone: string; area: string; unit: string; size: string; packageId: string; notes: string; payment: 'cash' | 'installment'; contractType: 'package' | 'supervision'; unitState?: string[] }, keepNo?: number) => {
         const f = src || { ...form, unitState: undefined as string[] | undefined };
         const phone = digits(f.phone);
         if (f.name.trim().length < 3) return setErr('اكتب اسمك بالكامل');
@@ -462,7 +496,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         }
         setErr('');
         const clientId = uid('c-');
-        const no = props.db.requestNo + 1;
+        const no = keepNo || props.db.requestNo + 1;
         props.update((d) => {
             d.requestNo = no;
             d.clients.push({
@@ -471,17 +505,12 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                 status: 'new', createdAt: Date.now(), payment: f.payment, contractType: f.contractType, unitState: f.unitState,
             });
         });
-        if (CLOUD) {
-            const leadId = 'lead-' + phone;
-            void postLead(CLOUD, leadId, {
-                client: {
-                    id: leadId, name: f.name.trim(), phone, area: f.area, unit: f.unit,
-                    size: Number(f.size), packageId: f.packageId, notes: f.notes.trim(),
-                    status: 'new', createdAt: Date.now(), payment: f.payment, contractType: f.contractType, unitState: f.unitState,
-                },
-                payments: [], photos: [], docs: [], msgs: [], notes: [],
-            });
-        }
+        /* nothing goes to the server before the password step: the request waits here,
+           in this browser, so a visitor who closes the page leaves no half-made client */
+        writePending({
+            name: f.name.trim(), phone, size: String(f.size), region: f.area,
+            need: f.notes.trim(), items: (f.unitState || []).filter(Boolean), no, at: Date.now(),
+        });
         setDone({ clientId, no });
     };
 
@@ -495,6 +524,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                 const a = await signUp(CLOUD, phone, pass);
                 const bundle = { client: { ...(client as Client), id: a.uid, userId: a.uid }, payments: [], photos: [], docs: [], msgs: [], notes: [] };
                 await putBundle(CLOUD, a, a.uid, bundle);
+                writePending(null);
                 await props.onCloudAuth(a);
                 return;
             } catch (e) {
@@ -513,6 +543,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
             const c = d.clients.find((x) => x.id === clientId);
             if (c) c.userId = userId;
         });
+        writePending(null);
         props.onLogin({ userId, role: 'client', clientId });
     };
 
@@ -570,6 +601,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                         بياناتك جاهزة — حدد كلمة سر دلوقتي وطلبك يتسجل عند فريق كارما في نفس اللحظة، وتقدر تتابعه من حسابك في أي وقت.
                     </p>
                     <div className="kb-ref">رقم الطلب {fmt(done.no)}</div>
+                    <p className="kb-micro" style={{ marginTop: 2 }}>طلبك لسه مش متسجل — محتاج كلمة السر. لو قفلت الصفحة قبل كده، بياناتك محفوظة هنا وهتلاقي الخطوة دي مستنياك.</p>
                     <div className="kb-passcard">
                         <label className="kb-label">كلمة السر بتاعتك (لازم تكملها عشان الطلب يتسجل)</label>
                         <input className="kb-input" type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="4 حروف على الأقل" />
@@ -578,6 +610,9 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                         <Btn variant="primary" onClick={saveAccount}>
                             افتح حسابي
                         </Btn>
+                        <button className="kb-linkbtn" style={{ marginTop: 8 }} onClick={() => { writePending(null); setDone(null); setPass(''); setErr(''); }}>
+                            مش دلوقتي — امسح الطلب وابدأ من جديد
+                        </button>
                     </div>
                 </div>
             </Shell>
@@ -906,6 +941,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         try { raw = JSON.parse(localStorage.getItem('kb-sup-req') || 'null'); } catch { /* ignore */ }
         if (!raw || String(raw.phone || '').replace(/\D/g, '') !== client.phone) return;
         localStorage.removeItem('kb-sup-req');
+        writePending(null);
         update((d) => {
             const row = d.clients.find((c) => c.id === client.id);
             if (!row) return;
