@@ -294,7 +294,10 @@ export function AppScreen() {
   /* كل مدخل بيوصل للعميل (احجز، الحاسبة، احسب التكلفة، اطلب نقدًا/تقسيط، تحدث مع المسؤول)
      بيروح على «حسابي»: زائر جديد يلاقي شاشة التسجيل، والعميل المسجل يلاقي الشات على طول */
   const goAccount = () => {
-    try { if (!localStorage.getItem('kebt.auth.v2')) sessionStorage.setItem('kb-want-signup', '1'); } catch { /* ignore */ }
+    try {
+      /* زائر جديد خالص → شاشة التسجيل. عميل سجّل قبل كده على الجهاز ده → شاشة الدخول */
+      if (!localStorage.getItem('kebt.auth.v2') && !localStorage.getItem('kb-known')) sessionStorage.setItem('kb-want-signup', '1');
+    } catch { /* ignore */ }
     window.location.hash = '#account';
     setScreen('account');
   };

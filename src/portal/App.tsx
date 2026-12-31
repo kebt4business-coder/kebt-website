@@ -223,6 +223,8 @@ export function App() {
         writeAuth(a);
         setAuth(a);
         authRef.current = a;
+        /* الجهاز ده بقى يعرف عميل — المداخل بعد كده توديه على الدخول مش على التسجيل */
+        try { localStorage.setItem('kb-known', a.uid); } catch { /* ignore */ }
         /* a fresh sign-in starts on «تواصل مع المسؤول» */
         try { localStorage.removeItem('kb-tab'); } catch { /* ignore */ }
         const d = await loadFor(a);
