@@ -351,8 +351,8 @@ textarea.kb-input { resize: none; }
 .kb-bub { max-width: 82%; border-radius: 13px; padding: 8px 11px; display: grid; gap: 3px; }
 .kb-bub p { margin: 0; font-size: 12.5px; line-height: 1.65; }
 .kb-bub span { font-size: 9.5px; color: #8A8880; }
-.kb-bub.them { background: #F4F1E9; justify-self: start; }
-.kb-bub.me { background: #0A0A0A; color: #fff; justify-self: end; }
+.kb-bub.them { background: #F4F1E9; justify-self: end; }
+.kb-bub.me { background: #0A0A0A; color: #fff; justify-self: start; }
 .kb-bub.me span { color: #B9B5AA; }
 .kb-composer { display: flex; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px solid #F0ECE2; }
 .kb-composer .kb-input { flex: 1; }
