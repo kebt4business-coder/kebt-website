@@ -730,11 +730,11 @@ const pullHint = (d: number) => (d >= 40 ? 'سيب عشان تحدّث' : 'اس�
 
 const JOURNEY_ENABLED = false;
 
-type Tab = 'overview' | 'project' | 'items' | 'payments' | 'photos' | 'docs' | 'chat' | 'me';
+type Tab = 'overview' | 'contract' | 'project' | 'items' | 'payments' | 'photos' | 'docs' | 'chat' | 'me';
 
 function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => void) => void; onLogout: () => void; say: (m: string) => void; onRefresh: () => Promise<void> }) {
     const { db, client, update, onLogout, say, onRefresh } = props;
-    const TABS_ALL: Tab[] = ['overview', 'project', 'items', 'payments', 'photos', 'docs', 'chat', 'me'];
+    const TABS_ALL: Tab[] = ['overview', 'contract', 'project', 'items', 'payments', 'photos', 'docs', 'chat', 'me'];
     const [tab, setTabState] = useState<Tab>(() => {
         try {
             const saved = sessionStorage.getItem('kb-tab') as Tab | null;
@@ -926,6 +926,13 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 ))}
             </nav>
             {hasRequest ? (
+                <button className="kb-contractbtn" onClick={() => setTab('contract')}>
+                    <span className="kb-cbmain">مراحل التعاقد</span>
+                    <span className="kb-cbsub">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
+                    <span className="kb-cbarw">‹</span>
+                </button>
+            ) : null}
+            {hasRequest ? (
                 <div className="kb-ovsum">
                     {project ? (
                         <span className="kb-ovsumrows">
@@ -939,6 +946,27 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
             ) : null}
             </div>
+
+            {tab === 'contract' && hasRequest ? (
+                <div className="kb-ccard kb-contract">
+                    <div className="kb-cchead">
+                        <h3>مراحل التعاقد</h3>
+                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
+                    </div>
+                    <div className="kb-csteps">
+                        {cSteps.map((s2, i2) => {
+                            const state = s2.done ? 'done' : i2 === cNowIdx ? 'now' : 'next';
+                            return (
+                                <div key={i2} className={'kb-cstep ' + state}>
+                                    <span className="kb-cnum">{s2.done ? <Tick /> : i2 + 1}</span>
+                                    <span className="kb-clabel">{s2.label}</span>
+                                    <span className="kb-cwho">{s2.who}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            ) : null}
 
             {tab === 'overview' && !hasRequest ? (
                 <div className="kb-ccard kb-noreq">
@@ -983,24 +1011,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </div>
                 </div>
                 ) : null}
-                <div className="kb-ccard kb-contract">
-                    <div className="kb-cchead">
-                        <h3>مراحل التعاقد</h3>
-                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
-                    </div>
-                    <div className="kb-csteps">
-                        {cSteps.map((s, i) => {
-                            const state = s.done ? 'done' : i === cNowIdx ? 'now' : 'next';
-                            return (
-                                <div key={i} className={'kb-cstep ' + state}>
-                                    <span className="kb-cnum">{s.done ? <Tick /> : i + 1}</span>
-                                    <span className="kb-clabel">{s.label}</span>
-                                    <span className="kb-cwho">{s.who}</span>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
                 <div className="kb-ccard">
                     <div className="kb-cgrid">
                         <div className="kb-cbox">
