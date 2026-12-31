@@ -794,6 +794,9 @@ function Shell(props: { children: React.ReactNode }) {
 const pullHint = (d: number) => (d >= 40 ? 'سيب عشان تحدّث' : 'اسحب لتحت للتحديث');
 
 const JOURNEY_ENABLED = false;
+/* إبراهيم (٩:١١م): حساب العميل شاشة واحدة بس — «تواصل مع المسؤول».
+   كل الشاشات التانية لسه في الكود؛ flip the flag back to false to show them again */
+const ONLY_CHAT = true;
 
 type Tab = 'overview' | 'contract' | 'project' | 'items' | 'payments' | 'photos' | 'docs' | 'chat' | 'me';
 
@@ -801,6 +804,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const { db, client, update, onLogout, say, onRefresh } = props;
     const TABS_ALL: Tab[] = ['overview', 'contract', 'project', 'items', 'payments', 'photos', 'docs', 'chat', 'me'];
     const [tab, setTabState] = useState<Tab>(() => {
+        if (ONLY_CHAT) return 'chat';
         try {
             const saved = localStorage.getItem('kb-tab') as Tab | null;
             if (saved && TABS_ALL.includes(saved)) return saved;
@@ -1030,16 +1034,16 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </div>
                 </div>
                 <div className="kb-cheadacts">
-                    <button className="kb-iconbtn kb-avatarbtn" onClick={() => setTab('me')} title="بياناتي" aria-label="بياناتي">
+                    {ONLY_CHAT ? null : <button className="kb-iconbtn kb-avatarbtn" onClick={() => setTab('me')} title="بياناتي" aria-label="بياناتي">
                         {client.name.trim().charAt(0) || '؟'}
-                    </button>
-                    <button className="kb-iconbtn kb-chatbtn" onClick={() => setTab('chat')} title="المحادثة" aria-label="المحادثة">
+                    </button>}
+                    {ONLY_CHAT ? null : <button className="kb-iconbtn kb-chatbtn" onClick={() => setTab('chat')} title="المحادثة" aria-label="المحادثة">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
                             <path d="M4 14h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
                             <path d="M20 14h-2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1z" />
                         </svg>
-                    </button>
+                    </button>}
                     <button className="kb-iconbtn kb-logoutbtn" onClick={onLogout} title="خروج من الحساب">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
@@ -1051,7 +1055,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
             </header>
 
-            <nav className="kb-tabs">
+            {ONLY_CHAT ? null : <nav className="kb-tabs">
                 {(
                     [
                         ['chat', 'تواصل مع المسؤول'],
@@ -1070,8 +1074,8 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
 
                     </button>
                 ))}
-            </nav>
-            {hasRequest ? (
+            </nav>}
+            {!ONLY_CHAT && hasRequest ? (
                 <div className="kb-ovsum">
                     {project ? (
                         <span className="kb-ovsumrows">
@@ -1126,7 +1130,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
             ) : null}
 
-            {!hasRequest && tab !== 'overview' && tab !== 'me' ? (
+            {!ONLY_CHAT && !hasRequest && tab !== 'overview' && tab !== 'me' ? (
                 <div className="kb-ccard kb-noreq">
                     <div className="kb-noreqicon">🔒</div>
                     <b>القسم ده بيفتح بعد ما تبعت طلب معاينة</b>
@@ -1422,7 +1426,10 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                 <span>{dayLabel(client.createdAt)}</span>
                             </div>
                         ) : (
-                            <div className="kb-empty2"><b>لسه مفيش طلب مسجل</b><div>ابعت تفاصيل وحدتك وأول ما نوصلها هتلاقي طلبك هنا.</div></div>
+                            <div className="kb-bub them">
+                                <p>أهلاً {client.name.split(' ')[0]} — إحنا فريق كارما. اكتبلنا هنا في أي وقت وهنرد عليك.</p>
+                                <span>{timeLabel(client.createdAt)}</span>
+                            </div>
                         )}
                         {msgs.map((m: Msg) => (
                             <div key={m.id} className={'kb-bub ' + ((m.fromAdmin ?? m.from === 'admin') ? 'them' : 'me')}>

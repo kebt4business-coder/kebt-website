@@ -645,7 +645,7 @@ textarea.kb-input { resize: none; }
 .kb-itemadd { justify-self: start; font-size: 11.5px; }
 
 /* ---------------- «تواصل مع المسؤول» — first screen for a signed-in client ---------------- */
-.kb-chatcard { display: flex; flex-direction: column; min-height: 56vh; }
+.kb-chatcard { display: flex; flex-direction: column; min-height: 62vh; }
 .kb-chathead { display: flex; align-items: center; gap: 9px; padding-bottom: 10px; border-bottom: 1px solid #F0ECE2; }
 .kb-chatava { width: 34px; height: 34px; border-radius: 50%; background: #0A0A0A; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
 .kb-chatwho { display: grid; gap: 1px; }
