@@ -710,6 +710,8 @@ function Shell(props: { children: React.ReactNode }) {
 
 /* ---------------- client dashboard ---------------- */
 
+const JOURNEY_ENABLED = false;
+
 type Tab = 'overview' | 'project' | 'items' | 'payments' | 'photos' | 'docs' | 'chat' | 'me';
 
 function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => void) => void; onLogout: () => void; say: (m: string) => void }) {
@@ -773,7 +775,9 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         { label: 'التسليم', done: stageDone('delivery') },
         { label: 'الاستلام', done: project?.stage === 'done' },
     ];
-    const showJourney = hasRequest && (client.payment ?? 'cash') === 'cash';
+    /* journeys are on hold until Ibrahim approves the contracting chart:
+       flip JOURNEY_ENABLED back to true to bring the strips and the stage line back */
+    const showJourney = JOURNEY_ENABLED && hasRequest && (client.payment ?? 'cash') === 'cash';
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
     const steps = execStarted ? execSteps : contractSteps;
     const nowStep = steps.find((x) => !x.done)?.label || steps[steps.length - 1].label;
