@@ -457,8 +457,8 @@ export function AppScreen() {
                       </ul>
                     </div>
                     <p className="kapp-fee-line">مناسب لـ: أصحاب الفيلات والمساحات الكبيرة والوحدات التجارية ذات المواصفات الخاصة والتصاميم المخصصة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={go('supform')}>طلب معاينة وإعداد مقايسة بنسبة <bdi dir="ltr">15%</bdi></a>
-                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: مواصفات الوحدة، ثم إرسال طلب المقايسة من حسابك.</p>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={goAccount}>{I.msg(16)} اطلب مقايسة بنسبة <bdi dir="ltr">15%</bdi></a>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: افتح حسابك، وبعدها تكمل مع المسؤول في الشات.</p>
                   </div>
                 </>
               )}
