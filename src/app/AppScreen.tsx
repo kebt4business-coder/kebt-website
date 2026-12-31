@@ -444,7 +444,7 @@ export function AppScreen() {
                     <div className="kapp-grid2">
                       <a className="kapp-t2" onClick={go('styles')}><span className="ic">{I.styles(15)}</span><b>الطرز</b></a>
                       <a className="kapp-t2" onClick={goAccount}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
-                      <a className="kapp-t2" onClick={goAccount}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
+                      <a className="kapp-t2" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
                       <a className="kapp-t2" onClick={go('works')}><span className="ic">{I.image(15)}</span><b>أعمالنا</b></a>
                       <a className="kapp-t2 wide" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2 wide" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
@@ -843,7 +843,7 @@ export function AppScreen() {
             </div>
             <div className="kapp-foot">
               {screen === 'packages' && (
-                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={goAccount}>احسب التكلفة واطلب</a>
+                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={openPay('packages')}>احسب التكلفة واطلب</a>
               )}
               {screen === 'cash' && (
                 <button type="button" className={'kapp-btn kapp-btn--ink kapp-foot-btn' + (calcReady ? '' : ' is-off')} disabled={!calcReady} onClick={goAccount}>{I.msg(16)} اطلب نقدًا</button>
