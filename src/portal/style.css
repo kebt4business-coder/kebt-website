@@ -714,3 +714,17 @@ textarea.kb-input { resize: none; }
 .kb-composer { flex-direction: row-reverse; border: 1px solid #EDE8DC; border-radius: 22px; padding: 4px 6px; background: #fff; }
 .kb-composer .kb-input { background: #fff; border: 0; border-radius: 18px; box-shadow: none; }
 .kb-pick { inset-inline-end: 12px; inset-inline-start: auto; }
+
+/* صفحة فورم المعاينة + روابط الشات */
+.kb-formok { text-align: center; padding: 22px 8px; }
+.kb-formok b { display: block; font-size: 15px; color: #14713F; margin-bottom: 6px; }
+.kb-formok p { margin: 0; font-size: 12px; color: #6B6455; }
+.kb-link { color: #14713F; text-decoration: underline; word-break: break-all; }
+.kb-items { display: grid; gap: 6px; margin-bottom: 6px; }
+.kb-itemrow { display: flex; gap: 6px; align-items: center; }
+.kb-itemrow .kb-input { flex: 1; }
+.kb-itemdel { width: 34px; height: 34px; border-radius: 9px; border: 1px solid #EAD9D2; background: #FDF4F1; color: #A33A22; font-size: 16px; cursor: pointer; flex: 0 0 auto; }
+.kb-itemadd { justify-self: start; font-size: 11.5px; }
+.kb-label { display: block; font-size: 11.5px; font-weight: 700; color: #4A473F; margin: 10px 0 4px; }
+.kb-err { color: #A33A22; font-size: 11.5px; margin-top: 8px; }
+.kb-chips { display: flex; gap: 6px; flex-wrap: wrap; }

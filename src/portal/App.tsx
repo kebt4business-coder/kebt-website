@@ -282,6 +282,14 @@ export function App() {
     );
 }
 
+
+/* روابط جوه نص الرسالة: بتفتح في نفس التاب لو اللينك بتاعنا */
+const linkify = (t: string) => t.split(/(https?:\/\/\S+)/g).map((part, i) =>
+    /^https?:\/\//.test(part)
+        ? <a key={i} className="kb-link" href={part}>{part}</a>
+        : <span key={i}>{part}</span>
+);
+
 /* ---------------- public site ---------------- */
 
 function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin: (s: Session) => void; onCloudAuth: (a: AuthSession) => Promise<void>; say: (m: string) => void }) {
@@ -1088,6 +1096,88 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         say('الإيصال اترفع — مستني تأكيد كارما');
     };
 
+    /* فورم طلب المعاينة اللي بيتبعت للعميل كلينك في الشات */
+    const [showForm, setShowForm] = useState<boolean>(() => {
+        try { return window.location.hash.includes('supreq'); } catch { return false; }
+    });
+    const [sf, setSf] = useState({ size: client.size ? String(client.size) : '', area: client.area || AREAS[0], unit: client.unit || UNITS[0], need: client.notes || '', notes: (client as any).formNotes || '', items: (client.unitState && client.unitState.length ? client.unitState : ['']) as string[] });
+    const [sfErr, setSfErr] = useState('');
+    useEffect(() => {
+        const on = () => { if (window.location.hash.includes('supreq')) setShowForm(true); };
+        window.addEventListener('hashchange', on);
+        return () => window.removeEventListener('hashchange', on);
+    }, []);
+    const [sfDone, setSfDone] = useState(false);
+    const submitForm = () => {
+        const size = Number(sf.size);
+        if (!size || size < 20) return setSfErr('اكتب مساحة الوحدة بالمتر (20 على الأقل)');
+        setSfErr('');
+        update((d) => {
+            const row = d.clients.find((c) => c.id === client.id);
+            if (!row) return;
+            row.size = size;
+            row.area = sf.area;
+            row.unit = sf.unit;
+            row.notes = sf.need.trim();
+            (row as any).formNotes = sf.notes.trim();
+            row.unitState = sf.items.map((x) => x.trim()).filter(Boolean);
+            (row as any).formAt = Date.now();
+            if (row.status === 'new' || row.status === 'lost') row.status = 'new';
+        });
+        setSfDone(true);
+        say('تم إرسال الطلب');
+        setTimeout(() => { setShowForm(false); try { window.location.hash = '#account'; } catch { /* ignore */ } }, 1800);
+    };
+
+    if (showForm) {
+        return (
+            <div className="kb-client">
+                <div className="kb-ccard">
+                    <div className="kb-cchead"><h3>طلب معاينة</h3><span className="kb-ccnow">فريق كارما</span></div>
+                    {sfDone ? (
+                        <div className="kb-formok">
+                            <b>تم إرسال الطلب</b>
+                            <p>وصل لفريق كارما — هنرد عليك في الشات.</p>
+                        </div>
+                    ) : (
+                        <>
+                            <p className="kb-micro" style={{ marginBottom: 10 }}>املا بيانات وحدتك وهنرتب المعاينة معاك.</p>
+                            <label className="kb-label">مساحة الوحدة (م²)</label>
+                            <input className="kb-input" inputMode="numeric" value={sf.size} onChange={(e) => setSf({ ...sf, size: e.target.value })} placeholder="120" />
+                            <label className="kb-label">المنطقة</label>
+                            <select className="kb-input" value={sf.area} onChange={(e) => setSf({ ...sf, area: e.target.value })}>
+                                {AREAS.map((a) => <option key={a}>{a}</option>)}
+                            </select>
+                            <label className="kb-label">نوع الوحدة</label>
+                            <div className="kb-chips">
+                                {UNITS.map((u) => (
+                                    <Chip key={u} on={sf.unit === u} onClick={() => setSf({ ...sf, unit: u })}>{u}</Chip>
+                                ))}
+                            </div>
+                            <label className="kb-label">حالة الوحدة الآن</label>
+                            <div className="kb-items">
+                                {sf.items.map((it, i) => (
+                                    <div className="kb-itemrow" key={i}>
+                                        <input className="kb-input" placeholder="مثال: كهرباء" value={it} onChange={(e) => setSf({ ...sf, items: sf.items.map((x, j) => (j === i ? e.target.value : x)) })} />
+                                        <button type="button" className="kb-itemdel" onClick={() => setSf({ ...sf, items: sf.items.length > 1 ? sf.items.filter((_, j) => j !== i) : [''] })}>×</button>
+                                    </div>
+                                ))}
+                                <button type="button" className="kb-itemadd" onClick={() => setSf({ ...sf, items: [...sf.items, ''] })}>+ إضافة بند</button>
+                            </div>
+                            <label className="kb-label">المطلوب</label>
+                            <textarea className="kb-input" rows={3} value={sf.need} onChange={(e) => setSf({ ...sf, need: e.target.value })} placeholder="مثال: تشطيب وحدة ٣ غرف، سباكة وكهرباء ودهانات" />
+                            <label className="kb-label">ملاحظات</label>
+                            <textarea className="kb-input" rows={2} value={sf.notes} onChange={(e) => setSf({ ...sf, notes: e.target.value })} placeholder="أي تفاصيل تحب تقولها (اختياري)" />
+                            {sfErr ? <div className="kb-err">{sfErr}</div> : null}
+                            <Btn variant="primary" onClick={submitForm}>إرسال الطلب</Btn>
+                            <button className="kb-linkbtn kb-mt" onClick={() => { setShowForm(false); try { window.location.hash = '#account'; } catch { /* ignore */ } }}>رجوع للشات</button>
+                        </>
+                    )}
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="kb-client" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
             {ptr > 0 ? (
@@ -1530,7 +1620,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                         </a>
                                     )
                                 ) : null}
-                                {m.text ? <p>{m.text}</p> : null}
+                                {m.text ? <p>{linkify(m.text)}</p> : null}
                                 <span>{timeLabel(m.at)}</span>
                             </div>
                         ))}
