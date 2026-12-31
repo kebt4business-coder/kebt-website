@@ -728,3 +728,10 @@ textarea.kb-input { resize: none; }
 .kb-label { display: block; font-size: 11.5px; font-weight: 700; color: #4A473F; margin: 10px 0 4px; }
 .kb-err { color: #A33A22; font-size: 11.5px; margin-top: 8px; }
 .kb-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* منيو الإرفاق (bottom sheet) */
+.kb-attachsheet { position: fixed; inset: 0; background: rgba(10,10,10,.32); display: flex; align-items: flex-end; justify-content: center; z-index: 60; }
+.kb-attachcard { width: 100%; max-width: 460px; background: #fff; border-radius: 18px 18px 0 0; padding: 10px 10px calc(12px + env(safe-area-inset-bottom)); display: grid; gap: 4px; }
+.kb-attachcard button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; font-family: inherit; font-size: 13px; font-weight: 700; color: #0A0A0A; padding: 12px 10px; border-radius: 12px; cursor: pointer; text-align: start; }
+.kb-attachcard button:active { background: #F4F1E9; }
+.kb-attachcard .ic { width: 32px; height: 32px; border-radius: 10px; background: #F4F1E9; display: grid; place-items: center; color: #0A0A0A; flex: 0 0 auto; }

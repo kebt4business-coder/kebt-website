@@ -1634,12 +1634,17 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     ) : null}
                     <div className="kb-composer">
                         <input type="file" accept="image/*" ref={imgRef} hidden onChange={(e) => readAtt(e.target.files?.[0], 'image')} />
-                        <input type="file" ref={fileRef} hidden onChange={(e) => readAtt(e.target.files?.[0], 'file')} />
-                        <button type="button" className="kb-clip" onClick={() => setPickOpen((v) => !v)} aria-label="إرفاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21.4 11.05 12.25 20.2a5.5 5.5 0 0 1-7.78-7.78l9.2-9.2a3.7 3.7 0 0 1 5.23 5.23l-9.2 9.2a1.85 1.85 0 0 1-2.62-2.62l8.5-8.5" /></svg></button>
+                        <button type="button" className="kb-clip" onClick={() => setPickOpen(true)} aria-label="إرفاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21.4 11.05 12.25 20.2a5.5 5.5 0 0 1-7.78-7.78l9.2-9.2a3.7 3.7 0 0 1 5.23 5.23l-9.2 9.2a1.85 1.85 0 0 1-2.62-2.62l8.5-8.5" /></svg></button>
                         {pickOpen ? (
-                            <div className="kb-pick">
-                                <button type="button" onClick={() => imgRef.current?.click()}>صورة</button>
-                                <button type="button" onClick={() => fileRef.current?.click()}>ملف</button>
+                            <div className="kb-attachsheet" onClick={() => setPickOpen(false)}>
+                                <div className="kb-attachcard" onClick={(e) => e.stopPropagation()}>
+                                    <button type="button" onClick={() => imgRef.current?.click()}>
+                                        <span className="ic">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
+                                        </span>
+                                        إرسال صورة
+                                    </button>
+                                </div>
                             </div>
                         ) : null}
                         <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={attBusy ? 'بحمّل المرفق…' : 'اكتب رسالتك للمسؤول…'} onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
