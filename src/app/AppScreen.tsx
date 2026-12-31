@@ -319,19 +319,6 @@ export function AppScreen() {
   const monthly = months > 0 ? Math.round(restAfter / months) : 0;
   const areaNote = areaNum > 0 ? 'الإجمالي محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب الإجمالي بحسبها.';
   const areaNoteInst = areaNum > 0 ? 'القسط محسوب بحسب مساحتك.' : 'هذا مثال محسوب على ١٢٠ م². أدخل مساحتك ليُحسب القسط بحسبها.';
-  const CalcContact = () => (
-    <div className="kapp-card" style={{ marginTop: 12 }}>
-      <div className="kapp-field">
-        <label>الاسم</label>
-        <input className="kapp-input" placeholder="الاسم" value={calc.name} onChange={(e) => setCalc({ ...calc, name: e.target.value })} />
-      </div>
-      <div className="kapp-field">
-        <label>التليفون</label>
-        <input className="kapp-input" dir="ltr" inputMode="tel" placeholder="01xxxxxxxxx" value={calc.phone} onChange={(e) => setCalc({ ...calc, phone: e.target.value })} />
-        {calc.phone.trim() !== '' && !calcPhoneOk && <span className="kapp-err">رقم الهاتف يجب أن يكون ١١ رقمًا ويبدأ بـ 01</span>}
-      </div>
-    </div>
-  );
   const PkgChips = () => (
     <div className="kapp-pkgsel" role="tablist" aria-label="اختيار الباقة">
       {PACKAGES.map((x) => (
@@ -665,8 +652,7 @@ export function AppScreen() {
                       <div className="kapp-calcrow big"><span>الإجمالي</span><b><bdi dir="ltr">{money(ptotal)}</bdi> ج.م</b></div>
                     </div>
                     <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
-                    <CalcContact />
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'الخطوة الجاية: اطلب وهنفتحلك حساب باسمك ورقمك، وبعدها تكمل مع المسؤول في الشات.' : 'الاسم ورقم الهاتف مطلوبان قبل الطلب.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة الجاية: اطلب وهنفتحلك حساب باسمك ورقمك، وبعدها تكمل مع المسؤول في الشات.</p>
                   </div>
                 </>
               )}
@@ -704,8 +690,7 @@ export function AppScreen() {
                       </div>
                     </div>
                     <p className="kapp-note" style={{ textAlign: 'right', marginTop: 10 }}>{areaNote}</p>
-                    <CalcContact />
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{calcReady ? 'الخطوة الجاية: اطلب وهنفتحلك حساب باسمك ورقمك، وبعدها تكمل مع المسؤول في الشات.' : 'الاسم ورقم الهاتف مطلوبان قبل الطلب.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة الجاية: اطلب وهنفتحلك حساب باسمك ورقمك، وبعدها تكمل مع المسؤول في الشات.</p>
                   </div>
                 </>
               )}
@@ -846,10 +831,10 @@ export function AppScreen() {
                 <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={openPay('packages')}>احسب التكلفة واطلب</a>
               )}
               {screen === 'cash' && (
-                <button type="button" className={'kapp-btn kapp-btn--ink kapp-foot-btn' + (calcReady ? '' : ' is-off')} disabled={!calcReady} onClick={goAccount}>{I.msg(16)} اطلب نقدًا</button>
+                <button type="button" className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={goAccount}>{I.msg(16)} اطلب نقدًا</button>
               )}
               {screen === 'inst' && (
-                <button type="button" className={'kapp-btn kapp-btn--ink kapp-foot-btn' + (calcReady ? '' : ' is-off')} disabled={!calcReady} onClick={goAccount}>{I.msg(16)} اطلب بالتقسيط</button>
+                <button type="button" className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={goAccount}>{I.msg(16)} اطلب بالتقسيط</button>
               )}
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
