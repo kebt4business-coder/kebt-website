@@ -1023,6 +1023,20 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             {tab === 'overview' && hasRequest ? (
                 <>
                 <div className="kb-ovwrap">
+                {project ? (
+                    <div className="kb-stages">
+                        {STAGES.map((st, si) => {
+                            const cur = STAGE_INDEX[project.stage];
+                            const cls = si === cur ? ' on' : si < cur ? ' past' : '';
+                            return (
+                                <div key={st.id} className={'kb-stage' + cls}>
+                                    <span className="kb-stagenum">{si + 1}</span>
+                                    <span className="kb-stagelabel">{st.label}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                ) : null}
                 {showJourney ? (
                 <div className={'kb-stickybar' + (waiting ? ' has-alert' : '')}>
                     <div className="kb-trackname">{journeyName} · إنت دلوقتي في: <b>{nowStep}</b></div>

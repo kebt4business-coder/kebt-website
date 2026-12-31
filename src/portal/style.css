@@ -625,3 +625,14 @@ textarea.kb-input { resize: none; }
 .kb-statussub { display: block; font-size: 10.5px; color: #6B6455; margin-top: 4px; line-height: 1.6; }
 /* status chip in green */
 .kb-statuslabel { background: #E7F4EC !important; color: #1E7A46 !important; border-color: #CFE6D6 !important; font-weight: 700; }
+/* four execution stages, pinned at the top of the overview */
+.kb-stages { position: sticky; top: 118px; z-index: 31; display: flex; gap: 6px; padding: 7px 0; margin: -4px 0 8px;
+  background: #FFFDF8; border-bottom: 1px solid #EFE9DC; overflow-x: auto; scrollbar-width: none; }
+.kb-stages::-webkit-scrollbar { display: none; }
+.kb-stage { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+  border: 1px solid #E4DCCA; background: #fff; color: #6B6455; font-size: 10.5px; }
+.kb-stage.past { background: #F3F7F2; border-color: #E2EDE1; color: #3F5C42; }
+.kb-stage.on { background: #E7F4EC; border-color: #9FD3B0; color: #14713F; font-weight: 800; }
+.kb-stagenum { width: 16px; height: 16px; border-radius: 50%; background: #F1EDE2; color: #6B6455; font-size: 9px;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.kb-stage.on .kb-stagenum { background: #14713F; color: #fff; }
