@@ -859,6 +859,16 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         { label: 'التوقيع على العقد', who: 'الإدارة + العميل', done: contracted },
     ];
     const cNowIdx = cSteps.findIndex((x) => !x.done);
+    const STATUS_COPY = [
+        { title: 'طلبك وصل كارما', sub: 'فريق كارما بيراجع الطلب وهيتواصل معاك في أقرب وقت.' },
+        { title: 'تم التواصل', sub: 'بنتفق معاك على ميعاد المعاينة.' },
+        { title: 'في المعاينة', sub: 'فريق كارما بيتواصل معاك لتحديد ميعاد المعاينة على الأرض.' },
+        { title: 'في المقايسة', sub: 'بنجهز عرض السعر بالبنود، وهتلاقيه في مستنداتك أول ما يخلص.' },
+        { title: 'مستنيين موافقتك', sub: 'راجع عرض السعر، وأول ما توافق عليه بنكمل للتعاقد.' },
+        { title: 'مستنيين مقدم التعاقد', sub: 'حوّل مقدم التعاقد وارفع صورة الإيصال من تاب المدفوعات.' },
+        { title: 'مستنيين التوقيع', sub: 'العقد جاهز — بنرتب معاك التوقيع.' },
+    ];
+    const statusNow = cNowIdx === -1 ? { title: 'التعاقد خلص', sub: 'مبروك — المشروع بدأ وهتلاقي مراحله في تاب مراحل التنفيذ.' } : STATUS_COPY[cNowIdx];
     const cNow = cNowIdx === -1 ? cSteps[cSteps.length - 1].label : cSteps[cNowIdx].label;
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
     const steps = execStarted ? execSteps : contractSteps;
@@ -1059,6 +1069,14 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         <button onClick={() => setTab('docs')}>العقود ({docs.length})</button>
                         <button onClick={() => setTab('chat')}>المحادثة ({msgs.length})</button>
                     </div>
+                    <button className="kb-status" onClick={() => setTab('contract')}>
+                        <span className="kb-statusrow">
+                            <span className="kb-statuslabel">الحالة</span>
+                            <span className="kb-statustitle">{statusNow.title}</span>
+                            <i className="kb-tilearrow">‹</i>
+                        </span>
+                        <span className="kb-statussub">{statusNow.sub}</span>
+                    </button>
                 </div>
                 </div>
                 </>
