@@ -611,3 +611,9 @@ textarea.kb-input { resize: none; }
 .kb-tilearrow { font-style: normal; font-size: 14px; color: #C9C0AC; transform: rotate(-90deg); }
 .kb-tile b { font-size: 12.5px; }
 .kb-tilesub { font-size: 10px; color: #8A8272; }
+/* contracting stages entry button */
+.kapp-accountbody .kb-contractbtn { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 7px; padding: 9px 12px;
+  background: #0A0A0A; color: #fff; border: 0; border-radius: 11px; cursor: pointer; text-align: right; }
+.kapp-accountbody .kb-contractbtn .kb-cbmain { font-size: 12.5px; font-weight: 800; }
+.kapp-accountbody .kb-contractbtn .kb-cbsub { font-size: 10px; color: #CFC6B2; flex: 1; }
+.kapp-accountbody .kb-contractbtn .kb-cbarw { font-size: 16px; color: #CFC6B2; transform: rotate(-90deg); }
