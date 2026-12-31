@@ -580,3 +580,20 @@ textarea.kb-input { resize: none; }
 .kapp-accountbody .kb-stickybar .kb-track { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
 .kapp-accountbody .kb-stickybar .kb-track:before { display: none; }
 .kapp-accountbody .kb-stickybar .kb-tstep { flex: 0 0 auto; min-width: 52px; }
+/* contracting stages — first thing the client sees in the overview */
+.kb-contract { padding: 12px 12px 8px; }
+.kb-cchead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.kb-cchead h3 { font-size: 13px; margin: 0; }
+.kb-ccnow { font-size: 10px; color: #6B6455; }
+.kb-csteps { display: grid; gap: 6px; }
+.kb-cstep { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; background: #FBF8F0; border: 1px solid #F0EADA; }
+.kb-cstep.done { background: #F3F7F2; border-color: #E2EDE1; }
+.kb-cstep.now { background: #0A0A0A; border-color: #0A0A0A; }
+.kb-cnum { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1px solid #DDD4C0; color: #8A8272; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.kb-cstep.done .kb-cnum { background: #1E7A46; border-color: #1E7A46; color: #fff; }
+.kb-cstep.now .kb-cnum { background: #fff; border-color: #fff; color: #0A0A0A; }
+.kb-clabel { font-size: 11px; flex: 1; }
+.kb-cstep.now .kb-clabel { color: #fff; font-weight: 700; }
+.kb-cstep.next .kb-clabel { color: #7A7364; }
+.kb-cwho { font-size: 9px; color: #8A8272; white-space: nowrap; }
+.kb-cstep.now .kb-cwho { color: #CFC6B2; }

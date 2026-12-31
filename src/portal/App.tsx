@@ -778,6 +778,17 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     /* journeys are on hold until Ibrahim approves the contracting chart:
        flip JOURNEY_ENABLED back to true to bring the strips and the stage line back */
     const showJourney = JOURNEY_ENABLED && hasRequest && (client.payment ?? 'cash') === 'cash';
+    const cSteps = [
+        { label: 'طلب التشطيب والمقاييس', who: 'العميل', done: hasRequest },
+        { label: 'تم التواصل وتأكيد الميعاد', who: 'الإدارة', done: ['contacted', 'visit', 'deal', 'working'].includes(client.status) },
+        { label: 'المعاينة على الأرض', who: 'الإدارة + العميل', done: ['visit', 'deal', 'working'].includes(client.status) },
+        { label: 'المقايسة / عرض السعر', who: 'الإدارة', done: contracted },
+        { label: 'الموافقة على العرض', who: 'العميل', done: contracted },
+        { label: 'مقدم التعاقد', who: 'العميل', done: contracted || paid > 0 },
+        { label: 'التوقيع على العقد', who: 'الإدارة + العميل', done: contracted },
+    ];
+    const cNowIdx = cSteps.findIndex((x) => !x.done);
+    const cNow = cNowIdx === -1 ? cSteps[cSteps.length - 1].label : cSteps[cNowIdx].label;
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
     const steps = execStarted ? execSteps : contractSteps;
     const nowStep = steps.find((x) => !x.done)?.label || steps[steps.length - 1].label;
@@ -922,6 +933,24 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         </button>
                     </div>
                 ) : null}
+                <div className="kb-ccard kb-contract">
+                    <div className="kb-cchead">
+                        <h3>مراحل التعاقد</h3>
+                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
+                    </div>
+                    <div className="kb-csteps">
+                        {cSteps.map((s, i) => {
+                            const state = s.done ? 'done' : i === cNowIdx ? 'now' : 'next';
+                            return (
+                                <div key={i} className={'kb-cstep ' + state}>
+                                    <span className="kb-cnum">{s.done ? <Tick /> : i + 1}</span>
+                                    <span className="kb-clabel">{s.label}</span>
+                                    <span className="kb-cwho">{s.who}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
                 <div className="kb-ccard">
                     <div className="kb-cgrid">
                         <div className="kb-cbox">
