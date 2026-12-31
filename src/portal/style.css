@@ -651,7 +651,7 @@ textarea.kb-input { resize: none; }
 .kb-chatwho { display: grid; gap: 1px; }
 .kb-chatwho b { font-size: 13px; color: #0A0A0A; }
 .kb-chatwho i { font-style: normal; font-size: 10.5px; color: #8A8880; }
-.kb-threadbig { max-height: none; flex: 1; min-height: 180px; overflow-y: auto; }
+.kb-threadbig { max-height: none; flex: 1; min-height: 180px; overflow-y: auto; align-content: start; }
 .kb-bub.req { justify-self: stretch; max-width: 100%; background: #FBF7EC; border: 1px solid #EADFC4; display: grid; gap: 3px; }
 .kb-reqtitle { font-size: 12.5px; color: #0A0A0A; }
 .kb-reqline { font-size: 11.5px; color: #4A473F; line-height: 1.6; }
