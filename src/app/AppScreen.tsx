@@ -465,7 +465,7 @@ export function AppScreen() {
                       </ul>
                     </div>
                     <p className="kapp-fee-line">مناسب لـ: أصحاب الفيلات والمساحات الكبيرة والوحدات التجارية ذات المواصفات الخاصة والتصاميم المخصصة</p>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={goAccount}>{I.msg(16)} اطلب مقايسة بنسبة <bdi dir="ltr">15%</bdi></a>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={goAccount}>قم بالتعاقد</a>
                     <p className="kapp-note" style={{ marginTop: 10 }}>الخطوة التالية: افتح حسابك، وبعدها تكمل مع المسؤول في الشات.</p>
                   </div>
                 </>
