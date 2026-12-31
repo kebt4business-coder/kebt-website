@@ -597,3 +597,5 @@ textarea.kb-input { resize: none; }
 .kb-cstep.next .kb-clabel { color: #7A7364; }
 .kb-cwho { font-size: 9px; color: #8A8272; white-space: nowrap; }
 .kb-cstep.now .kb-cwho { color: #CFC6B2; }
+/* pull to refresh */
+.kb-ptr { display: flex; align-items: center; justify-content: center; font-size: 10.5px; color: #8A8272; overflow: hidden; transition: height .12s ease; }

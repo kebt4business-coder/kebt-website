@@ -201,6 +201,22 @@ export function App() {
         setSession({ userId: a.uid, role: a.role, clientId: a.role === 'client' ? a.uid : undefined });
     };
 
+    const refreshAll = async () => {
+        if (!CLOUD) {
+            const loaded = await loadDB();
+            if (loaded) setDb(loaded);
+            return;
+        }
+        const a = authRef.current;
+        if (!a) return;
+        const fa = await fresh(CLOUD, a);
+        const next = await loadFor(fa);
+        CACHED_DB = next;
+        CACHED_AUTH = fa;
+        setAuth(fa);
+        setDb(next);
+    };
+
     if (!ready || !db) return (
         <div className="kb-skel" dir="rtl" aria-busy="true" aria-label="بحمّل بياناتك">
             <div className="kb-skelhead">
@@ -226,7 +242,7 @@ export function App() {
     return (
         <div dir="rtl" className="kb-app">
             {session?.role === 'client' && client ? (
-                <ClientHome db={db} client={client} update={update} onLogout={logout} say={say} />
+                <ClientHome db={db} client={client} update={update} onLogout={logout} say={say} onRefresh={refreshAll} />
             ) : (
                 <Public db={db} update={update} onLogin={login} onCloudAuth={cloudAuth} say={say} />
             )}
@@ -710,13 +726,50 @@ function Shell(props: { children: React.ReactNode }) {
 
 /* ---------------- client dashboard ---------------- */
 
+const pullHint = (d: number) => (d >= 40 ? 'سيب عشان تحدّث' : 'اسحب لتحت للتحديث');
+
 const JOURNEY_ENABLED = false;
 
 type Tab = 'overview' | 'project' | 'items' | 'payments' | 'photos' | 'docs' | 'chat' | 'me';
 
-function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => void) => void; onLogout: () => void; say: (m: string) => void }) {
-    const { db, client, update, onLogout, say } = props;
-    const [tab, setTab] = useState<Tab>('overview');
+function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => void) => void; onLogout: () => void; say: (m: string) => void; onRefresh: () => Promise<void> }) {
+    const { db, client, update, onLogout, say, onRefresh } = props;
+    const TABS_ALL: Tab[] = ['overview', 'project', 'items', 'payments', 'photos', 'docs', 'chat', 'me'];
+    const [tab, setTabState] = useState<Tab>(() => {
+        try {
+            const saved = sessionStorage.getItem('kb-tab') as Tab | null;
+            if (saved && TABS_ALL.includes(saved)) return saved;
+        } catch { /* ignore */ }
+        return 'overview';
+    });
+    const setTab = (t: Tab) => {
+        setTabState(t);
+        try { sessionStorage.setItem('kb-tab', t); } catch { /* ignore */ }
+    };
+    /* pull to refresh */
+    const [ptr, setPtr] = useState(0);
+    const [ptrBusy, setPtrBusy] = useState(false);
+    const ptrStart = useRef<number | null>(null);
+    const scrollerEl = () => document.querySelector('.kapp-accountbody') as HTMLElement | null;
+    const onTouchStart = (e: React.TouchEvent) => {
+        const sc = scrollerEl();
+        ptrStart.current = (sc ? sc.scrollTop <= 0 : true) ? e.touches[0].clientY : null;
+    };
+    const onTouchMove = (e: React.TouchEvent) => {
+        if (ptrStart.current == null) return;
+        const d = e.touches[0].clientY - ptrStart.current;
+        setPtr(d > 0 ? Math.min(64, Math.round(d * 0.5)) : 0);
+    };
+    const onTouchEnd = async () => {
+        const pull = ptr;
+        ptrStart.current = null;
+        if (pull < 40) { setPtr(0); return; }
+        setPtrBusy(true);
+        setPtr(38);
+        try { await onRefresh(); } catch { /* offline: keep what we have */ }
+        setPtrBusy(false);
+        setPtr(0);
+    };
     const [msg, setMsg] = useState('');
     const hasRequest = client.size > 0;
     const [showReq, setShowReq] = useState(false);
@@ -816,7 +869,12 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     };
 
     return (
-        <div className="kb-client">
+        <div className="kb-client" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
+            {ptr > 0 ? (
+                <div className="kb-ptr" style={{ height: ptr }}>
+                    {ptrBusy ? 'بنحدّث…' : pullHint(ptr)}
+                </div>
+            ) : null}
             <div className="kb-pinhead">
             <header className="kb-chead">
                 <div>
