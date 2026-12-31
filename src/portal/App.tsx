@@ -997,8 +997,8 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         ? 'بداية التنفيذ'
         : cSteps[cNowIdx + 1]?.label ?? 'بداية التنفيذ';
     /* شريط رحلة العميل: 7 خطوات، الأخضر بيتحرك مع حالة العميل من اللوحة */
-    const JOURNEY_STEPS = ['الطلب وصل', 'تم التواصل', 'المعاينة', 'المقايسة', 'الموافقة', 'مقدم التعاقد', 'التعاقد'];
-    const JOURNEY_AT: Record<string, number> = { new: 1, contacted: 2, visit: 3, deal: 5, working: 7, lost: 1 };
+    const JOURNEY_STEPS = ['الطلب وصل', 'تم التواصل', 'المعاينة', 'المقايسة', 'التعاقد'];
+    const JOURNEY_AT: Record<string, number> = { new: 1, contacted: 2, visit: 3, deal: 4, working: 5, lost: 1 };
     const journeyNow = JOURNEY_AT[client.status] ?? 1;
 
     const statusNow = cNowIdx === -1 ? { title: 'التعاقد خلص', sub: 'مبروك — المشروع بدأ وهتلاقي مراحله في تاب مراحل التنفيذ.' } : STATUS_COPY[cNowIdx];
