@@ -736,8 +736,9 @@ textarea.kb-input { resize: none; }
 .kb-attachcard button:active { background: #F4F1E9; }
 .kb-attachcard .ic { width: 32px; height: 32px; border-radius: 10px; background: #F4F1E9; display: grid; place-items: center; color: #0A0A0A; flex: 0 0 auto; }
 
-/* مفيش أي حدود سودا في الشات */
-.kb-composer .kb-input { border: 0; background: #fff; }
+/* حدود خفيفة فاتحة في الشات، مفيش أسود */
+.kb-composer .kb-input { border: 1px solid #EDE8DC; background: #fff; }
+.kb-composer .kb-input:focus { border-color: #D8D2C2; }
 .kb-thread, .kb-threadbig { border: 1px solid #EDE8DC; }
 .kb-composer { border: 1px solid #EDE8DC; }
 
