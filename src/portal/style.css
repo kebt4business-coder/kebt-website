@@ -736,5 +736,16 @@ textarea.kb-input { resize: none; }
 .kb-attachcard button:active { background: #F4F1E9; }
 .kb-attachcard .ic { width: 32px; height: 32px; border-radius: 10px; background: #F4F1E9; display: grid; place-items: center; color: #0A0A0A; flex: 0 0 auto; }
 
-/* خط أسود واضح على خانة الكتابة فقط */
-.kb-composer .kb-input { border: 2px solid #0A0A0A; background: #fff; }
+/* مفيش أي حدود سودا في الشات */
+.kb-composer .kb-input { border: 0; background: #fff; }
+.kb-thread, .kb-threadbig { border: 1px solid #EDE8DC; }
+.kb-composer { border: 1px solid #EDE8DC; }
+
+/* خط الشات أوضح: 16px على الموبايل */
+.kb-bub:not(.req) p { font-size: 16px; line-height: 1.8; }
+.kb-bub.them:not(.req) p { color: #0A0A0A; }
+.kb-bub:not(.req) span { font-size: 11px; }
+.kb-bub.req .kb-reqtitle { font-size: 14px; }
+.kb-bub.req .kb-reqline { font-size: 13.5px; line-height: 1.7; }
+.kb-composer .kb-input, textarea.kb-input { font-size: 16px; line-height: 1.6; }
+.kb-composer .kb-input::placeholder { font-size: 16px; color: #8A8880; }
