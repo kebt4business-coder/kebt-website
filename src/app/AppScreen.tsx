@@ -295,6 +295,13 @@ export function AppScreen() {
   const calcGreet = calcReady ? greet(calc.name.trim(), calc.phone.trim()) : '';
 
   const go = (s: Screen) => () => setScreen(s);
+  /* كل مدخل بيوصل للعميل (احجز، الحاسبة، احسب التكلفة، اطلب نقدًا/تقسيط، تحدث مع المسؤول)
+     بيروح على «حسابي»: زائر جديد يلاقي شاشة التسجيل، والعميل المسجل يلاقي الشات على طول */
+  const goAccount = () => {
+    try { if (!localStorage.getItem('kebt.auth.v2')) sessionStorage.setItem('kb-want-signup', '1'); } catch { /* ignore */ }
+    window.location.hash = '#account';
+    setScreen('account');
+  };
   const activeTab: Screen = screen === 'book' ? 'book' : ['packages', 'pay', 'cash', 'inst'].includes(screen) ? 'packages' : 'home';
   const openPay = (from: Screen, pkgId?: string) => () => {
     setPayFrom(from);
@@ -395,7 +402,7 @@ export function AppScreen() {
                     <a key={id} onClick={go(id)}>{label}</a>
                   ))}
                 </nav>
-                <a className="kweb-cta" href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل على واتساب</a>
+                <a className="kweb-cta" onClick={goAccount}>{I.msg(16)} تحدث مع المسؤول</a>
               </div>
             </div>
           <div className="kapp-accountbody">
@@ -406,7 +413,7 @@ export function AppScreen() {
           <div className="kapp-foot">
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
-                <button key={t.id} type="button" className="kapp-tab" onClick={go(t.id)}>
+                <button key={t.id} type="button" className="kapp-tab" onClick={t.id === 'book' ? goAccount : go(t.id)}>
                   <span className="ic">{t.icon(17)}</span>
                   <span>{t.label}</span>
                 </button>
@@ -437,7 +444,7 @@ export function AppScreen() {
                     <a key={id} className={screen === id ? 'on' : ''} onClick={go(id)}>{label}</a>
                   ))}
                 </nav>
-                <a className="kweb-cta" href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل على واتساب</a>
+                <a className="kweb-cta" onClick={goAccount}>{I.msg(16)} تحدث مع المسؤول</a>
               </div>
             </div>
             <div className="kapp-body">
@@ -468,8 +475,8 @@ export function AppScreen() {
                     <p className="kapp-note" style={{ marginTop: 0, marginBottom: 8 }}>ضمان 3 سنوات · أكثر من 250 وحدة مسلّمة</p>
                     <div className="kapp-grid2">
                       <a className="kapp-t2" onClick={go('styles')}><span className="ic">{I.styles(15)}</span><b>الطرز</b></a>
-                      <a className="kapp-t2" onClick={go('book')}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
-                      <a className="kapp-t2" onClick={openPay('home', '')}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
+                      <a className="kapp-t2" onClick={goAccount}><span className="ic">{I.calendar(15)}</span><b>احجز معاينة</b></a>
+                      <a className="kapp-t2" onClick={goAccount}><span className="ic">{I.calc(15)}</span><b>الحاسبة</b></a>
                       <a className="kapp-t2" onClick={go('works')}><span className="ic">{I.image(15)}</span><b>أعمالنا</b></a>
                       <a className="kapp-t2 wide" onClick={go('steps')}><span className="ic">{I.steps(15)}</span><b>مراحل التنفيذ</b></a>
                       <a className="kapp-t2 wide" onClick={go('why')}><span className="ic">{I.star(15)}</span><b>لماذا كارما</b></a>
@@ -602,7 +609,7 @@ export function AppScreen() {
                           }));
                         } catch { /* ignore */ }
                         window.location.hash = '#account';
-                        go('account');
+                        goAccount();
                       }}
                     >إرسال طلب المقايسة</button>
                     <p className="kapp-note" style={{ marginTop: 10 }}>{supReady ? 'الطلب هيتسجل في حسابك — خطوة واحدة بس: كلمة السر.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة لإرسال الطلب.'}</p>
@@ -785,7 +792,6 @@ export function AppScreen() {
                       <span className="ic">{I.image(20)}</span>
                       <b>صور المشاريع لم تُضف بعد</b>
                       <p>لم تُرفع صور من أعمالنا حتى الآن، ولا نعرض صورًا من أعمال جهات أخرى. تُعرض صور وحداتنا هنا فور توفرها.</p>
-                      <a className="kapp-btn" href={FB} target="_blank" rel="noreferrer">{I.fb(15)} شاهد أعمالنا على فيسبوك</a>
                     </div>
                   </div>
                 </>
@@ -818,11 +824,11 @@ export function AppScreen() {
                       </div>
                     </div>
                     {ready ? (
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(bookMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} إرسال الحجز على واتساب</a>
+                      <button type="button" className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={goAccount}>{I.msg(16)} احجز معاينة</button>
                     ) : (
-                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} إرسال الحجز على واتساب</button>
+                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.msg(16)} احجز معاينة</button>
                     )}
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'سيُفتح واتساب والبيانات جاهزة، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة لإرسال الحجز.'}</p>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{ready ? 'الخطوة الجاية: افتح حسابك باسمك ورقمك وهنكمل معاك في الشات.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة للحجز.'}</p>
                   </div>
                 </>
               )}
@@ -858,13 +864,10 @@ export function AppScreen() {
                           <span style={{ fontSize: 10.5, color: 'var(--faint)', display: 'block', lineHeight: '16px' }}>الجمعة إجازة</span>
                         </div>
                       </div>
-                      <a className="kapp-row" href={`tel:${PHONE}`}><span className="ic">{I.phone(15)}</span><span>الهاتف</span><b><bdi dir="ltr">{PHONE}</bdi></b></a>
-                      <a className="kapp-row" href={contactHref} target="_blank" rel="noreferrer"><span className="ic">{I.wa(15)}</span><span>واتساب</span><b>إرسال رسالة</b></a>
-                      <a className="kapp-row" href={MSG} target="_blank" rel="noreferrer"><span className="ic">{I.msg(15)}</span><span>ميسنجر</span><b>المحادثة</b></a>
-                      <a className="kapp-row" href={`mailto:${EMAIL}`}><span className="ic">{I.mail(15)}</span><span>البريد الإلكتروني</span><b style={{ fontSize: 11 }}>{EMAIL}</b></a>
-                      <a className="kapp-row" href={FB} target="_blank" rel="noreferrer"><span className="ic">{I.fb(15)}</span><span>فيسبوك</span><b>الصفحة</b></a>
+                      <div className="kapp-row"><span className="ic">{I.phone(15)}</span><span>الهاتف</span><b><bdi dir="ltr">{PHONE}</bdi></b></div>
                     </div>
-                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={contactHref} target="_blank" rel="noreferrer">{I.wa(16)} تواصل معنا على واتساب</a>
+                    <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} onClick={goAccount}>{I.msg(16)} تحدث مع المسؤول</a>
+                    <p className="kapp-note" style={{ marginTop: 8 }}>كل التواصل بيحصل جوّا التطبيق — من غير ما تطلع منه.</p>
                     <p className="kapp-note" style={{ marginTop: 8 }}>نسخة <bdi dir="ltr">{BUILD}</bdi></p>
                   </div>
                 </>
@@ -872,21 +875,17 @@ export function AppScreen() {
             </div>
             <div className="kapp-foot">
               {screen === 'packages' && (
-                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={openPay('packages')}>احسب التكلفة واطلب</a>
+                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" onClick={goAccount}>احسب التكلفة واطلب</a>
               )}
-              {screen === 'cash' && (calcReady ? (
-                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" href={`${WA}?text=${encodeURIComponent(cashMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب نقدًا</a>
-              ) : (
-                <button type="button" className="kapp-btn kapp-btn--ink kapp-foot-btn is-off" disabled>{I.wa(16)} اطلب نقدًا</button>
-              ))}
-              {screen === 'inst' && (calcReady ? (
-                <a className="kapp-btn kapp-btn--ink kapp-foot-btn" href={`${WA}?text=${encodeURIComponent(instMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} اطلب بالتقسيط</a>
-              ) : (
-                <button type="button" className="kapp-btn kapp-btn--ink kapp-foot-btn is-off" disabled>{I.wa(16)} اطلب بالتقسيط</button>
-              ))}
+              {screen === 'cash' && (
+                <button type="button" className={'kapp-btn kapp-btn--ink kapp-foot-btn' + (calcReady ? '' : ' is-off')} disabled={!calcReady} onClick={goAccount}>{I.msg(16)} اطلب نقدًا</button>
+              )}
+              {screen === 'inst' && (
+                <button type="button" className={'kapp-btn kapp-btn--ink kapp-foot-btn' + (calcReady ? '' : ' is-off')} disabled={!calcReady} onClick={goAccount}>{I.msg(16)} اطلب بالتقسيط</button>
+              )}
             <nav className="kapp-tabs" aria-label="تنقل">
               {TABS.map((t) => (
-                <button key={t.id} type="button" className={'kapp-tab' + (activeTab === t.id ? ' on' : '')} onClick={go(t.id)}>
+                <button key={t.id} type="button" className={'kapp-tab' + (activeTab === t.id ? ' on' : '')} onClick={t.id === 'book' ? goAccount : go(t.id)}>
                   <span className="ic">{t.icon(17)}</span>
                   <span>{t.label}</span>
                 </button>

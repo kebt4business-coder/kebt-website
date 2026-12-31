@@ -283,7 +283,12 @@ export function App() {
 /* ---------------- public site ---------------- */
 
 function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin: (s: Session) => void; onCloudAuth: (a: AuthSession) => Promise<void>; say: (m: string) => void }) {
-    const [view, setView] = useState<'home' | 'login' | 'admin'>('login');
+    const [view, setView] = useState<'home' | 'login' | 'signup' | 'admin'>(() => {
+        try {
+            if (sessionStorage.getItem('kb-want-signup') === '1') { sessionStorage.removeItem('kb-want-signup'); return 'signup'; }
+        } catch { /* ignore */ }
+        return 'login';
+    });
     const [done, setDone] = useState<{ clientId: string; no: number } | null>(null);
     const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '', payment: 'cash' as 'cash' | 'installment', contractType: 'package' as 'package' | 'supervision' });
     const [err, setErr] = useState('');
@@ -575,6 +580,42 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         props.onLogin({ userId: u.id, role: 'client', clientId: u.clientId });
     };
 
+    /* تسجيل مباشر: اسم + موبايل + كلمة سر، من غير أي فورم طلب قبله.
+       بعد كده العميل بيهبط على الشات على طول */
+    const [su, setSu] = useState({ name: '', phone: '', pass: '' });
+    const [suErr, setSuErr] = useState('');
+    const [suBusy, setSuBusy] = useState(false);
+    const doSignup = async () => {
+        const name = su.name.trim();
+        const phone = su.phone.replace(/\D/g, '');
+        setSuErr('');
+        if (name.length < 3) return setSuErr('اكتب اسمك بالكامل');
+        if (!/^01\d{9}$/.test(phone)) return setSuErr('رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
+        if (su.pass.trim().length < 4) return setSuErr('كلمة السر 4 حروف على الأقل');
+        if (!CLOUD) { setSuErr('التسجيل محتاج الاتصال بالسحابة'); return; }
+        setSuBusy(true);
+        try {
+            const a = await signUp(CLOUD, phone, su.pass);
+            const now = Date.now();
+            const bundle: Bundle = {
+                client: {
+                    id: a.uid, userId: a.uid, name, phone, area: '', unit: '', size: 0,
+                    packageId: 'gold', notes: '', status: 'new', createdAt: now,
+                    payment: 'cash', contractType: 'package',
+                } as Client,
+                payments: [], photos: [], docs: [], msgs: [], notes: [],
+            };
+            await putBundle(CLOUD, a, a.uid, bundle);
+            await props.onCloudAuth(a);
+        } catch (e) {
+            setSuErr(e instanceof Error && e.message.includes('EMAIL_EXISTS')
+                ? 'الرقم ده عمل حساب قبل كده — استخدم «عندي حساب»'
+                : 'مش قادر أفتح الحساب دلوقتي، جرب تاني');
+        } finally {
+            setSuBusy(false);
+        }
+    };
+
     /* الإدارة ليها لوحة واحدة بس — /management — فمفيش دخول إدارة جوه تطبيق العملاء */
     const doAdmin = async () => {
         window.location.replace('/management/');
@@ -639,6 +680,32 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         );
     }
 
+    if (view === 'signup') {
+        return (
+            <Shell>
+                <div className="kb-gate">
+                    <div className="kb-gatecard">
+                        <h2 className="kb-h2">افتح حسابك</h2>
+                        <p className="kb-micro">اسمك ورقمك وكلمة سر — وبعدها تكلم المسؤول على طول من الشات.</p>
+                        <label className="kb-label">الاسم</label>
+                        <input className="kb-input" value={su.name} onChange={(e) => setSu({ ...su, name: e.target.value })} placeholder="اسمك بالكامل" />
+                        <label className="kb-label">رقم الموبايل</label>
+                        <input className="kb-input" inputMode="numeric" maxLength={14} value={su.phone} onChange={(e) => setSu({ ...su, phone: e.target.value })} placeholder="01xxxxxxxxx" />
+                        <label className="kb-label">كلمة السر</label>
+                        <input className="kb-input" type="password" value={su.pass} onChange={(e) => setSu({ ...su, pass: e.target.value })} placeholder="4 حروف على الأقل" />
+                        {suErr ? <div className="kb-err">{suErr}</div> : null}
+                        <Btn variant="primary" onClick={doSignup}>
+                            {suBusy ? 'لحظة…' : 'افتح حسابي'}
+                        </Btn>
+                        <button className="kb-linkbtn kb-mt" onClick={() => setView('login')}>
+                            عندي حساب — دخول
+                        </button>
+                    </div>
+                </div>
+            </Shell>
+        );
+    }
+
     if (view === 'login' || view === 'admin') {
         return (
             <Shell>
@@ -669,8 +736,8 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                             </div>
                         ) : null}
                         {view === 'login' ? (
-                            <button className="kb-linkbtn kb-mt" onClick={() => setView('home')}>
-                                عميل جديد — اطلب معاينة
+                            <button className="kb-linkbtn kb-mt" onClick={() => setView('signup')}>
+                                عميل جديد — افتح حساب
                             </button>
                         ) : null}
                     </div>
