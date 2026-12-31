@@ -793,6 +793,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const [showReq, setShowReq] = useState(false);
     const [rq, setRq] = useState({ area: client.area || AREAS[0], unit: client.unit || UNITS[0], size: '', packageId: client.packageId || 'gold', notes: '' });
     const [rqErr, setRqErr] = useState('');
+    const [rqItems, setRqItems] = useState<string[]>(['']);
 
     const sendRequest = () => {
         if (!rq.size || Number(rq.size) < 20) return setRqErr('اكتب مساحة الوحدة بالمتر (20 على الأقل)');
@@ -805,6 +806,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 row.size = Number(rq.size);
                 row.packageId = rq.packageId;
                 row.notes = rq.notes.trim();
+                row.unitState = rqItems.map((x) => x.trim()).filter(Boolean);
                 row.status = 'new';
             }
         });
@@ -1127,6 +1129,9 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         <div className="kb-drow"><span>المنطقة</span><b>{client.area}</b></div>
                         {client.appointment ? <div className="kb-drow"><span>ميعاد المعاينة</span><b>{client.appointment}</b></div> : null}
                         {client.notes ? <div className="kb-drow"><span>ملاحظاتك</span><b>{client.notes}</b></div> : null}
+                        {client.unitState && client.unitState.length ? (
+                            <div className="kb-drow"><span>حالة الوحدة الآن</span><b>{client.unitState.join(' · ')}</b></div>
+                        ) : null}
                     </div>
                 </div>
             ) : null}
@@ -1349,6 +1354,17 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                     <span>{fmt(p.price)} ج/م²</span>
                                 </button>
                             ))}
+                        </div>
+                        <label className="kb-label">حالة الوحدة الآن</label>
+                        <p className="kb-micro" style={{ margin: '0 0 6px' }}>اكتبها بند بند — كهرباء، سباكة، محارة، سيراميك… (اختياري)</p>
+                        <div className="kb-items">
+                            {rqItems.map((it, ii) => (
+                                <div className="kb-itemrow" key={ii}>
+                                    <input className="kb-input" value={it} placeholder="مثال: كهرباء" onChange={(e) => setRqItems(rqItems.map((x, j) => (j === ii ? e.target.value : x)))} />
+                                    <button type="button" className="kb-itemdel" aria-label="شيل البند" onClick={() => setRqItems(rqItems.length > 1 ? rqItems.filter((_, j) => j !== ii) : [''])}>×</button>
+                                </div>
+                            ))}
+                            <button type="button" className="kb-linkbtn kb-itemadd" onClick={() => setRqItems([...rqItems, ''])}>+ إضافة بند</button>
                         </div>
                         <label className="kb-label">ملاحظات</label>
                         <textarea className="kb-input" rows={2} value={rq.notes} onChange={(e) => setRq({ ...rq, notes: e.target.value })} placeholder="أي تفاصيل تحب تقولها (اختياري)" />

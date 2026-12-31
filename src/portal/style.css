@@ -637,3 +637,9 @@ textarea.kb-input { resize: none; }
   display: flex; align-items: center; justify-content: center; font-weight: 700; }
 .kb-stage.on .kb-stagenum { background: #14713F; color: #fff; }
 .kb-stylepick { font-size: 11px; color: #4A4438; background: #F3F7F2; border: 1px solid #CFE6D6; border-radius: 9px; padding: 6px 9px; margin-bottom: 8px; }
+/* unit state items */
+.kb-items { display: grid; gap: 6px; margin-bottom: 4px; }
+.kb-itemrow { display: flex; gap: 6px; align-items: center; }
+.kb-itemrow .kb-input { flex: 1; }
+.kb-itemdel { width: 34px; height: 34px; border-radius: 9px; border: 1px solid #EAD9D2; background: #FDF4F1; color: #A33A22; font-size: 16px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.kb-itemadd { justify-self: start; font-size: 11.5px; }
