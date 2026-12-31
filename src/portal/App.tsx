@@ -1522,7 +1522,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                         </a>
                                     ) : (
                                         <a className="kb-att-file" href={m.att.url} download={m.att.name} target="_blank" rel="noreferrer">
-                                            <span className="kb-att-ic">📎</span>
+                                            <span className="kb-att-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg></span>
                                             <span className="kb-att-meta">
                                                 <b>{m.att.name}</b>
                                                 <i>{Math.max(1, Math.round(m.att.size / 1024))} ك.ب</i>
@@ -1537,7 +1537,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </div>
                     {att ? (
                         <div className="kb-attprev">
-                            {att.kind === 'image' ? <img src={att.url} alt={att.name} /> : <span className="kb-att-ic">📎</span>}
+                            {att.kind === 'image' ? <img src={att.url} alt={att.name} /> : <span className="kb-att-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg></span>}
                             <b>{att.name}</b>
                             <button type="button" onClick={() => setAtt(null)} aria-label="شيل المرفق">×</button>
                         </div>
@@ -1545,7 +1545,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     <div className="kb-composer">
                         <input type="file" accept="image/*" ref={imgRef} hidden onChange={(e) => readAtt(e.target.files?.[0], 'image')} />
                         <input type="file" ref={fileRef} hidden onChange={(e) => readAtt(e.target.files?.[0], 'file')} />
-                        <button type="button" className="kb-clip" onClick={() => setPickOpen((v) => !v)} aria-label="إرفاق">📎</button>
+                        <button type="button" className="kb-clip" onClick={() => setPickOpen((v) => !v)} aria-label="إرفاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21.4 11.05 12.25 20.2a5.5 5.5 0 0 1-7.78-7.78l9.2-9.2a3.7 3.7 0 0 1 5.23 5.23l-9.2 9.2a1.85 1.85 0 0 1-2.62-2.62l8.5-8.5" /></svg></button>
                         {pickOpen ? (
                             <div className="kb-pick">
                                 <button type="button" onClick={() => imgRef.current?.click()}>صورة</button>
