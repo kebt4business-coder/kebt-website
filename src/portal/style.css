@@ -576,3 +576,7 @@ textarea.kb-input { resize: none; }
 .kapp-accountbody .kb-stickybar .kb-tstep { white-space: nowrap; }
 .kapp-accountbody .kb-stickybar .kb-track { flex-wrap: nowrap; justify-content: flex-start; }
 .kapp-accountbody .kb-stickybar .kb-tstep { flex: 0 0 auto; }
+/* one scrollable row for the journey strip (it was a 5-column grid) */
+.kapp-accountbody .kb-stickybar .kb-track { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.kapp-accountbody .kb-stickybar .kb-track:before { display: none; }
+.kapp-accountbody .kb-stickybar .kb-tstep { flex: 0 0 auto; min-width: 52px; }
