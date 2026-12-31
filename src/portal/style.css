@@ -623,3 +623,5 @@ textarea.kb-input { resize: none; }
 .kb-statuslabel { font-size: 9.5px; color: #8A8272; background: #fff; border: 1px solid #E7DFCC; border-radius: 999px; padding: 1px 7px; }
 .kb-statustitle { font-size: 12px; font-weight: 800; flex: 1; }
 .kb-statussub { display: block; font-size: 10.5px; color: #6B6455; margin-top: 4px; line-height: 1.6; }
+/* status chip in green */
+.kb-statuslabel { background: #E7F4EC !important; color: #1E7A46 !important; border-color: #CFE6D6 !important; font-weight: 700; }
