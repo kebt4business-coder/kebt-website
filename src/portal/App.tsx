@@ -742,15 +742,28 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const TABS_ALL: Tab[] = ['overview', 'contract', 'project', 'items', 'payments', 'photos', 'docs', 'chat', 'me'];
     const [tab, setTabState] = useState<Tab>(() => {
         try {
-            const saved = sessionStorage.getItem('kb-tab') as Tab | null;
+            const saved = localStorage.getItem('kb-tab') as Tab | null;
             if (saved && TABS_ALL.includes(saved)) return saved;
         } catch { /* ignore */ }
         return 'overview';
     });
     const setTab = (t: Tab) => {
         setTabState(t);
-        try { sessionStorage.setItem('kb-tab', t); } catch { /* ignore */ }
+        try { localStorage.setItem('kb-tab', t); localStorage.setItem('kb-scroll-' + t, '0'); } catch { /* ignore */ }
     };
+    /* restore the scroll position of the tab we come back to */
+    useEffect(() => {
+        const sc = document.querySelector('.kapp-accountbody') as HTMLElement | null;
+        if (!sc) return;
+        let saved = 0;
+        try { saved = Number(localStorage.getItem('kb-scroll-' + tab) || 0) || 0; } catch { /* ignore */ }
+        sc.scrollTop = saved;
+        const onScroll = () => {
+            try { localStorage.setItem('kb-scroll-' + tab, String(Math.round(sc.scrollTop))); } catch { /* ignore */ }
+        };
+        sc.addEventListener('scroll', onScroll, { passive: true });
+        return () => sc.removeEventListener('scroll', onScroll);
+    }, [tab]);
     /* pull to refresh */
     const [ptr, setPtr] = useState(0);
     const [ptrBusy, setPtrBusy] = useState(false);
@@ -916,6 +929,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 {(
                     [
                         ['overview', 'نظرة عامة'],
+                        ['contract', 'مرحلة التعاقد'],
                         ['project', unitTab],
                         ['items', 'مراحل التنفيذ'],
                         ['payments', 'المدفوعات'],
@@ -930,13 +944,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </button>
                 ))}
             </nav>
-            {hasRequest ? (
-                <button className="kb-contractbtn" onClick={() => setTab('contract')}>
-                    <span className="kb-cbmain">مراحل التعاقد</span>
-                    <span className="kb-cbsub">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
-                    <span className="kb-cbarw">‹</span>
-                </button>
-            ) : null}
             {hasRequest ? (
                 <div className="kb-ovsum">
                     {project ? (
@@ -953,45 +960,9 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             </div>
 
             {tab === 'contract' && hasRequest ? (
-                <div className="kb-ccard kb-contract">
-                    <div className="kb-cchead">
-                        <h3>مراحل التعاقد</h3>
-                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
-                    </div>
-                    <div className="kb-csteps">
-                        {cSteps.map((s2, i2) => {
-                            const state = s2.done ? 'done' : i2 === cNowIdx ? 'now' : 'next';
-                            return (
-                                <div key={i2} className={'kb-cstep ' + state}>
-                                    <span className="kb-cnum">{s2.done ? <Tick /> : i2 + 1}</span>
-                                    <span className="kb-clabel">{s2.label}</span>
-                                    <span className="kb-cwho">{s2.who}</span>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
             ) : null}
 
             {tab === 'overview' && !hasRequest ? (
-                <div className="kb-ccard kb-contract">
-                    <div className="kb-cchead">
-                        <h3>مراحل التعاقد</h3>
-                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
-                    </div>
-                    <div className="kb-csteps">
-                        {cSteps.map((s3, i3) => {
-                            const state = s3.done ? 'done' : i3 === cNowIdx ? 'now' : 'next';
-                            return (
-                                <div key={i3} className={'kb-cstep ' + state}>
-                                    <span className="kb-cnum">{s3.done ? <Tick /> : i3 + 1}</span>
-                                    <span className="kb-clabel">{s3.label}</span>
-                                    <span className="kb-cwho">{s3.who}</span>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
                 <div className="kb-ccard kb-noreq">
                     <b className="kb-noreqtitle">لا يوجد طلب</b>
                     <p>
@@ -1035,24 +1006,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
                 ) : null}
                 <div className="kb-ccard">
-                <div className="kb-ccard kb-contract">
-                    <div className="kb-cchead">
-                        <h3>مراحل التعاقد</h3>
-                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
-                    </div>
-                    <div className="kb-csteps">
-                        {cSteps.map((s3, i3) => {
-                            const state = s3.done ? 'done' : i3 === cNowIdx ? 'now' : 'next';
-                            return (
-                                <div key={i3} className={'kb-cstep ' + state}>
-                                    <span className="kb-cnum">{s3.done ? <Tick /> : i3 + 1}</span>
-                                    <span className="kb-clabel">{s3.label}</span>
-                                    <span className="kb-cwho">{s3.who}</span>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
                     <div className="kb-who">
                         <span className="kb-whoname">{client.name}</span>
                         <span className="kb-whophone" dir="ltr">{client.phone}</span>
