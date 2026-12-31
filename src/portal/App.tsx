@@ -256,7 +256,7 @@ export function App() {
 function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin: (s: Session) => void; onCloudAuth: (a: AuthSession) => Promise<void>; say: (m: string) => void }) {
     const [view, setView] = useState<'home' | 'login' | 'admin'>('login');
     const [done, setDone] = useState<{ clientId: string; no: number } | null>(null);
-    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '', payment: 'cash' as 'cash' | 'installment' });
+    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '', payment: 'cash' as 'cash' | 'installment', contractType: 'package' as 'package' | 'supervision' });
     const [err, setErr] = useState('');
     const [pass, setPass] = useState('');
     const [login, setLogin] = useState({ login: '', pass: '' });
@@ -447,7 +447,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
             d.clients.push({
                 id: clientId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
                 size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
-                status: 'new', createdAt: Date.now(), payment: form.payment,
+                status: 'new', createdAt: Date.now(), payment: form.payment, contractType: form.contractType,
             });
         });
         if (CLOUD) {
@@ -456,7 +456,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                 client: {
                     id: leadId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
                     size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
-                    status: 'new', createdAt: Date.now(), payment: form.payment,
+                    status: 'new', createdAt: Date.now(), payment: form.payment, contractType: form.contractType,
                 },
                 payments: [], photos: [], docs: [], msgs: [], notes: [],
             });
@@ -687,6 +687,11 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                                 <span>{fmt(p.price)} ج/م²</span>
                             </button>
                         ))}
+                    </div>
+                    <label className="kb-label">نوع التعاقد</label>
+                    <div className="kb-chips">
+                        <Chip on={form.contractType === 'package'} onClick={() => set('contractType', 'package')}>باقة كاملة</Chip>
+                        <Chip on={form.contractType === 'supervision'} onClick={() => set('contractType', 'supervision')}>إشراف فقط</Chip>
                     </div>
                     <label className="kb-label">طريقة الدفع</label>
                     <div className="kb-chips">
@@ -1002,31 +1007,36 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </div>
                 </div>
                 <div className="kb-ccard">
-                    <div className="kb-cgrid">
-                        <div className="kb-cbox">
-                            <h3>طلبك</h3>
-                            <div className="kb-drow"><span>الباكدج</span><b>{pkgOf(client.packageId).name} — {fmt(pkgOf(client.packageId).price)} ج/م²</b></div>
-                            <div className="kb-drow"><span>المساحة</span><b>{client.size} م²</b></div>
-                            <div className="kb-drow"><span>الوحدة</span><b>{client.unit}</b></div>
-                            <div className="kb-drow"><span>المنطقة</span><b>{client.area}</b></div>
-                            {client.appointment ? <div className="kb-drow"><span>ميعاد المعاينة</span><b>{client.appointment}</b></div> : null}
-                            {client.notes ? <div className="kb-drow"><span>ملاحظاتك</span><b>{client.notes}</b></div> : null}
-                        </div>
-                        <div className="kb-cbox">
-                            <h3>{project ? 'مشروعك' : 'الخطوة الجاية'}</h3>
+                    <div className="kb-who">
+                        <span className="kb-whoname">{client.name}</span>
+                        <span className="kb-whophone" dir="ltr">{client.phone}</span>
+                    </div>
+                    <div className="kb-tiles">
+                        <button className="kb-tile" onClick={() => setTab('unit')}>
+                            <span className="kb-tilehead">بيانات الشقة <i className="kb-tilearrow">‹</i></span>
+                            <b>{client.unit} · {client.size} م²</b>
+                            <span className="kb-tilesub">{client.area}</span>
+                        </button>
+                        <button className="kb-tile" onClick={() => setTab('plan')}>
+                            <span className="kb-tilehead">الباقة المختارة <i className="kb-tilearrow">‹</i></span>
+                            <b>{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط' : pkgOf(client.packageId).name}</b>
+                            <span className="kb-tilesub">{(client.contractType ?? 'package') === 'supervision' ? 'بدون توريد خامات' : fmt(pkgOf(client.packageId).price) + ' ج/م²'}</span>
+                        </button>
+                        <button className="kb-tile" onClick={() => setTab('project')}>
+                            <span className="kb-tilehead">{project ? 'مشروعك' : 'الخطوة الجاية'} <i className="kb-tilearrow">‹</i></span>
                             {project ? (
                                 <>
-                                    <div className="kb-drow"><span>إجمالي المشروع</span><b>{fmt(project.total)} ج</b></div>
-                                    <div className="kb-drow"><span>المدفوع</span><b>{fmt(paid)} ج</b></div>
-                                    <div className="kb-drow"><span>الباقي</span><b>{fmt(Math.max(0, project.total - paid))} ج</b></div>
-                                    <div className="kb-drow"><span>المرحلة</span><b>{STAGES[STAGE_INDEX[project.stage]].label}</b></div>
+                                    <b>{fmt(Math.max(0, project.total - paid))} ج باقي</b>
+                                    <span className="kb-tilesub">{STAGES[STAGE_INDEX[project.stage]].label}</span>
                                 </>
                             ) : (
-                                <p className="kb-empty2">
-                                    لسه بنرتب معاك المعاينة. أول ما تتعاقد، المشروع بيتفتح هنا بمراحله ومدفوعاته.
-                                </p>
+                                <>
+                                    <b>المعاينة</b>
+                                    <span className="kb-tilesub">لسه بنرتب الميعاد</span>
+                                </>
                             )}
-                        </div>
+                        </button>
+                    </div>
                     </div>
                     <div className="kb-quick">
                         <button onClick={() => setTab('photos')}>صور التنفيذ ({photos.length})</button>
@@ -1036,6 +1046,39 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
                 </div>
                 </>
+            ) : null}
+
+            {tab === 'unit' && hasRequest ? (
+                <div className="kb-ccard">
+                    <div className="kb-cchead">
+                        <h3>بيانات الشقة</h3>
+                        <button className="kb-linkbtn" onClick={() => setTab('overview')}>رجوع للنظرة</button>
+                    </div>
+                    <div className="kb-rows">
+                        <div className="kb-drow"><span>نوع الوحدة</span><b>{client.unit}</b></div>
+                        <div className="kb-drow"><span>المساحة</span><b>{client.size} م²</b></div>
+                        <div className="kb-drow"><span>المنطقة</span><b>{client.area}</b></div>
+                        {client.appointment ? <div className="kb-drow"><span>ميعاد المعاينة</span><b>{client.appointment}</b></div> : null}
+                        {client.notes ? <div className="kb-drow"><span>ملاحظاتك</span><b>{client.notes}</b></div> : null}
+                    </div>
+                </div>
+            ) : null}
+
+            {tab === 'plan' && hasRequest ? (
+                <div className="kb-ccard">
+                    <div className="kb-cchead">
+                        <h3>الباقة المختارة</h3>
+                        <button className="kb-linkbtn" onClick={() => setTab('overview')}>رجوع للنظرة</button>
+                    </div>
+                    <div className="kb-rows">
+                        <div className="kb-drow"><span>نوع التعاقد</span><b>{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط' : 'باقة كاملة'}</b></div>
+                        <div className="kb-drow"><span>الباقة</span><b>{pkgOf(client.packageId).name}</b></div>
+                        <div className="kb-drow"><span>سعر المتر</span><b>{fmt(pkgOf(client.packageId).price)} ج/م²</b></div>
+                        <div className="kb-drow"><span>المساحة</span><b>{client.size} م²</b></div>
+                        <div className="kb-drow"><span>التقدير</span><b>{fmt(pkgOf(client.packageId).price * (client.size || 0))} ج</b></div>
+                        <div className="kb-drow"><span>طريقة الدفع</span><b>{(client.payment ?? 'cash') === 'cash' ? 'كاش' : 'تقسيط'}</b></div>
+                    </div>
+                </div>
             ) : null}
 
             {tab === 'project' && hasRequest ? (

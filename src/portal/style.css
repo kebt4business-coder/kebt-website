@@ -599,3 +599,15 @@ textarea.kb-input { resize: none; }
 .kb-cstep.now .kb-cwho { color: #CFC6B2; }
 /* pull to refresh */
 .kb-ptr { display: flex; align-items: center; justify-content: center; font-size: 10.5px; color: #8A8272; overflow: hidden; transition: height .12s ease; }
+/* overview = project summary: who + tappable tiles */
+.kb-who { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 9px; }
+.kb-whoname { font-size: 12px; font-weight: 700; }
+.kb-whophone { font-size: 11px; color: #6B6455; }
+.kb-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kb-tile { text-align: right; background: #fff; border: 1px solid #EAE3D3; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+.kb-tile:active { background: #FBF8F0; }
+.kb-tile:first-child { grid-column: 1 / -1; }
+.kb-tilehead { font-size: 10px; color: #8A8272; display: flex; align-items: center; justify-content: space-between; }
+.kb-tilearrow { font-style: normal; font-size: 14px; color: #C9C0AC; transform: rotate(-90deg); }
+.kb-tile b { font-size: 12.5px; }
+.kb-tilesub { font-size: 10px; color: #8A8272; }

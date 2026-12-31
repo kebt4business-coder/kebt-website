@@ -41,6 +41,7 @@ export type Client = {
     packageId: string; notes: string; status: ReqStatus; createdAt: number;
     appointment?: string; projectId?: string; userId?: string;
     payment?: 'cash' | 'installment';
+    contractType?: 'package' | 'supervision';
 };
 export type StageRow = { id: Stage; done: boolean; at?: number };
 export type Item = { id: string; label: string; done: boolean; at?: number };
