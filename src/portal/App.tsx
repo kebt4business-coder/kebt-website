@@ -960,6 +960,24 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             </div>
 
             {tab === 'contract' && hasRequest ? (
+                <div className="kb-ccard kb-contract">
+                    <div className="kb-cchead">
+                        <h3>مراحل التعاقد</h3>
+                        <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
+                    </div>
+                    <div className="kb-csteps">
+                        {cSteps.map((st, si) => {
+                            const state = st.done ? 'done' : si === cNowIdx ? 'now' : 'next';
+                            return (
+                                <div key={si} className={'kb-cstep ' + state}>
+                                    <span className="kb-cnum">{st.done ? <Tick /> : si + 1}</span>
+                                    <span className="kb-clabel">{st.label}</span>
+                                    <span className="kb-cwho">{st.who}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
             ) : null}
 
             {tab === 'overview' && !hasRequest ? (
@@ -1035,7 +1053,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                 </>
                             )}
                         </button>
-                    </div>
                     </div>
                     <div className="kb-quick">
                         <button onClick={() => setTab('photos')}>صور التنفيذ ({photos.length})</button>
