@@ -996,6 +996,11 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const nextStepLabel = cNowIdx === -1
         ? 'بداية التنفيذ'
         : cSteps[cNowIdx + 1]?.label ?? 'بداية التنفيذ';
+    /* شريط رحلة العميل: 7 خطوات، الأخضر بيتحرك مع حالة العميل من اللوحة */
+    const JOURNEY_STEPS = ['الطلب وصل', 'تم التواصل', 'المعاينة', 'المقايسة', 'الموافقة', 'مقدم التعاقد', 'التعاقد'];
+    const JOURNEY_AT: Record<string, number> = { new: 1, contacted: 2, visit: 3, deal: 5, working: 7, lost: 1 };
+    const journeyNow = JOURNEY_AT[client.status] ?? 1;
+
     const statusNow = cNowIdx === -1 ? { title: 'التعاقد خلص', sub: 'مبروك — المشروع بدأ وهتلاقي مراحله في تاب مراحل التنفيذ.' } : STATUS_COPY[cNowIdx];
     const cNow = cNowIdx === -1 ? cSteps[cSteps.length - 1].label : cSteps[cNowIdx].label;
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
@@ -1456,6 +1461,16 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
 
             {tab === 'chat' ? (
                 <div className="kb-ccard kb-chatcard">
+                    <div className="kb-journey" dir="rtl" aria-label="رحلة طلبك">
+                        <div className="kb-jtrack">
+                            {JOURNEY_STEPS.map((label, i) => (
+                                <div key={label} className={'kb-jstep' + (i < journeyNow ? ' done' : '') + (i === journeyNow - 1 ? ' now' : '')}>
+                                    <span className="kb-jdot">{i + 1}</span>
+                                    <span className="kb-jlabel">{label}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                     <div className="kb-chathead">
                         <span className="kb-chatava">{'ا'}</span>
                         <span className="kb-chatwho">
