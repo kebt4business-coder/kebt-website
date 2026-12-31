@@ -70,11 +70,15 @@ export type Payment = {
 };
 export type Photo = { id: string; clientId: string; projectId: string; url: string; label: string; at: number };
 export type Doc = { id: string; clientId: string; projectId?: string; name: string; kind: 'contract' | 'other'; url?: string; at: number };
+export type MsgAtt = { kind: 'image' | 'file'; name: string; size: number; mime: string; url: string };
 export type Msg = {
     id: string; clientId: string; from: Role; text: string; at: number;
     /* who wrote it, kept ready for the admin side of the conversation */
     sender?: Role; fromAdmin?: boolean;
+    /* مرفق واحد مع الرسالة: صورة أو ملف، متخزن جوه الداتابيز نفسها (data URL) */
+    att?: MsgAtt;
 };
+export const ATT_MAX_KB = 200;
 export type Note = { id: string; clientId: string; text: string; at: number };
 
 export type DB = {

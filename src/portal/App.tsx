@@ -7,11 +7,11 @@ import {
 } from './cloud';
 import { Btn, Chip, Tick } from './ui';
 import {
-    AREAS, DB, PACKAGES, Session, STAGES, STAGE_INDEX, STATUS_LABEL, UNITS,
-    dayLabel, fmt, hashPass, imageToDataUrl, loadDB, makeSalt, pkgOf, readSession, saveDB, seedDB, storageMode,
+    AREAS, DB, PACKAGES, Session, STAGES, STAGE_INDEX, STATUS_LABEL, UNITS, ATT_MAX_KB,
+    dayLabel, fileToDataUrl, fmt, hashPass, imageToDataUrl, loadDB, makeSalt, pkgOf, readSession, saveDB, seedDB, storageMode,
     timeLabel, uid, writeSession, SEED_ADMIN, SEED_CLIENT,
 } from './db';
-import type { Client, Msg, Payment } from './db';
+import type { Client, Msg, MsgAtt, Payment } from './db';
 import type { Bundle } from './cloud';
 
 /* ---------------- app shell ---------------- */
@@ -1047,13 +1047,32 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         if (el) el.scrollTop = el.scrollHeight;
     }, [tab, msgs.length]);
 
+    const [att, setAtt] = useState<MsgAtt | null>(null);
+    const imgRef = useRef<HTMLInputElement | null>(null);
+    const fileRef = useRef<HTMLInputElement | null>(null);
+    const [pickOpen, setPickOpen] = useState(false);
+    const [attBusy, setAttBusy] = useState(false);
+    const readAtt = async (f: File | undefined, kind: 'image' | 'file') => {
+        if (!f) return;
+        setPickOpen(false);
+        if (f.size > ATT_MAX_KB * 1024 && kind === 'file') { say('الملف أكبر من ' + ATT_MAX_KB + ' كيلوبايت'); return; }
+        setAttBusy(true);
+        try {
+            const url = kind === 'image' ? await imageToDataUrl(f, 1000, 0.7) : await fileToDataUrl(f);
+            if (url.length > ATT_MAX_KB * 1024 * 1.6) { say('المرفق كبير — جرّب حاجة أصغر'); return; }
+            setAtt({ kind, name: f.name || (kind === 'image' ? 'صورة' : 'ملف'), size: f.size, mime: f.type || 'application/octet-stream', url });
+        } catch { say('مش قادر أقرا الملف ده'); }
+        finally { setAttBusy(false); }
+    };
     const sendMsg = () => {
-        if (!msg.trim()) return;
+        if (!msg.trim() && !att) return;
         const text = msg.trim();
+        const a = att;
         update((d) => {
-            d.msgs.push({ id: uid('m-'), clientId: client.id, from: 'client', sender: 'client', fromAdmin: false, text, at: Date.now() });
+            d.msgs.push({ id: uid('m-'), clientId: client.id, from: 'client', sender: 'client', fromAdmin: false, text, at: Date.now(), ...(a ? { att: a } : {}) });
         });
         setMsg('');
+        setAtt(null);
         say('وصلت لكارما');
     };
 
@@ -1496,13 +1515,44 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         )}
                         {msgs.map((m: Msg) => (
                             <div key={m.id} className={'kb-bub ' + ((m.fromAdmin ?? m.from === 'admin') ? 'them' : 'me')}>
-                                <p>{m.text}</p>
+                                {m.att ? (
+                                    m.att.kind === 'image' ? (
+                                        <a className="kb-att-img" href={m.att.url} target="_blank" rel="noreferrer">
+                                            <img src={m.att.url} alt={m.att.name} />
+                                        </a>
+                                    ) : (
+                                        <a className="kb-att-file" href={m.att.url} download={m.att.name} target="_blank" rel="noreferrer">
+                                            <span className="kb-att-ic">📎</span>
+                                            <span className="kb-att-meta">
+                                                <b>{m.att.name}</b>
+                                                <i>{Math.max(1, Math.round(m.att.size / 1024))} ك.ب</i>
+                                            </span>
+                                        </a>
+                                    )
+                                ) : null}
+                                {m.text ? <p>{m.text}</p> : null}
                                 <span>{timeLabel(m.at)}</span>
                             </div>
                         ))}
                     </div>
+                    {att ? (
+                        <div className="kb-attprev">
+                            {att.kind === 'image' ? <img src={att.url} alt={att.name} /> : <span className="kb-att-ic">📎</span>}
+                            <b>{att.name}</b>
+                            <button type="button" onClick={() => setAtt(null)} aria-label="شيل المرفق">×</button>
+                        </div>
+                    ) : null}
                     <div className="kb-composer">
-                        <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="اكتب رسالتك للمسؤول…" onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
+                        <input type="file" accept="image/*" ref={imgRef} hidden onChange={(e) => readAtt(e.target.files?.[0], 'image')} />
+                        <input type="file" ref={fileRef} hidden onChange={(e) => readAtt(e.target.files?.[0], 'file')} />
+                        <button type="button" className="kb-clip" onClick={() => setPickOpen((v) => !v)} aria-label="إرفاق">📎</button>
+                        {pickOpen ? (
+                            <div className="kb-pick">
+                                <button type="button" onClick={() => imgRef.current?.click()}>صورة</button>
+                                <button type="button" onClick={() => fileRef.current?.click()}>ملف</button>
+                            </div>
+                        ) : null}
+                        <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={attBusy ? 'بحمّل المرفق…' : 'اكتب رسالتك للمسؤول…'} onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
                         <button type="button" className="kb-send" onClick={sendMsg} aria-label="ابعت">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4Z" /></svg>
                         </button>
