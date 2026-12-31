@@ -362,15 +362,6 @@ export function AppScreen() {
   const phoneOk = /^01\d{9}$/.test(form.phone.replace(/\D/g, ''));
   const supPhoneOk = /^01\d{9}$/.test(sup.phone.replace(/\D/g, ''));
   const supReady = sup.name.trim().length > 1 && supPhoneOk && sup.region !== '';
-  const supMsg = [
-    greet(sup.name.trim(), sup.phone.trim()),
-    '',
-    `المساحة: ${sup.area || '-'} م²`,
-    `المنطقة: ${sup.region || '-'}`,
-    `حالة الوحدة الآن: ${supItems.map((x) => x.trim()).filter(Boolean).join(' · ') || '-'}`,
-    `المطلوب: ${sup.need.trim() || '-'}`,
-    'نسبة الإشراف: 15% على إجمالي التكلفة الفعلية',
-  ].join('\n');
   const ready = form.name.trim().length > 1 && phoneOk && form.region !== '';
   const bookMsg = [
     greet(form.name.trim(), form.phone.trim()),
@@ -591,12 +582,24 @@ export function AppScreen() {
                       </div>
                     </div>
                     <p className="kapp-fee-line">نسبة الإشراف <bdi dir="ltr">15%</bdi> على إجمالي التكلفة الفعلية.</p>
-                    {supReady ? (
-                      <a className="kapp-btn kapp-btn--ink" style={{ marginTop: 'auto' }} href={`${WA}?text=${encodeURIComponent(supMsg)}`} target="_blank" rel="noreferrer">{I.wa(16)} إرسال طلب المقايسة</a>
-                    ) : (
-                      <button type="button" className="kapp-btn kapp-btn--ink is-off" style={{ marginTop: 'auto' }} disabled>{I.wa(16)} إرسال طلب المقايسة</button>
-                    )}
-                    <p className="kapp-note" style={{ marginTop: 10 }}>{supReady ? 'سيُفتح واتساب والطلب جاهز، ثم ترسل الرسالة بنفسك.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة لإرسال الطلب.'}</p>
+                    <button
+                      type="button"
+                      className={'kapp-btn kapp-btn--ink' + (supReady ? '' : ' is-off')}
+                      style={{ marginTop: 'auto' }}
+                      disabled={!supReady}
+                      onClick={() => {
+                        try {
+                          localStorage.setItem('kb-sup-req', JSON.stringify({
+                            name: sup.name.trim(), phone: sup.phone.trim(), area: sup.area,
+                            region: sup.region, need: sup.need.trim(),
+                            items: supItems.map((x) => x.trim()).filter(Boolean),
+                          }));
+                        } catch { /* ignore */ }
+                        window.location.hash = '#account';
+                        go('account');
+                      }}
+                    >إرسال طلب المقايسة</button>
+                    <p className="kapp-note" style={{ marginTop: 10 }}>{supReady ? 'الطلب هيتسجل في حسابك — خطوة واحدة بس: كلمة السر.' : 'الاسم ورقم الهاتف والمنطقة مطلوبة لإرسال الطلب.'}</p>
                   </div>
                 </>
               )}

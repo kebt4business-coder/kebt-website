@@ -430,11 +430,32 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
 
     const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
-    const submit = () => {
-        const phone = digits(form.phone);
-        if (form.name.trim().length < 3) return setErr('اكتب اسمك بالكامل');
-        if (!phoneOk(form.phone)) return setErr('رقم الموبايل لازم 11 رقم بالظبط ويبدأ بـ 01 — مثال: 01012345678');
-        if (!form.size || Number(form.size) < 20) return setErr('اكتب مساحة الوحدة بالمتر');
+    /* the supervision form on the site hands its request over here: prefill and submit it,
+       so the visitor lands straight on the «كلمة السر بتاعتك» step */
+    useEffect(() => {
+        let raw: { name?: string; phone?: string; area?: string; region?: string; need?: string; items?: string[] } | null = null;
+        try { raw = JSON.parse(localStorage.getItem('kb-sup-req') || 'null'); } catch { /* ignore */ }
+        if (!raw || !raw.name || !raw.phone) return;
+        localStorage.removeItem('kb-sup-req');
+        const phone = String(raw.phone).replace(/\D/g, '');
+        if (!/^01\d{9}$/.test(phone) || !raw.area) {
+            setErr('الاسم والموبايل والمساحة مطلوبة — كمّل بياناتك هنا');
+            return;
+        }
+        submit({
+            name: String(raw.name), phone, area: raw.region || AREAS[0], unit: 'شقة',
+            size: String(raw.area), packageId: 'gold', notes: String(raw.need || ''),
+            payment: 'cash', contractType: 'supervision',
+            unitState: (raw.items || []).map((x) => String(x).trim()).filter(Boolean),
+        });
+    }, []);
+
+    const submit = (src?: { name: string; phone: string; area: string; unit: string; size: string; packageId: string; notes: string; payment: 'cash' | 'installment'; contractType: 'package' | 'supervision'; unitState?: string[] }) => {
+        const f = src || { ...form, unitState: undefined as string[] | undefined };
+        const phone = digits(f.phone);
+        if (f.name.trim().length < 3) return setErr('اكتب اسمك بالكامل');
+        if (!phoneOk(f.phone)) return setErr('رقم الموبايل لازم 11 رقم بالظبط ويبدأ بـ 01 — مثال: 01012345678');
+        if (!f.size || Number(f.size) < 20) return setErr('اكتب مساحة الوحدة بالمتر');
         if (props.db.clients.some((c) => c.phone === phone)) {
             setErr('الرقم ده عنده حساب بالفعل — اضغط «عندي حساب» تحت');
             return;
@@ -445,18 +466,18 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         props.update((d) => {
             d.requestNo = no;
             d.clients.push({
-                id: clientId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
-                size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
-                status: 'new', createdAt: Date.now(), payment: form.payment, contractType: form.contractType,
+                id: clientId, name: f.name.trim(), phone, area: f.area, unit: f.unit,
+                size: Number(f.size), packageId: f.packageId, notes: f.notes.trim(),
+                status: 'new', createdAt: Date.now(), payment: f.payment, contractType: f.contractType, unitState: f.unitState,
             });
         });
         if (CLOUD) {
             const leadId = 'lead-' + phone;
             void postLead(CLOUD, leadId, {
                 client: {
-                    id: leadId, name: form.name.trim(), phone, area: form.area, unit: form.unit,
-                    size: Number(form.size), packageId: form.packageId, notes: form.notes.trim(),
-                    status: 'new', createdAt: Date.now(), payment: form.payment, contractType: form.contractType,
+                    id: leadId, name: f.name.trim(), phone, area: f.area, unit: f.unit,
+                    size: Number(f.size), packageId: f.packageId, notes: f.notes.trim(),
+                    status: 'new', createdAt: Date.now(), payment: f.payment, contractType: f.contractType, unitState: f.unitState,
                 },
                 payments: [], photos: [], docs: [], msgs: [], notes: [],
             });
@@ -878,6 +899,25 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
     const steps = execStarted ? execSteps : contractSteps;
     const nowStep = steps.find((x) => !x.done)?.label || steps[steps.length - 1].label;
+
+    /* an existing client who sent the supervision form from the site: attach it to their account */
+    useEffect(() => {
+        let raw: { phone?: string; area?: string; region?: string; need?: string; items?: string[] } | null = null;
+        try { raw = JSON.parse(localStorage.getItem('kb-sup-req') || 'null'); } catch { /* ignore */ }
+        if (!raw || String(raw.phone || '').replace(/\D/g, '') !== client.phone) return;
+        localStorage.removeItem('kb-sup-req');
+        update((d) => {
+            const row = d.clients.find((c) => c.id === client.id);
+            if (!row) return;
+            row.contractType = 'supervision';
+            if (raw.area) row.size = Number(raw.area) || row.size;
+            if (raw.region) row.area = raw.region;
+            if (raw.need) row.notes = raw.need;
+            const items = (raw.items || []).map((x) => String(x).trim()).filter(Boolean);
+            if (items.length) row.unitState = items;
+            row.status = 'new';
+        });
+    }, [client.id, client.phone]);
 
     /* a style picked on the «الطرز» screen is stored locally until the client
        signs in — attach it to their request once, then it lives on the bundle */
