@@ -877,6 +877,19 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const steps = execStarted ? execSteps : contractSteps;
     const nowStep = steps.find((x) => !x.done)?.label || steps[steps.length - 1].label;
 
+    /* a style picked on the «الطرز» screen is stored locally until the client
+       signs in — attach it to their request once, then it lives on the bundle */
+    useEffect(() => {
+        let picked: { name?: string } | null = null;
+        try { picked = JSON.parse(localStorage.getItem('kb-style') || 'null'); } catch { /* ignore */ }
+        const name = picked?.name;
+        if (!name || client.styleChoice === name) return;
+        update((d) => {
+            const row = d.clients.find((c) => c.id === client.id);
+            if (row) row.styleChoice = name;
+        });
+    }, [client.id, client.styleChoice]);
+
     const sendMsg = () => {
         if (!msg.trim()) return;
         const text = msg.trim();
@@ -978,6 +991,9 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         <h3>مراحل التعاقد</h3>
                         <span className="kb-ccnow">{cNowIdx === -1 ? 'التعاقد خلص' : 'إنت دلوقتي في: ' + cNow}</span>
                     </div>
+                    {client.styleChoice ? (
+                        <div className="kb-stylepick">الطراز المختار: <b>{client.styleChoice}</b></div>
+                    ) : null}
                     <div className="kb-csteps">
                         {cSteps.map((st, si) => {
                             const state = st.done ? 'done' : si === cNowIdx ? 'now' : 'next';

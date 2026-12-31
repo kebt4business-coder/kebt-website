@@ -59,3 +59,7 @@
 .kb-skelcard { border: 1px solid #EFE9DC; border-radius: 14px; padding: 14px; display: grid; gap: 10px; background: #fff; }
 @keyframes kbShim { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .kapp-accountskel { padding: 14px 14px 0; background: #FFFDF8; }
+.kapp-style-msg { background: #E7F4EC; border: 1px solid #CFE6D6; color: #14713F; font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 10px; margin-bottom: 10px; }
+.kapp-style-chosen { background: #F3F7F2; border: 1px solid #CFE6D6; border-radius: 10px; padding: 9px 11px; display: grid; gap: 3px; }
+.kapp-style-chosen b { font-size: 12.5px; color: #14713F; }
+.kapp-style-chosen span { font-size: 10.5px; color: #4A4438; }

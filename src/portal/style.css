@@ -636,3 +636,4 @@ textarea.kb-input { resize: none; }
 .kb-stagenum { width: 16px; height: 16px; border-radius: 50%; background: #F1EDE2; color: #6B6455; font-size: 9px;
   display: flex; align-items: center; justify-content: center; font-weight: 700; }
 .kb-stage.on .kb-stagenum { background: #14713F; color: #fff; }
+.kb-stylepick { font-size: 11px; color: #4A4438; background: #F3F7F2; border: 1px solid #CFE6D6; border-radius: 9px; padding: 6px 9px; margin-bottom: 8px; }

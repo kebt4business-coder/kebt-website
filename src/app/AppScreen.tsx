@@ -237,6 +237,17 @@ export function AppScreen() {
   const [months, setMonths] = useState(24);
   const [form, setForm] = useState({ name: '', phone: '', area: '', region: '' });
   const [booting, setBooting] = useState(true);
+  /* the style the client picked on the «الطرز» screen — saved locally, then
+     attached to their request by the client app once they are signed in */
+  const [chosenStyle, setChosenStyle] = useState<string>(() => {
+    try { return (JSON.parse(localStorage.getItem('kb-style') || 'null') || {}).id || ''; } catch { return ''; }
+  });
+  const [styleMsg, setStyleMsg] = useState('');
+  const pickStyle = (st: { id: string; name: string }) => {
+    try { localStorage.setItem('kb-style', JSON.stringify({ id: st.id, name: st.name, at: Date.now() })); } catch { /* ignore */ }
+    setChosenStyle(st.id);
+    setStyleMsg('تم اختيار طراز ' + st.name + ' — هتلاقيه في اختياراتك جوه طلبك.');
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setBooting(false), 1450);
@@ -361,10 +372,7 @@ export function AppScreen() {
     ? [greet(knownName, knownPhone), '', 'أرغب في الاستفسار عن خدمات التشطيب ومواعيد المعاينة'].join('\n')
     : GREET_PLAIN;
   const contactHref = `${WA}?text=${encodeURIComponent(contactMsg)}`;
-  const styleHref = (styleName: string) => {
-    const head = knownName.length > 1 && knownPhone ? greet(knownName, knownPhone) : GREET_ONLY;
-    return `${WA}?text=${encodeURIComponent([head, '', `أرغب في طراز ${styleName}`].join('\n'))}`;
-  };
+
 
   if (screen === 'account') {
     return (
@@ -688,6 +696,7 @@ export function AppScreen() {
                   <Head title="الطرز" onBack={go('home')} />
                   <div className="kapp-pad" style={{ paddingTop: 14 }}>
                     <p className="kapp-style-disclaimer">تصورات تصميمية لكل طراز — ليست مشاريع منفذة.</p>
+                    {styleMsg ? <div className="kapp-style-msg">{styleMsg}</div> : null}
                     <div className="kapp-stack">
                       {STYLES.map((st) => (
                         <div className="kapp-card kapp-style" key={st.id}>
@@ -696,7 +705,14 @@ export function AppScreen() {
                           <p className="kapp-style-line">{st.def}</p>
                           <p className="kapp-style-line">{st.who}</p>
                           <p className="kapp-style-pkg">{st.pkgs}</p>
-                          <a className="kapp-btn kapp-btn--ink" href={styleHref(st.name)} target="_blank" rel="noreferrer">{I.wa(15)} أرغب في هذا الطراز</a>
+                          {chosenStyle === st.id ? (
+                            <div className="kapp-style-chosen">
+                              <b>✓ طراز {st.name} مختار</b>
+                              <span>مسجل في اختياراتك جوه طلبك — تقدر تغيّره في أي وقت.</span>
+                            </div>
+                          ) : (
+                            <button type="button" className="kapp-btn kapp-btn--ink" onClick={() => pickStyle(st)}>أرغب في هذا الطراز</button>
+                          )}
                         </div>
                       ))}
                     </div>
