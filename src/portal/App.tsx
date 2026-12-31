@@ -177,7 +177,7 @@ export function App() {
                 /* offline or token hiccup: try again on the next tick */
             }
         };
-        const id = window.setInterval(tick, 12000);
+        const id = window.setInterval(tick, 5000);
         return () => {
             alive = false;
             window.clearInterval(id);
