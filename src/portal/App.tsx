@@ -20,8 +20,7 @@ const CLOUD = readCloudCfg();
 /* a request that reached the «كلمة السر» step but was never finished: it lives only
    in this browser until the password is set, so nothing lands on the board meanwhile */
 /* رقم الطلب بيتحسب من رقم الحساب نفسه، فمش بيتكرر بين عميلين ومش بيتغير */
-const reqNoOf = (c: { id: string; no?: number }) => {
-    if (c.no) return c.no;
+const reqNoOf = (c: { id: string }) => {
     let h = 7;
     for (let i = 0; i < c.id.length; i++) h = (h * 131 + c.id.charCodeAt(i)) % 900000;
     return 100000 + h;
