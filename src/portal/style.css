@@ -643,3 +643,16 @@ textarea.kb-input { resize: none; }
 .kb-itemrow .kb-input { flex: 1; }
 .kb-itemdel { width: 34px; height: 34px; border-radius: 9px; border: 1px solid #EAD9D2; background: #FDF4F1; color: #A33A22; font-size: 16px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
 .kb-itemadd { justify-self: start; font-size: 11.5px; }
+
+/* ---------------- «تواصل مع المسؤول» — first screen for a signed-in client ---------------- */
+.kb-chatcard { display: flex; flex-direction: column; min-height: 56vh; }
+.kb-chathead { display: flex; align-items: center; gap: 9px; padding-bottom: 10px; border-bottom: 1px solid #F0ECE2; }
+.kb-chatava { width: 34px; height: 34px; border-radius: 50%; background: #0A0A0A; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+.kb-chatwho { display: grid; gap: 1px; }
+.kb-chatwho b { font-size: 13px; color: #0A0A0A; }
+.kb-chatwho i { font-style: normal; font-size: 10.5px; color: #8A8880; }
+.kb-threadbig { max-height: none; flex: 1; min-height: 180px; overflow-y: auto; }
+.kb-bub.req { justify-self: stretch; max-width: 100%; background: #FBF7EC; border: 1px solid #EADFC4; display: grid; gap: 3px; }
+.kb-reqtitle { font-size: 12.5px; color: #0A0A0A; }
+.kb-reqline { font-size: 11.5px; color: #4A473F; line-height: 1.6; }
+.kb-bub.req span { font-size: 9.5px; color: #8A8880; }

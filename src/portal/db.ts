@@ -44,6 +44,7 @@ export type Client = {
     contractType?: 'package' | 'supervision';
     styleChoice?: string;
     unitState?: string[];
+    no?: number;
 };
 export type StageRow = { id: Stage; done: boolean; at?: number };
 export type Item = { id: string; label: string; done: boolean; at?: number };
@@ -69,7 +70,11 @@ export type Payment = {
 };
 export type Photo = { id: string; clientId: string; projectId: string; url: string; label: string; at: number };
 export type Doc = { id: string; clientId: string; projectId?: string; name: string; kind: 'contract' | 'other'; url?: string; at: number };
-export type Msg = { id: string; clientId: string; from: Role; text: string; at: number };
+export type Msg = {
+    id: string; clientId: string; from: Role; text: string; at: number;
+    /* who wrote it, kept ready for the admin side of the conversation */
+    sender?: Role; fromAdmin?: boolean;
+};
 export type Note = { id: string; clientId: string; text: string; at: number };
 
 export type DB = {

@@ -203,6 +203,7 @@ export function App() {
 
     const login = (s: Session) => {
         writeSession(s);
+        try { localStorage.removeItem('kb-tab'); } catch { /* ignore */ }
         setSession(s);
     };
     const logout = () => {
@@ -216,6 +217,8 @@ export function App() {
         writeAuth(a);
         setAuth(a);
         authRef.current = a;
+        /* a fresh sign-in starts on «تواصل مع المسؤول» */
+        try { localStorage.removeItem('kb-tab'); } catch { /* ignore */ }
         const d = await loadFor(a);
         setDb(d);
         setSession({ userId: a.uid, role: a.role, clientId: a.role === 'client' ? a.uid : undefined });
@@ -503,6 +506,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
                 id: clientId, name: f.name.trim(), phone, area: f.area, unit: f.unit,
                 size: Number(f.size), packageId: f.packageId, notes: f.notes.trim(),
                 status: 'new', createdAt: Date.now(), payment: f.payment, contractType: f.contractType, unitState: f.unitState,
+                no,
             });
         });
         /* nothing goes to the server before the password step: the request waits here,
@@ -801,7 +805,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             const saved = localStorage.getItem('kb-tab') as Tab | null;
             if (saved && TABS_ALL.includes(saved)) return saved;
         } catch { /* ignore */ }
-        return 'overview';
+        return 'chat';
     });
     const setTab = (t: Tab) => {
         setTabState(t);
@@ -968,11 +972,29 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         });
     }, [client.id, client.styleChoice]);
 
+    /* the chat keeps itself at the newest message */
+    const threadRef = useRef<HTMLDivElement | null>(null);
+    useEffect(() => {
+        const el = threadRef.current;
+        if (el) el.scrollTop = el.scrollHeight;
+    }, [tab, msgs.length]);
+
+    /* every request gets a fixed number the client can quote, kept with the account */
+    useEffect(() => {
+        if (client.no) return;
+        update((d) => {
+            const row = d.clients.find((c) => c.id === client.id);
+            if (!row || row.no) return;
+            d.requestNo = (d.requestNo || 0) + 1;
+            row.no = d.requestNo;
+        });
+    }, [client.id, client.no]);
+
     const sendMsg = () => {
         if (!msg.trim()) return;
         const text = msg.trim();
         update((d) => {
-            d.msgs.push({ id: uid('m-'), clientId: client.id, from: 'client', text, at: Date.now() });
+            d.msgs.push({ id: uid('m-'), clientId: client.id, from: 'client', sender: 'client', fromAdmin: false, text, at: Date.now() });
         });
         setMsg('');
         say('وصلت لكارما');
@@ -1032,6 +1054,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
             <nav className="kb-tabs">
                 {(
                     [
+                        ['chat', 'تواصل مع المسؤول'],
                         ['overview', 'نظرة عامة'],
                         ['contract', 'مرحلة التعاقد'],
                         ['project', unitTab],
@@ -1379,19 +1402,37 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 </div>
             ) : null}
 
-            {tab === 'chat' && hasRequest ? (
-                <div className="kb-ccard">
-                    <div className="kb-thread">
-                        {msgs.length === 0 ? <p className="kb-empty2">ابدأ الكلام مع فريق كارما من هنا.</p> : null}
+            {tab === 'chat' ? (
+                <div className="kb-ccard kb-chatcard">
+                    <div className="kb-chathead">
+                        <span className="kb-chatava">{'ا'}</span>
+                        <span className="kb-chatwho">
+                            <b>تواصل مع المسؤول</b>
+                            <i>فريق كارما — بنرد عليك هنا</i>
+                        </span>
+                    </div>
+                    <div className="kb-thread kb-threadbig" ref={threadRef}>
+                        {hasRequest ? (
+                            <div className="kb-bub req">
+                                <b className="kb-reqtitle">طلبك رقم {fmt(client.no || db.requestNo)}</b>
+                                <div className="kb-reqline">{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط 15%' : pkgOf(client.packageId).name}</div>
+                                <div className="kb-reqline">{client.unit} · {client.size} م² · {client.area}</div>
+                                {client.unitState && client.unitState.length ? <div className="kb-reqline">حالة الوحدة الآن: {client.unitState.join(' · ')}</div> : null}
+                                {client.notes ? <div className="kb-reqline">المطلوب: {client.notes}</div> : null}
+                                <span>{dayLabel(client.createdAt)}</span>
+                            </div>
+                        ) : (
+                            <div className="kb-empty2"><b>لسه مفيش طلب مسجل</b><div>ابعت تفاصيل وحدتك وأول ما نوصلها هتلاقي طلبك هنا.</div></div>
+                        )}
                         {msgs.map((m: Msg) => (
-                            <div key={m.id} className={'kb-bub ' + (m.from === 'client' ? 'me' : 'them')}>
+                            <div key={m.id} className={'kb-bub ' + ((m.fromAdmin ?? m.from === 'admin') ? 'them' : 'me')}>
                                 <p>{m.text}</p>
                                 <span>{timeLabel(m.at)}</span>
                             </div>
                         ))}
                     </div>
                     <div className="kb-composer">
-                        <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="اكتب رسالتك…" onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
+                        <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="اكتب رسالتك للمسؤول…" onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
                         <Btn variant="primary" onClick={sendMsg}>
                             ابعت
                         </Btn>
