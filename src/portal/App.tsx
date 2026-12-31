@@ -575,28 +575,13 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         props.onLogin({ userId: u.id, role: 'client', clientId: u.clientId });
     };
 
+    /* الإدارة ليها لوحة واحدة بس — /management — فمفيش دخول إدارة جوه تطبيق العملاء */
     const doAdmin = async () => {
-        setLoginErr('');
-        if (CLOUD) {
-            try {
-                const a = await signIn(CLOUD, ADMIN_EMAIL, login.pass);
-                if (a.role !== 'admin') {
-                    setLoginErr('الحساب ده مش حساب إدارة');
-                    return;
-                }
-                await props.onCloudAuth(a);
-            } catch {
-                setLoginErr('كلمة السر غلط');
-            }
-            return;
-        }
-        const key = login.login.trim().toLowerCase();
-        const u = props.db.users.find((x) => x.login.toLowerCase() === key && x.role === 'admin');
-        if (!u) return setLoginErr('الإيميل ده مش إيميل الإدارة');
-        const hash = await hashPass(login.pass, u.salt);
-        if (hash !== u.pass) return setLoginErr('كلمة السر غلط');
-        props.onLogin({ userId: u.id, role: 'admin' });
+        window.location.replace('/management/');
     };
+    useEffect(() => {
+        if (view === 'admin') window.location.replace('/management/');
+    }, [view]);
 
     if (done) {
         return (

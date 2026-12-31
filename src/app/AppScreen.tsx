@@ -281,6 +281,12 @@ export function AppScreen() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  /* the board lives in one place only: any admin address inside the client app goes there */
+  useEffect(() => {
+    const raw = window.location.hash.replace('#', '').split('?')[0];
+    if (raw === 'admin' || raw === 'management') window.location.replace('/management/');
+  }, []);
+
   const areaNum = Math.max(0, Number(area) || 0);
 
   const [calc, setCalc] = useState({ name: '', phone: '' });
