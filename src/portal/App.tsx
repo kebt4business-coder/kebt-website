@@ -746,13 +746,31 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const waiting = payments.find((p) => p.status === 'requested');
 
     const unitTab = client.unit === 'فيلا' ? 'فيلتي' : client.unit === 'شقة' ? 'شقتي' : client.unit.indexOf('تجاري') === 0 ? 'محلي' : 'مشروعي';
-    const steps = [
+    /* two journeys, each with its own strip: contracting first, then execution */
+    const contracted = ['deal', 'working'].includes(client.status);
+    const execStarted = !!project || client.status === 'working';
+    const stageDone = (id: string) => !!project?.stages.find((x) => x.id === id)?.done;
+
+    const contractSteps = [
         { label: 'الطلب وصل', done: true },
         { label: 'تم التواصل', done: ['contacted', 'visit', 'deal', 'working'].includes(client.status) },
         { label: 'المعاينة', done: ['visit', 'deal', 'working'].includes(client.status) },
-        { label: 'التعاقد', done: ['deal', 'working'].includes(client.status) },
-        { label: project?.stage === 'done' ? 'تم التسليم' : 'المشروع شغال', done: client.status === 'working' },
+        { label: 'المقايسة', done: contracted },
+        { label: 'الموافقة', done: contracted },
+        { label: 'مقدم التعاقد', done: contracted || paid > 0 },
+        { label: 'التعاقد', done: contracted },
     ];
+    const execSteps = [
+        { label: 'بداية المشروع', done: !!project },
+        { label: 'التصميم', done: stageDone('design') },
+        { label: 'بنود الشغل', done: stageDone('exec') },
+        { label: 'دفعات المراحل', done: !!project && due === 0 && paid > 0 },
+        { label: 'التسليم', done: stageDone('delivery') },
+        { label: 'الاستلام', done: project?.stage === 'done' },
+    ];
+    const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
+    const steps = execStarted ? execSteps : contractSteps;
+    const nowStep = steps.find((x) => !x.done)?.label || steps[steps.length - 1].label;
 
     const sendMsg = () => {
         if (!msg.trim()) return;
@@ -874,6 +892,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 <>
                 <div className="kb-ovwrap">
                 <div className={'kb-stickybar' + (waiting ? ' has-alert' : '')}>
+                    <div className="kb-trackname">{journeyName} · إنت دلوقتي في: <b>{nowStep}</b></div>
                     <div className="kb-track">
                         {steps.map((s, i) => (
                             <div key={i} className={'kb-tstep' + (s.done ? ' done' : '')}>
