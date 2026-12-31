@@ -868,6 +868,9 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
         { title: 'مستنيين مقدم التعاقد', sub: 'حوّل مقدم التعاقد وارفع صورة الإيصال من تاب المدفوعات.' },
         { title: 'مستنيين التوقيع', sub: 'العقد جاهز — بنرتب معاك التوقيع.' },
     ];
+    const nextStepLabel = cNowIdx === -1
+        ? 'بداية التنفيذ'
+        : cSteps[cNowIdx + 1]?.label ?? 'بداية التنفيذ';
     const statusNow = cNowIdx === -1 ? { title: 'التعاقد خلص', sub: 'مبروك — المشروع بدأ وهتلاقي مراحله في تاب مراحل التنفيذ.' } : STATUS_COPY[cNowIdx];
     const cNow = cNowIdx === -1 ? cSteps[cSteps.length - 1].label : cSteps[cNowIdx].label;
     const journeyName = execStarted ? 'رحلة التنفيذ' : 'رحلة التعاقد';
@@ -1058,8 +1061,8 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                 </>
                             ) : (
                                 <>
-                                    <b>المعاينة</b>
-                                    <span className="kb-tilesub">لسه بنرتب الميعاد</span>
+                                    <b>{nextStepLabel}</b>
+                                    <span className="kb-tilesub">الخطوة اللي بعدها</span>
                                 </>
                             )}
                         </button>
