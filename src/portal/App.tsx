@@ -863,7 +863,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                 ).map(([id, label]) => (
                     <button key={id} className={'kb-tab' + (tab === id ? ' on' : '')} onClick={() => setTab(id)}>
                         {label}
-                        {id === 'payments' && waiting ? <i className="kb-dot" /> : null}
+
                     </button>
                 ))}
             </nav>
@@ -924,14 +924,6 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         ))}
                     </div>
                 </div>
-                ) : null}
-                {waiting ? (
-                    <div className="kb-alert kb-alertplain">
-                        <b>مطلوب منك دفعة:</b> {waiting.title} — {fmt(waiting.amount)} ج. ارفع صورة الإيصال من تاب المدفوعات.
-                        <button className="kb-linkbtn" onClick={() => setTab('payments')}>
-                            روح للمدفوعات
-                        </button>
-                    </div>
                 ) : null}
                 <div className="kb-ccard kb-contract">
                     <div className="kb-cchead">
