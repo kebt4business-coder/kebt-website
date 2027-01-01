@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
-import { PackageTier } from '../types';
+import { PackageChoice, PackageTier } from '../types';
 import { 
   Calculator, 
   Sparkles, 
@@ -11,8 +11,8 @@ import {
 } from 'lucide-react';
 
 interface CostCalculatorProps {
-  selectedPackageId: PackageTier;
-  onSelectPackageId: (id: PackageTier) => void;
+  selectedPackageId: PackageChoice;
+  onSelectPackageId: (id: PackageChoice) => void;
   onOpenConsultation: () => void;
 }
 
@@ -28,17 +28,32 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
   const [downPaymentRate, setDownPaymentRate] = useState<number>(35); // 35%, 40%, 50%
   const [copied, setCopied] = useState(false);
 
-  const currentPkg = packagesData.find((p) => p.id === selectedPackageId) || packagesData[0] || {
-    id: 'gold',
-    name: 'باقة جولد',
-    englishName: 'GOLD PACKAGE',
-    pricePerMeter: 5300,
-    deliveryDays: 75,
-    tagline: '',
-    idealFor: '',
-    features: [],
-    highlighted: true,
-  };
+  /* من غير باقة مختارة مفيش سعر ولا حساب — بنقول للعميل يختار الأول */
+  const currentPkg = selectedPackageId ? packagesData.find((p) => p.id === selectedPackageId) : undefined;
+  const noPkg = !currentPkg;
+
+  /* مفيش باقة مختارة: بنعرض اختيار الباقة بدل أرقام محسوبة على باقة مفترضة */
+  if (noPkg || !currentPkg) {
+    return (
+      <div className="bg-white border border-zinc-200 rounded-3xl p-8 text-center space-y-4">
+        <Calculator className="w-8 h-8 text-red-600 mx-auto" />
+        <h3 className="text-lg font-black text-zinc-900">اختار الباقة الأول</h3>
+        <p className="text-sm text-zinc-500">اختار باقة من تحت عشان نحسب التكلفة والتقسيط.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {packagesData.map((pkg) => (
+            <button
+              key={pkg.id}
+              onClick={() => onSelectPackageId(pkg.id)}
+              className="p-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:border-red-500 text-xs font-bold text-zinc-700 cursor-pointer"
+            >
+              <span className="block">{pkg.name}</span>
+              <span className="text-[10px] font-mono text-zinc-500">{pkg.pricePerMeter.toLocaleString('ar-EG')} ج/م</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   // Base Calculations
   const totalPrice = area * currentPkg.pricePerMeter;

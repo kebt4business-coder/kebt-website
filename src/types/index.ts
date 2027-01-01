@@ -2,6 +2,9 @@ export type PageTab = 'home' | 'about' | 'packages' | 'calculator' | 'process' |
 
 export type PackageTier = 'basic' | 'silver' | 'gold' | 'diamond';
 
+/** الباقة بقت من غير افتراضي: '' يعني العميل لسه ما اختارش */
+export type PackageChoice = PackageTier | '';
+
 export interface PackageFeature {
   category: 'سباكة' | 'كهرباء' | 'أرضيات' | 'أسقف' | 'شبابيك' | 'دهانات' | 'أبواب' | 'تشطيب كهرباء' | 'صحي' | 'ديكورات' | 'معاينة 3D';
   details: string;

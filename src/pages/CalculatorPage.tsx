@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { CostCalculator } from '../components/CostCalculator';
-import { PageTab, PackageTier } from '../types';
+import { PackageChoice, PageTab, PackageTier } from '../types';
 import { 
   Calculator, 
   ChevronLeft, 
@@ -18,8 +18,8 @@ import {
 interface CalculatorPageProps {
   onNavigate: (page: PageTab) => void;
   onOpenConsultation: () => void;
-  selectedPackageId: PackageTier;
-  setSelectedPackageId: (pkgId: PackageTier) => void;
+  selectedPackageId: PackageChoice;
+  setSelectedPackageId: (pkgId: PackageChoice) => void;
 }
 
 export const CalculatorPage: React.FC<CalculatorPageProps> = ({

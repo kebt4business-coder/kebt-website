@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
-import { PackageTier } from '../types';
+import { PackageChoice, PackageTier } from '../types';
 import { X, Send, Sparkles, MessageSquare, Phone } from 'lucide-react';
 
 interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialPackageId?: PackageTier;
+  initialPackageId?: PackageChoice;
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   isOpen,
   onClose,
-  initialPackageId = 'gold'
+  initialPackageId = ''
 }) => {
   const { packagesData, companyInfo, addLead } = useSiteData();
   const [name, setName] = useState('');
@@ -20,7 +20,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [location, setLocation] = useState('');
   const [area, setArea] = useState('120');
   const [unitType, setUnitType] = useState('شقة سكنية');
-  const [selectedPkg, setSelectedPkg] = useState<PackageTier | 'supervision'>(initialPackageId);
+  const [selectedPkg, setSelectedPkg] = useState<PackageChoice | 'supervision'>(initialPackageId);
   const [paymentType, setPaymentType] = useState('installment_12_zero');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -32,7 +32,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    let pkgName = 'باقة جولد (GOLD)';
+    let pkgName = 'لم يحدد';
     const foundPkg = packagesData.find(p => p.id === selectedPkg);
     if (foundPkg) {
       pkgName = `${foundPkg.name} (${foundPkg.pricePerMeter.toLocaleString('ar-EG')} ج.م/م²)`;

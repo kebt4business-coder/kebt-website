@@ -12,12 +12,12 @@ import { CalculatorPage } from './pages/CalculatorPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { BlogTipsPage } from './pages/BlogTipsPage';
 import { ContactPage } from './pages/ContactPage';
-import { PackageTier, PageTab } from './types';
+import { PackageChoice, PackageTier, PageTab } from './types';
 
 function AppContent() {
   const { setIsAdminOpen } = useSiteData();
   const [currentPage, setCurrentPage] = useState<PageTab>('home');
-  const [selectedPackageId, setSelectedPackageId] = useState<PackageTier>('gold');
+  const [selectedPackageId, setSelectedPackageId] = useState<PackageChoice>('');
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
 
   useEffect(() => {
