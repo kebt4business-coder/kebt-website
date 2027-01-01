@@ -244,6 +244,9 @@ export function App() {
     };
     const cloudAuth = async (a: AuthSession) => {
         writeAuth(a);
+        /* الجلسة لازم تتحفظ كمان، مش تفضل في الذاكرة بس — ده اللي كان بيرجّع
+           شاشة الدخول بعد ما التطبيق يتقفل ويتفتح تاني */
+        writeSession(sessionFromAuth(a));
         setAuth(a);
         authRef.current = a;
         /* الجهاز ده بقى يعرف عميل — المداخل بعد كده توديه على الدخول مش على التسجيل */
@@ -268,6 +271,8 @@ export function App() {
         CACHED_DB = next;
         CACHED_AUTH = fa;
         setAuth(fa);
+        writeSession(sessionFromAuth(fa));
+        setSession(sessionFromAuth(fa));
         setDb(next);
     };
 
@@ -281,7 +286,8 @@ export function App() {
             CACHED_AUTH = fa;
             setDb(d);
             CACHED_DB = d;
-            setSession({ userId: fa.uid, role: fa.role, clientId: fa.role === 'client' ? fa.uid : undefined });
+            writeSession(sessionFromAuth(fa));
+            setSession(sessionFromAuth(fa));
             setLoadErr(false);
         } catch {
             setLoadErr(true);
