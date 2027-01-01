@@ -63,6 +63,13 @@ export function App() {
     const [auth, setAuth] = useState<AuthSession | null>(readAuth());
     const authRef = useRef<AuthSession | null>(auth);
     authRef.current = auth;
+    /* الجلسة ممكن تضيع لوحدها (تنضيف تخزين، تحديث المتصفح، إعادة تثبيت)،
+       فتوكن الدخول هو الأصل: منه بنعيد بناء الجلسة بدل ما نرجع لشاشة الدخول */
+    const sessionFromAuth = (a: AuthSession): Session => ({
+        userId: a.uid,
+        role: a.role,
+        clientId: a.role === 'client' ? a.uid : undefined,
+    });
 
     const adoptLead = async (a: AuthSession, mine: Bundle | null): Promise<Bundle | null> => {
         if (!CLOUD || !mine || !mine.client.phone) return mine;
@@ -110,6 +117,7 @@ export function App() {
                 if (a) {
                     /* الجلسة محفوظة على الجهاز: بنرجّعها فورًا قبل أي شبكة،
                        ومفيش خروج تلقائي — الخروج بس لما العميل يدوس «خروج» */
+                    writeSession(sessionFromAuth(a));
                     setAuth(a);
                     CACHED_AUTH = a;
                     setSession({ userId: a.uid, role: a.role, clientId: a.role === 'client' ? a.uid : undefined });
@@ -280,6 +288,25 @@ export function App() {
         }
     };
 
+    /* رجوع التطبيق من الخلفية أو رجوع النت: بنحاول تاني بدل ما نسيب العميل على شاشة مقفولة */
+    useEffect(() => {
+        if (!CLOUD) return;
+        const onBack = () => {
+            if (document.visibilityState !== 'visible') return;
+            const a = authRef.current || readAuth();
+            if (!a) return;
+            void retryLoad();
+        };
+        document.addEventListener('visibilitychange', onBack);
+        window.addEventListener('online', onBack);
+        window.addEventListener('focus', onBack);
+        return () => {
+            document.removeEventListener('visibilitychange', onBack);
+            window.removeEventListener('online', onBack);
+            window.removeEventListener('focus', onBack);
+        };
+    }, []);
+
     if (!ready || !db) return (
         <div className="kb-skel" dir="rtl" aria-busy="true" aria-label="بحمّل بياناتك">
             <div className="kb-skelhead">
@@ -301,13 +328,16 @@ export function App() {
     );
 
     const client = session?.role === 'client' ? db.clients.find((c) => c.id === session.clientId) : undefined;
+    /* لو في توكن أو جلسة عميل محفوظة، ممنوع تظهر شاشة الدخول — بنفضل على التحميل
+       أو على شاشة «جرّب تاني»، والخروج بيحصل بس بضغطة العميل */
+    const savedClient = session?.role === 'client' || auth?.role === 'client';
 
-    if (session?.role === 'client' && !client && loadErr) {
+    if (savedClient && !client) {
         return (
             <div dir="rtl" className="kb-app">
                 <div className="kb-gate">
                     <h2 className="kb-h2">مش قادر أحمّل بياناتك دلوقتي</h2>
-                    <p className="kb-micro">النت فصل أو السيرفر مش راد. حسابك لسه متسجل على الجهاز — جرّب تاني.</p>
+                    <p className="kb-micro">{loadErr ? 'النت فصل أو السيرفر مش راد. حسابك لسه متسجل على الجهاز — جرّب تاني.' : 'بنجهّز بياناتك…'}</p>
                     <div className="kb-gatecard">
                         <button className="kb-btn kb-btnprimary" onClick={() => { setLoadErr(false); void retryLoad(); }}>جرّب تاني</button>
                         <button className="kb-btn kb-btnghost" style={{ marginTop: 8 }} onClick={logout}>خروج من الحساب</button>
