@@ -16,7 +16,7 @@
     <script>
       /* A stale HTML copy must never hide a publish: the page carries its build id
          and a no-store read of build.txt pulls the tab onto the new build. */
-      window.1798813783 = '1798813783';
+      window.__KB_BUILD__ = '1798814127';
       (function () {
         var seen = '';
         try { seen = sessionStorage.getItem('kb.build.seen') || ''; } catch (e) {}
@@ -24,7 +24,7 @@
           .then(function (r) { return r.ok ? r.text() : ''; })
           .then(function (t) {
             t = (t || '').trim();
-            if (!t || t === window.1798813783 || t === seen) return;
+            if (!t || t === window.__KB_BUILD__ || t === seen) return;
             try { sessionStorage.setItem('kb.build.seen', t); } catch (e) {}
             location.replace(location.pathname + '?v=' + encodeURIComponent(t) + (location.hash || ''));
           })
