@@ -17,6 +17,11 @@ import type { Bundle } from './cloud';
 /* ---------------- app shell ---------------- */
 const CLOUD = readCloudCfg();
 
+/* الباقة بقت من غير افتراضي: لو الحساب لسه من غير باقة، بنقول «لم يحدد» بدل ما نفترض واحدة */
+const hasPkg = (id?: string) => !!id && PACKAGES.some((p) => p.id === id);
+const pkgName = (id?: string) => (hasPkg(id) ? pkgOf(id as string).name : 'لم يحدد');
+const pkgPrice = (id?: string) => (hasPkg(id) ? pkgOf(id as string).price : 0);
+
 /* a request that reached the «كلمة السر» step but was never finished: it lives only
    in this browser until the password is set, so nothing lands on the board meanwhile */
 /* رقم الطلب بيتحسب من رقم الحساب نفسه، فمش بيتكرر بين عميلين ومش بيتغير */
@@ -383,7 +388,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         return 'login';
     });
     const [done, setDone] = useState<{ clientId: string; no: number } | null>(null);
-    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: 'gold', notes: '', payment: 'cash' as 'cash' | 'installment', contractType: 'package' as 'package' | 'supervision' });
+    const [form, setForm] = useState({ name: '', phone: '', area: AREAS[0], unit: UNITS[0], size: '', packageId: '', notes: '', payment: 'cash' as 'cash' | 'installment', contractType: 'package' as 'package' | 'supervision' });
     const [err, setErr] = useState('');
     const [pass, setPass] = useState('');
     const [login, setLogin] = useState({ login: '', pass: '' });
@@ -493,7 +498,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
         const b: Bundle = {
             client: {
                 id: s.uid, userId: s.uid, name: gstep.name.trim(), phone, area: AREAS[0], unit: UNITS[0],
-                size: 0, packageId: 'gold', notes: '', status: 'new', createdAt: Date.now(),
+                size: 0, packageId: '', notes: '', status: 'new', createdAt: Date.now(),
             },
             payments: [], photos: [], docs: [], msgs: [], notes: [],
         };
@@ -562,7 +567,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
        at that step comes back from this browser, so it is never silently lost. */
     const supFrom = (r: PendingReq) => ({
         name: String(r.name), phone: String(r.phone).replace(/\D/g, ''), area: r.region || AREAS[0],
-        unit: 'شقة', size: String(r.size), packageId: 'gold', notes: String(r.need || ''),
+        unit: 'شقة', size: String(r.size), packageId: '', notes: String(r.need || ''),
         payment: 'cash' as const, contractType: 'supervision' as const,
         unitState: (r.items || []).map((x) => String(x).trim()).filter(Boolean),
     });
@@ -693,7 +698,7 @@ function Public(props: { db: DB; update: (fn: (d: DB) => void) => void; onLogin:
             const bundle: Bundle = {
                 client: {
                     id: a.uid, userId: a.uid, name, phone, area: '', unit: '', size: 0,
-                    packageId: 'gold', notes: '', status: 'new', createdAt: now,
+                    packageId: '', notes: '', status: 'new', createdAt: now,
                     payment: 'cash', contractType: 'package',
                 } as Client,
                 payments: [], photos: [], docs: [], msgs: [], notes: [],
@@ -1005,7 +1010,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
     const [msg, setMsg] = useState('');
     const hasRequest = client.size > 0;
     const [showReq, setShowReq] = useState(false);
-    const [rq, setRq] = useState({ area: client.area || AREAS[0], unit: client.unit || UNITS[0], size: '', packageId: client.packageId || 'gold', notes: '' });
+    const [rq, setRq] = useState({ area: client.area || AREAS[0], unit: client.unit || UNITS[0], size: '', packageId: client.packageId || '', notes: '' });
     const [rqErr, setRqErr] = useState('');
     const [rqItems, setRqItems] = useState<string[]>(['']);
 
@@ -1429,8 +1434,8 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         </button>
                         <button className="kb-tile" onClick={() => setTab('plan')}>
                             <span className="kb-tilehead">الباقة المختارة <i className="kb-tilearrow">‹</i></span>
-                            <b>{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط' : pkgOf(client.packageId).name}</b>
-                            <span className="kb-tilesub">{(client.contractType ?? 'package') === 'supervision' ? 'بدون توريد خامات' : fmt(pkgOf(client.packageId).price) + ' ج/م²'}</span>
+                            <b>{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط' : pkgName(client.packageId)}</b>
+                            <span className="kb-tilesub">{(client.contractType ?? 'package') === 'supervision' ? 'بدون توريد خامات' : hasPkg(client.packageId) ? fmt(pkgPrice(client.packageId)) + ' ج/م²' : 'الباقة لسه ما اتحددتش'}</span>
                         </button>
                         <button className="kb-tile" onClick={() => setTab('project')}>
                             <span className="kb-tilehead">{project ? 'مشروعك' : 'الخطوة الجاية'} <i className="kb-tilearrow">‹</i></span>
@@ -1492,10 +1497,10 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     </div>
                     <div className="kb-rows">
                         <div className="kb-drow"><span>نوع التعاقد</span><b>{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط' : 'باقة كاملة'}</b></div>
-                        <div className="kb-drow"><span>الباقة</span><b>{pkgOf(client.packageId).name}</b></div>
-                        <div className="kb-drow"><span>سعر المتر</span><b>{fmt(pkgOf(client.packageId).price)} ج/م²</b></div>
+                        <div className="kb-drow"><span>الباقة</span><b>{pkgName(client.packageId)}</b></div>
+                        <div className="kb-drow"><span>سعر المتر</span><b>{hasPkg(client.packageId) ? fmt(pkgPrice(client.packageId)) + ' ج/م²' : '—'}</b></div>
                         <div className="kb-drow"><span>المساحة</span><b>{client.size} م²</b></div>
-                        <div className="kb-drow"><span>التقدير</span><b>{fmt(pkgOf(client.packageId).price * (client.size || 0))} ج</b></div>
+                        <div className="kb-drow"><span>التقدير</span><b>{hasPkg(client.packageId) ? fmt(pkgPrice(client.packageId) * (client.size || 0)) + ' ج' : 'الباقة لسه ما اتحددتش'}</b></div>
                         <div className="kb-drow"><span>طريقة الدفع</span><b>{(client.payment ?? 'cash') === 'cash' ? 'كاش' : 'تقسيط'}</b></div>
                     </div>
                 </div>
@@ -1674,7 +1679,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                         {hasRequest ? (
                             <div className="kb-bub req">
                                 <b className="kb-reqtitle">طلبك رقم {fmt(reqNoOf(client))}</b>
-                                <div className="kb-reqline">{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط 15%' : pkgOf(client.packageId).name}</div>
+                                <div className="kb-reqline">{(client.contractType ?? 'package') === 'supervision' ? 'إشراف فقط 15%' : pkgName(client.packageId)}</div>
                                 <div className="kb-reqline">{client.unit} · {client.size} م² · {client.area}</div>
                                 {client.unitState && client.unitState.length ? <div className="kb-reqline">حالة الوحدة الآن: {client.unitState.join(' · ')}</div> : null}
                                 {client.notes ? <div className="kb-reqline">المطلوب: {client.notes}</div> : null}
@@ -1812,7 +1817,7 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                     <div className="kb-drow"><span>الموبايل</span><b>{client.phone}</b></div>
                     <div className="kb-drow"><span>المنطقة</span><b>{client.area}</b></div>
                     <div className="kb-drow"><span>الوحدة</span><b>{client.unit} — {client.size} م²</b></div>
-                    <div className="kb-drow"><span>الباكدج</span><b>{pkgOf(client.packageId).name}</b></div>
+                    <div className="kb-drow"><span>الباكدج</span><b>{pkgName(client.packageId)}</b></div>
                     <div className="kb-drow"><span>عضو معانا من</span><b>{dayLabel(client.createdAt)}</b></div>
                     <Btn variant="ghost" onClick={onLogout}>
                         خروج من الحساب
