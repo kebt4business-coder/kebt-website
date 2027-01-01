@@ -71,14 +71,12 @@ h3, h4 { line-height: 1.45 !important; }
 .k-sheet-btn { width: 100%; justify-content: center; padding: 12px 16px; font-size: 14px; }
 
 /* boot splash, same idea as the app */
+/* plain white launch layer: the animated splash in the app does the branding,
+   so this only covers the moment before React paints. No icon card, no text. */
 #boot-splash {
-  position: fixed; inset: 0; z-index: 80;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: #F7F5F0; transition: opacity .26s ease;
+  position: fixed; inset: 0; z-index: 80; background: #FFFFFF;
+  transition: opacity .2s ease;
 }
-#boot-splash img { width: 104px; height: 104px; border-radius: 26px; }
-#boot-splash .boot-name { margin: 18px 0 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 18px; font-weight: 700; color: var(--k-ink); }
-#boot-splash .boot-slogan { margin: 6px 0 0; font-family: 'Noto Sans Arabic', sans-serif; font-size: 12px; color: var(--k-mute); }
 
 /* one palette: no coloured icon tiles */
 .bg-emerald-600, .bg-emerald-500, .bg-emerald-700 { background-color: var(--k-ink) !important; }
