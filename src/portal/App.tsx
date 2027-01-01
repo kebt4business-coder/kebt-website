@@ -58,6 +58,7 @@ export function App() {
     const [session, setSession] = useState<Session | null>(readSession());
     const [toast, setToast] = useState<string>('');
     const [ready, setReady] = useState(false);
+    const [loadErr, setLoadErr] = useState(false);
 
     const [auth, setAuth] = useState<AuthSession | null>(readAuth());
     const authRef = useRef<AuthSession | null>(auth);
@@ -107,15 +108,29 @@ export function App() {
             if (CLOUD) {
                 const a = readAuth();
                 if (a) {
-                    try {
-                        const fa = await fresh(CLOUD, a);
-                        next = await loadFor(fa);
-                        if (!alive) return;
-                        setAuth(fa);
-                        CACHED_AUTH = fa;
-                        setSession({ userId: fa.uid, role: fa.role, clientId: fa.role === 'client' ? fa.uid : undefined });
-                    } catch {
-                        next = emptyDB();
+                    /* الجلسة محفوظة على الجهاز: بنرجّعها فورًا قبل أي شبكة،
+                       ومفيش خروج تلقائي — الخروج بس لما العميل يدوس «خروج» */
+                    setAuth(a);
+                    CACHED_AUTH = a;
+                    setSession({ userId: a.uid, role: a.role, clientId: a.role === 'client' ? a.uid : undefined });
+                    let failed = true;
+                    for (let attempt = 0; attempt < 3; attempt++) {
+                        try {
+                            const fa = await fresh(CLOUD, a);
+                            next = await loadFor(fa);
+                            if (!alive) return;
+                            setAuth(fa);
+                            CACHED_AUTH = fa;
+                            setSession({ userId: fa.uid, role: fa.role, clientId: fa.role === 'client' ? fa.uid : undefined });
+                            failed = false;
+                            break;
+                        } catch {
+                            if (attempt < 2) await new Promise((r) => window.setTimeout(r, 700 * (attempt + 1)));
+                        }
+                    }
+                    if (failed) {
+                        next = CACHED_DB || emptyDB();
+                        if (alive) setLoadErr(true);
                     }
                 } else {
                     next = emptyDB();
@@ -248,6 +263,23 @@ export function App() {
         setDb(next);
     };
 
+    const retryLoad = async () => {
+        const a = authRef.current || readAuth();
+        if (!a || !CLOUD) return;
+        try {
+            const fa = await fresh(CLOUD, a);
+            const d = await loadFor(fa);
+            setAuth(fa);
+            CACHED_AUTH = fa;
+            setDb(d);
+            CACHED_DB = d;
+            setSession({ userId: fa.uid, role: fa.role, clientId: fa.role === 'client' ? fa.uid : undefined });
+            setLoadErr(false);
+        } catch {
+            setLoadErr(true);
+        }
+    };
+
     if (!ready || !db) return (
         <div className="kb-skel" dir="rtl" aria-busy="true" aria-label="بحمّل بياناتك">
             <div className="kb-skelhead">
@@ -269,6 +301,21 @@ export function App() {
     );
 
     const client = session?.role === 'client' ? db.clients.find((c) => c.id === session.clientId) : undefined;
+
+    if (session?.role === 'client' && !client && loadErr) {
+        return (
+            <div dir="rtl" className="kb-app">
+                <div className="kb-gate">
+                    <h2 className="kb-h2">مش قادر أحمّل بياناتك دلوقتي</h2>
+                    <p className="kb-micro">النت فصل أو السيرفر مش راد. حسابك لسه متسجل على الجهاز — جرّب تاني.</p>
+                    <div className="kb-gatecard">
+                        <button className="kb-btn kb-btnprimary" onClick={() => { setLoadErr(false); void retryLoad(); }}>جرّب تاني</button>
+                        <button className="kb-btn kb-btnghost" style={{ marginTop: 8 }} onClick={logout}>خروج من الحساب</button>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div dir="rtl" className="kb-app">
