@@ -426,3 +426,10 @@
 
 /* مسافة مظبوطة بعد شيل سطر «خدمات» */
 .kapp-home .kapp-label + .kapp-grid2 { margin-top: 8px; }
+
+/* كومبوزر الشات: الإنتر سطر جديد، الإرسال بالزرار بس */
+.kb-msgbox { resize: none; max-height: 96px; line-height: 1.6; overflow-y: auto; font-family: inherit; }
+.kb-reqcard { display: grid; gap: 6px; background: #fff; border: 1px solid #E7E3D8; border-radius: 12px; padding: 10px 12px; margin: 2px 0; }
+.kb-reqcard b { font-size: 13px; color: #0A0A0A; }
+.kb-reqcard span { font-size: 11.5px; color: #6B6455; line-height: 1.7; }
+.kb-reqcard button { justify-content: center; padding: 9px 12px; font-size: 12.5px; }

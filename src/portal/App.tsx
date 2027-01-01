@@ -1703,7 +1703,15 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                         </a>
                                     )
                                 ) : null}
-                                {m.text ? <p>{linkify(m.text)}</p> : null}
+                                {m.text && m.text.includes('supreq=1') ? (
+                                    <div className="kb-reqcard">
+                                        <b>طلب معاينة</b>
+                                        <span>عايزين نحدد ميعاد معاينة للوحدة — املأ التفاصيل وأحنا نتولى الباقي.</span>
+                                        <button type="button" className="kb-btn kb-btnprimary" onClick={() => setShowForm(true)}>املأ فورم المعاينة</button>
+                                    </div>
+                                ) : m.text ? (
+                                    <p>{linkify(m.text)}</p>
+                                ) : null}
                                 <span>{timeLabel(m.at)}</span>
                             </div>
                         ))}
@@ -1737,7 +1745,18 @@ function ClientHome(props: { db: DB; client: Client; update: (fn: (d: DB) => voi
                                 </div>
                             </div>
                         ) : null}
-                        <input className="kb-input" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={attBusy ? 'بحمّل المرفق…' : 'اكتب رسالتك للمسؤول…'} onKeyDown={(e) => (e.key === 'Enter' ? sendMsg() : null)} />
+                        <textarea
+                            className="kb-input kb-msgbox"
+                            rows={1}
+                            value={msg}
+                            onChange={(e) => setMsg(e.target.value)}
+                            onInput={(e) => {
+                                const t = e.currentTarget;
+                                t.style.height = 'auto';
+                                t.style.height = Math.min(t.scrollHeight, 96) + 'px';
+                            }}
+                            placeholder={attBusy ? 'بحمّل المرفق…' : 'اكتب رسالتك للمسؤول…'}
+                        />
                         <button type="button" className="kb-send" onClick={sendMsg} aria-label="ابعت">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4Z" /></svg>
                         </button>
