@@ -15,9 +15,20 @@
 .kapp-home{padding-bottom:0;}
 
 /* header banner */
-.kapp-splash{position:absolute;inset:0;z-index:30;background:#fff;display:grid;place-items:center;animation:kapp-splash-out .4s ease 1.05s forwards;}
-.kapp-splash img{width:56%;max-width:210px;display:block;}
+.kapp-splash{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;animation:kapp-splash-out .22s ease 2.1s forwards;}
+.kapp-splash-logo{position:relative;width:55%;max-width:215px;aspect-ratio:300/295;}
+.kapp-splash-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;}
+.kapp-splash-logo .l1{animation:kapp-splash-sketch 2.3s linear both;}
+.kapp-splash-logo .l2{animation:kapp-splash-3d 2.3s linear both;}
+.kapp-splash-logo .l3{animation:kapp-splash-real 2.3s linear both;}
 @keyframes kapp-splash-out{to{opacity:0;visibility:hidden;}}
+@keyframes kapp-splash-sketch{0%{opacity:0;transform:scale(.98);}6%{opacity:1;transform:scale(1);}38%{opacity:1;}52%{opacity:0;}}
+@keyframes kapp-splash-3d{0%{opacity:0;}38%{opacity:0;}52%{opacity:1;}68%{opacity:1;}80%{opacity:0;}}
+@keyframes kapp-splash-real{0%{opacity:0;}68%{opacity:0;}82%{opacity:1;transform:scale(1);}100%{opacity:1;transform:scale(1.02);}}
+.kapp-splash-name{margin-top:24px;font-family:var(--kufi);font-weight:800;font-size:15px;letter-spacing:.3em;text-indent:.3em;color:#0A0A0A;animation:kapp-splash-in .6s ease .06s both;}
+@keyframes kapp-splash-out{to{opacity:0;visibility:hidden;}}
+@keyframes kapp-splash-in{from{opacity:0;transform:translateY(10px) scale(.97);}to{opacity:1;transform:none;}}
+@keyframes kapp-splash-breathe{0%{transform:scale(1);}50%{transform:scale(1.03);}100%{transform:scale(1);}}
 
 /* section label */
 .kapp-label{display:flex;align-items:center;gap:8px;margin:16px 0 8px;}

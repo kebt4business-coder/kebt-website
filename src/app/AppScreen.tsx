@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import logoFull from './photos/logo-full.png';
+import logoMark from './photos/logo-mark.png';
+import logoSketch from './photos/logo-sketch.png';
+import logo3d from './photos/logo-3d.png';
 import logoTrans from './photos/logo-transparent.png';
 import conceptLivingModern from './photos/concept-living-modern.jpg';
 import conceptLivingMinimal from './photos/concept-living-minimal.jpg';
@@ -260,7 +263,7 @@ export function AppScreen() {
   };
 
   useEffect(() => {
-    const t = setTimeout(() => setBooting(false), 1450);
+    const t = setTimeout(() => setBooting(false), 2350);
     return () => clearTimeout(t);
   }, []);
 
@@ -395,7 +398,13 @@ export function AppScreen() {
     <div className="kapp-shell">
       <div className="kapp">
             {booting && (
-              <div className="kapp-splash"><img src={logoFull} alt="كارما KEBT" /></div>
+              <div className="kapp-splash">
+                <div className="kapp-splash-logo">
+                  <img className="l1" src={logoSketch} alt="" />
+                  <img className="l2" src={logo3d} alt="" />
+                  <img className="l3" src={logoTrans} alt="كارما KEBT" />
+                </div>
+              </div>
             )}
             {/* Desktop-only top bar: the phone app keeps its own header and tab bar. */}
             <div className="kweb-bar">
