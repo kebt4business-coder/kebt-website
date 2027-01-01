@@ -1,7 +1,45 @@
 {
   "rewrites": [
-    { "source": "/management", "destination": "/management/index.html" },
-    { "source": "/app", "destination": "/app/index.html" },
-    { "source": "/((?!management(?:/|$)|app(?:/|$)).*)", "destination": "/index.html" }
+    {
+      "source": "/management",
+      "destination": "/management/index.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/((?!management(?:/|$)|app(?:/|$)).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/management",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/management/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/management/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
