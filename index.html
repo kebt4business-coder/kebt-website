@@ -35,6 +35,25 @@
     <meta property="og:image:alt" content="لوجو كارما KEBT" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://kebt.vercel.app/og-image.png" />
+    <script>
+      /* النسخة اللي على الجهاز ما تخبيش أي نشر جديد: رقم البيلد في الصفحة بيتقارن
+         بـ/build.txt، ولو مختلف بيعمل ريفريش واحد على النسخة الجديدة */
+      window.__KB_BUILD__ = '__BUILD_ID__';
+      (function () {
+        try {
+          var seen = sessionStorage.getItem('kb.build.seen') || '';
+          fetch('/build.txt?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (t) {
+              t = (t || '').trim();
+              if (!t || t === window.__KB_BUILD__ || t === seen) return;
+              sessionStorage.setItem('kb.build.seen', t);
+              location.replace(location.pathname + '?v=' + encodeURIComponent(t) + (location.hash || ''));
+            })
+            .catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#F7F5F0] text-[#0A0A0A] font-['Noto_Sans_Arabic',sans-serif] antialiased selection:bg-[#0A0A0A] selection:text-white">
     <div id="boot-splash"></div>
